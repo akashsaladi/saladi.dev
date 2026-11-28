@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akash Saladi — something's cooking</title>
+<meta name="description" content="saladi.dev — the personal site of Akash Saladi. Something is cooking. Back soon.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Akash Saladi — something's cooking">
+<meta property="og:description" content="saladi.dev is coming soon.">
+<meta property="og:url" content="https://saladi.dev">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<script>
+  // Pick the theme before first paint: saved choice, else the system setting.
+  (() => { let t; try { t = localStorage.getItem('saladi-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = 'dark';
+    document.documentElement.dataset.theme = t; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Telugu:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* Two themes, one system: mono neutrals + a single electric-lime accent. */
+  :root[data-theme="dark"] {
+    --bg:#0a0a0a; --ink:#f3f3ee; --muted:#85857f; --hot:#c6ff3d;
+    --ico-bg:rgba(255,255,255,.06); --ico-line:rgba(255,255,255,.14); --on-hot:#0a0a0a;
+    --track:#18181b; --track-line:rgba(255,255,255,.08);
+    --track-shadow:inset 0 3px 8px rgba(0,0,0,.8), inset 0 -1px 2px rgba(255,255,255,.06), 0 14px 30px -10px rgba(0,0,0,.6);
+    --bloom:radial-gradient(circle, rgba(255,255,255,.12) 0%, transparent 70%);
+  }
+  :root, :root[data-theme="light"] {
+    --bg:#f7f7f5; --ink:#111111; --muted:#6f6c66; --hot:#ff5a1f;
+    --ico-bg:rgba(255,255,255,.6); --ico-line:rgba(0,0,0,.1); --on-hot:#ffffff;
+    --track:#56565e; --track-line:rgba(255,255,255,.22);
+    --track-shadow:inset 0 3px 8px rgba(0,0,0,.35), inset 0 -1px 2px rgba(255,255,255,.2), 0 14px 30px -10px rgba(0,0,0,.45);
+    --bloom:radial-gradient(circle, rgba(255,255,255,.9) 0%, rgba(190,190,205,.35) 50%, transparent 80%);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; background:var(--bg); color:var(--ink); overflow:hidden; overscroll-behavior:none; }
+  body { font-family:Geist, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  #stage { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:grab;
+           opacity:0; transition:opacity 1.2s cubic-bezier(.2,.7,.2,1); }
+  #stage.on { opacity:1; }
+  #stage:active { cursor:grabbing; }
+
+  .corner { position:fixed; z-index:3; padding:clamp(16px,2.4vw,28px); color:var(--ink);
+            opacity:0; transform:translateY(6px); transition:opacity .9s .5s, transform .9s .5s cubic-bezier(.2,.7,.2,1); }
+  .ready .corner { opacity:1; transform:none; }
+  .tl { top:0; left:0; } .tr { top:0; right:0; }
+  .bl { bottom:0; left:0; max-width:56vw; } .br { bottom:0; right:0; text-align:right; }
+  .mark { font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:19px; letter-spacing:-.02em; line-height:1; }
+  .mark i { font-style:normal; color:var(--hot); }
+  .num { display:block; font-family:"Geist Mono", monospace; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.08em; }
+  #cap { display:block; font-family:"Instrument Serif", Georgia, serif; font-style:italic; font-size:20px; line-height:1.2; margin-top:4px; }
+  .br { display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
+  .mail { font-family:"Instrument Serif", Georgia, serif; font-style:italic; font-size:19px; color:inherit; text-decoration:none;
+          background:linear-gradient(var(--hot), var(--hot)) 0 100% / 0 1px no-repeat; transition:background-size .35s ease, color .2s; }
+  .mail:hover, .mail:focus-visible { color:var(--hot); background-size:100% 1px; }
+  .socials { display:flex; gap:8px; }
+  .ico { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; color:var(--ink);
+         border:1px solid var(--ico-line); background:var(--ico-bg); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+         transition:transform .25s cubic-bezier(.34,1.5,.55,1), background .25s, color .25s, border-color .25s; }
+  .ico svg { width:17px; height:17px; }
+  .ico:hover, .ico:focus-visible { transform:translateY(-3px); background:var(--hot); border-color:var(--hot); color:var(--on-hot); outline:none; }
+
+  /* ---- glass orb theme toggle (vanilla take on Rewamp UI's GlassOrbToggle) ---- */
+  .orb-toggle { position:relative; display:flex; align-items:center; justify-content:space-between;
+                width:84px; height:28px; border-radius:999px; border:1px solid var(--track-line); cursor:pointer;
+                background:var(--track); box-shadow:var(--track-shadow); font:500 10.5px Geist, system-ui, sans-serif; color:#fff;
+                transition:background .4s ease, border-color .4s ease, box-shadow .4s ease, transform .2s ease;
+                -webkit-tap-highlight-color:transparent; }
+  .orb-toggle:hover { transform:scale(1.015); } .orb-toggle:active { transform:scale(.985); }
+  .orb-toggle:focus-visible { outline:2px solid var(--hot); outline-offset:4px; }
+  .orb-toggle::before { content:""; position:absolute; inset:-16px -24px; border-radius:50%; background:var(--bloom);
+                        filter:blur(22px); opacity:.35; pointer-events:none; z-index:-1; transition:opacity .45s; }
+  [data-theme="dark"] .orb-toggle::before { opacity:.4; }
+  .lbl { width:50%; text-align:center; transition:opacity .3s ease, transform .3s ease; }
+  .lbl-dark { padding-left:4px; } .lbl-light { padding-right:4px; }
+  [data-theme="dark"]  .lbl-dark  { opacity:0; transform:scale(.9); }
+  [data-theme="light"] .lbl-light { opacity:0; transform:scale(.9); }
+  .orb { position:absolute; top:-5px; left:0; width:36px; height:36px; border-radius:50%; overflow:hidden; pointer-events:none;
+         transform:translateX(-4px); transition:transform .6s cubic-bezier(.34,1.45,.55,1);
+         box-shadow:0 8px 16px -4px rgba(0,0,0,.7), 0 0 10px rgba(255,255,255,.14); }
+  [data-theme="light"] .orb { transform:translateX(52px); }
+  .orb > * { position:absolute; }
+  .orb .blur  { inset:0; -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+  .orb .glass { inset:0; border-radius:50%; border:1px solid rgba(255,255,255,.4);
+                background:radial-gradient(circle at 35% 28%, rgba(255,255,255,.35) 0%, rgba(255,255,255,.08) 35%, rgba(0,0,0,.12) 65%, rgba(0,0,0,.48) 100%); }
+  .orb .spec  { top:3px; left:5px; width:14px; height:7px; border-radius:50%; transform:rotate(-28deg); filter:blur(.5px);
+                background:radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.4) 45%, transparent 80%); }
+  .orb .mens  { bottom:4px; right:5px; width:15px; height:8px; border-radius:50%; transform:rotate(-18deg); filter:blur(1.2px);
+                background:radial-gradient(ellipse at 50% 80%, rgba(255,255,255,.42) 0%, rgba(255,255,255,.08) 60%, transparent 100%); }
+  .orb svg { inset:0; margin:auto; color:#fff; filter:drop-shadow(0 0 7px rgba(255,255,255,.95));
+             transition:opacity .3s ease, transform .3s ease; }
+  .orb .moon { width:12px; height:12px; }
+  .orb .sun  { width:15px; height:15px; }
+  [data-theme="dark"]  .orb .sun  { opacity:0; transform:scale(.4) rotate(-45deg); }
+  [data-theme="light"] .orb .moon { opacity:0; transform:scale(.4) rotate(30deg); }
+  [data-theme="dark"]  .orb .moon { transform:rotate(-38deg); }
+
+  /* glass bubble that pops from any link you click (same glass as the theme orb) */
+  .bubble { position:fixed; z-index:20; width:150px; height:150px; border-radius:50%; pointer-events:none;
+            transform:translate(-50%,-50%) scale(0); border:1px solid rgba(255,255,255,.55);
+            -webkit-backdrop-filter:blur(4px) saturate(1.4); backdrop-filter:blur(4px) saturate(1.4);
+            background:radial-gradient(circle at 34% 27%, rgba(255,255,255,.7) 0%, rgba(255,255,255,.14) 30%,
+                       color-mix(in srgb, var(--hot) 22%, transparent) 62%, color-mix(in srgb, var(--hot) 55%, transparent) 100%);
+            box-shadow:0 0 50px color-mix(in srgb, var(--hot) 45%, transparent), inset 0 -10px 24px rgba(0,0,0,.25); }
+  .bubble::before { content:""; position:absolute; top:12%; left:18%; width:34%; height:17%; border-radius:50%;
+                    transform:rotate(-28deg); background:radial-gradient(ellipse, rgba(255,255,255,.95), transparent 75%); }
+  .bubble-ring { position:fixed; z-index:19; width:150px; height:150px; border-radius:50%; pointer-events:none;
+                 transform:translate(-50%,-50%) scale(0); border:1.5px solid var(--hot); }
+
+  /* circular reveal when switching themes */
+  ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  noscript p { position:fixed; inset:0; display:grid; place-items:center; font-size:20px; font-weight:600; }
+  .fade { display:none; position:fixed; left:0; right:0; height:100px; z-index:1; pointer-events:none; }
+  .fade.top { top:0; background:linear-gradient(var(--bg) 40%, transparent); }
+  .fade.bot { bottom:0; height:130px; background:linear-gradient(transparent, var(--bg) 55%); }
+  @media (max-width:720px) {
+    .fade { display:block; } .mark { font-size:17px; } #cap { font-size:17px; } .mail { font-size:16px; } .ico { width:36px; height:36px; } .bl { max-width:50vw; }
+  }
+  @media (max-width:560px) {
+    /* phone: socials become a full-width bar, caption sits just above it */
+    .br { left:0; flex-direction:row; justify-content:space-between; align-items:center; }
+    .socials { gap:6px; } .ico { width:34px; height:34px; } .ico svg { width:15px; height:15px; }
+    .bl { bottom:50px; max-width:none; right:0; }
+    .fade.bot { height:200px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .orb, .lbl, .orb svg { transition:none; } }
+</style>
+</head>
+<body>
+<main class="sr">
+  <h1>Akash Saladi</h1>
+  <p>saladi.dev — something is cooking. Back soon. Machine learning, computer vision, edge AI, quantum ML and the web.</p>
+</main>
+
+<canvas id="stage" aria-hidden="true"></canvas>
+<div class="fade top"></div><div class="fade bot"></div>
+
+<div class="corner tl"><span class="mark">saladi<i>.</i>dev</span></div>
+<div class="corner tr">
+  <button class="orb-toggle" id="theme" type="button" aria-label="Toggle light and dark theme">
+    <span class="lbl lbl-dark">Dark</span><span class="lbl lbl-light">Light</span>
+    <span class="orb" aria-hidden="true">
+      <span class="blur"></span><span class="glass"></span><span class="spec"></span><span class="mens"></span>
+      <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sun" viewBox="0 0 40 40" fill="currentColor" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+        <circle cx="20" cy="20" r="8" stroke="none"/>
+        <path d="M20 4v3.5M20 32.5V36M4 20h3.5M32.5 20H36M8.7 8.7l2.5 2.5M28.8 28.8l2.5 2.5M8.7 31.3l2.5-2.5M28.8 11.2l2.5-2.5"/>
+      </svg>
+    </span>
+  </button>
+</div>
+<div class="corner bl" aria-live="polite"><span class="num" id="num">01 / 07</span><span id="cap">Hello — I am</span></div>
+<nav class="corner br" aria-label="Contact and social">
+  <a class="mail" href="mailto:akash@saladi.dev" target="_blank" rel="noopener noreferrer">akash@saladi.dev</a>
+  <div class="socials">
+    <a class="ico" href="https://github.com/akashsaladi" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a>
+    <a class="ico" href="https://www.linkedin.com/in/akashsaladi" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+    <a class="ico" href="https://x.com/akash_saladi" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:15px;height:15px"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg></a>
+    <a class="ico" href="https://www.instagram.com/akashsaladi" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/></svg></a>
+  </div>
+</nav>
+
+<noscript><p>Akash Saladi — something's cooking.</p></noscript>
+
+<script>
+(() => {
+  const DISPLAY = '"Bricolage Grotesque", Inter, system-ui, sans-serif';
+  const SERIF = '"Instrument Serif", Georgia, serif';
+  const MONO = '"Geist Mono", ui-monospace, monospace';
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ------------------------------------------------------------ palette ----
+  // Light: the original palette (paper white, signal orange, cobalt, ink black).
+  // Dark: mono neutrals with a single electric-lime accent.
+  // Each theme gives every card its own colours: fill, ink, sub (small print), accent.
+  const LIME = '#c6ff3d';
+  const THEMES = {
+    light: {
+      page: '#f7f7f5',
+      cards: [
+        { fill: ['#efede7', '#e0ded7'], ink: '#111111', sub: '#8a867c', accent: '#2443ff' },                       // I am
+        { fill: ['#ff7333', '#e2360b'], ink: '#140904', sub: 'rgba(255,255,255,.8)', accent: 'rgba(20,9,4,.8)' },  // ఆ
+        { fill: ['#1d1b1c', '#0b0a0b'], ink: '#f1efe9', sub: '#8d8a84', accent: '#8096ff',
+          line: 'rgba(255,255,255,.1)', star: 'rgba(255,255,255,.8)' },                                          // Akash
+        { radial: ['#4f7dff', '#0a2cf0', '#00105e'], ink: '#ffffff', sub: 'rgba(255,255,255,.7)', accent: '#ff5a1f' }, // Saladi
+        { fill: ['#efede7', '#e0ded7'], ink: '#111111', sub: '#8a867c', accent: '#2443ff', line: 'rgba(0,0,0,.12)' }, // .dev
+        { fill: ['#2a2a2a', '#070707'], ink: '255,255,255', sub: 'rgba(255,255,255,.6)' },                       // build
+        { fill: ['#0d0a09', '#0d0a09'], glow: '255,110,40', ring: '#ffd2b8', ink: '#ffffff', accent: '#ff8a4c',
+          sub: '#ffb38a', steam: 'rgba(255,255,255,.55)' },                                                      // cooking
+      ],
+    },
+    dark: {
+      page: '#0a0a0a',
+      cards: [
+        { fill: ['#ffffff', '#e3e3dd'], ink: '#0a0a0a', sub: '#6b6b66', accent: '#0a0a0a' },
+        { fill: ['#d6ff63', '#a6e41a'], ink: '#0a0a0a', sub: 'rgba(10,10,10,.7)', accent: 'rgba(10,10,10,.8)' },
+        { fill: ['#2a2a2a', '#111111'], ink: '#f3f3ee', sub: '#85857f', accent: LIME,
+          line: 'rgba(255,255,255,.12)', star: 'rgba(255,255,255,.85)' },
+        { radial: ['#ffffff', '#f1f1ec', '#dcdcd6'], ink: '#0a0a0a', sub: '#6b6b66', accent: LIME },
+        { fill: ['#2a2a2a', '#111111'], ink: '#f3f3ee', sub: '#85857f', accent: LIME, line: 'rgba(255,255,255,.12)' },
+        { fill: ['#a3a39e', '#6c6c68'], ink: '10,10,10', sub: 'rgba(10,10,10,.7)' },
+        { fill: ['#141414', '#141414'], glow: '198,255,61', ring: '#eaffb8', ink: '#f3f3ee', accent: LIME,
+          sub: LIME, steam: 'rgba(10,10,10,.55)' },
+      ],
+    },
+  };
+  let theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+  let T = THEMES[theme];
+  const rgb = (hex) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+
+  // ------------------------------------------------------------ drawing ----
+  function stadium(c, W, H) {
+    const r = W / 2;
+    c.beginPath(); c.moveTo(0, r); c.arc(r, r, r, Math.PI, 0); c.lineTo(W, H - r);
+    c.arc(r, H - r, r, 0, Math.PI); c.closePath();
+  }
+  function fit(c, text, font, maxW, size) {
+    c.font = font(size);
+    const w = c.measureText(text).width;
+    return w > maxW ? size * maxW / w : size;
+  }
+  const disp = (s, w = 700) => `${w} ${s}px ${DISPLAY}`;
+  const serif = (s) => `italic 400 ${s}px ${SERIF}`;
+  function text(c, t, x, y, font, color, align = 'center', base = 'alphabetic') {
+    c.font = font; c.fillStyle = color; c.textAlign = align; c.textBaseline = base; c.fillText(t, x, y);
+  }
+  function mono(c, t, x, y, size, color, align = 'center') { text(c, t, x, y, `500 ${size}px ${MONO}`, color, align); }
+  // Fill the capsule with the card's colours (vertical gradient or radial glow).
+  function body(c, W, H, S) {
+    stadium(c, W, H);
+    let g;
+    if (S.radial) {
+      g = c.createRadialGradient(W * .38, H * .32, 0, W * .5, H * .5, H * .72);
+      S.radial.forEach((col, i) => g.addColorStop(i / (S.radial.length - 1), col));
+    } else { g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, S.fill[0]); g.addColorStop(1, S.fill[1]); }
+    c.fillStyle = g; c.fill();
+    if (S.line) { c.strokeStyle = S.line; c.lineWidth = 2; c.stroke(); }
+  }
+  // Muggulu / kolam dot grid: the diamond of dots drawn at Telugu doorsteps.
+  function kolam(c, cx, cy, n, gap, r, color) {
+    const mid = (n - 1) / 2; c.fillStyle = color;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+      if (Math.abs(i - mid) + Math.abs(j - mid) > mid) continue;
+      c.beginPath(); c.arc(cx + (i - mid) * gap, cy + (j - mid) * gap, r, 0, 7); c.fill();
+    }
+  }
+  let grain;
+  function grainPattern(c) {
+    if (!grain) {
+      grain = document.createElement('canvas'); grain.width = grain.height = 160;
+      const g = grain.getContext('2d'), img = g.createImageData(160, 160);
+      for (let i = 0; i < img.data.length; i += 4) {
+        const v = Math.random() * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+    }
+    return c.createPattern(grain, 'repeat');
+  }
+
+  const CARDS = [
+    { cap: 'Hello — I am', draw(c, W, H, S) {
+        body(c, W, H, S);
+        mono(c, 'HELLO, WORLD — N°01', W / 2, H * .22, W * .032, S.sub);
+        // "I" in the grotesque, "am" in the italic serif, centred as one line.
+        const s = W * .34; c.font = disp(s); const w1 = c.measureText('I ').width;
+        c.font = serif(s * 1.12); const w2 = c.measureText('am').width;
+        const x = W / 2 - (w1 + w2) / 2, y = H * .58;
+        text(c, 'I ', x, y, disp(s), S.ink, 'left'); text(c, 'am', x + w1, y, serif(s * 1.12), S.ink, 'left');
+        kolam(c, W / 2, H * .7, 3, W * .045, W * .012, S.accent);
+        mono(c, 'A STUDENT DEVELOPER', W / 2, H * .82, W * .03, S.sub);
+        mono(c, 'FROM AMARAVATI, INDIA', W / 2, H * .86, W * .03, S.sub);
+    } },
+    { cap: 'ఆ — the first letter of my name, in Telugu', draw(c, W, H, S) {
+        body(c, W, H, S);
+        kolam(c, W / 2, H * .22, 5, W * .05, W * .011, S.accent);
+        const tel = (s) => `700 ${s}px "Noto Sans Telugu", sans-serif`;
+        const s = Math.min(H * .46, fit(c, 'ఆ', tel, W * .8, H * .46));
+        text(c, 'ఆ', W / 2, H * .6, tel(s), S.ink, 'center', 'middle');
+        mono(c, 'TELUGU — N°02', W / 2, H * .91, W * .032, S.sub);
+    } },
+    { cap: 'Akash — it means “sky”', draw(c, W, H, S) {
+        body(c, W, H, S);
+        c.fillStyle = S.star;
+        [[.3, .16, 1], [.62, .12, .7], [.74, .26, 1.2], [.42, .3, .6], [.24, .4, .8], [.68, .42, .6]].forEach(([x, y, r]) => {
+          c.beginPath(); c.arc(W * x, H * y, W * .009 * r, 0, 7); c.fill(); });
+        mono(c, 'FIRST NAME — N°03', W / 2, H * .5, W * .03, S.sub);
+        const s = fit(c, 'Akash', disp, W * .78, W * .32);
+        text(c, 'Akash', W / 2, H * .66, disp(s), S.ink);
+        text(c, 'means “sky”', W / 2, H * .8, serif(W * .09), S.accent);
+    } },
+    { cap: 'Saladi', draw(c, W, H, S) {
+        body(c, W, H, S);
+        c.save(); c.translate(W * .56, H / 2); c.rotate(-Math.PI / 2);
+        const s = fit(c, 'Saladi', disp, H * .72, W * .5);
+        text(c, 'Saladi', 0, 0, disp(s), S.ink, 'center', 'middle'); c.restore();
+        c.fillStyle = S.accent; c.beginPath(); c.arc(W * .56, H * .1, W * .03, 0, 7); c.fill();
+        mono(c, 'SURNAME — N°04', W / 2, H * .93, W * .03, S.sub);
+    } },
+    { cap: 'saladi.dev — my corner of the internet', draw(c, W, H, S) {
+        body(c, W, H, S);
+        mono(c, 'SALADI — N°05', W / 2, H * .22, W * .032, S.sub);
+        const s = fit(c, 'dev', disp, W * .5, W * .36), y = H * .56;
+        c.font = disp(s); const tw = c.measureText('dev').width, x = W / 2 - (tw + s * .27) / 2;
+        c.fillStyle = S.accent; c.beginPath(); c.arc(x + s * .1, y - s * .09, s * .1, 0, 7); c.fill();
+        text(c, 'dev', x + s * .27, y, disp(s), S.ink, 'left');
+        c.strokeStyle = S.line; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(W * .25, H * .68); c.lineTo(W * .75, H * .68); c.stroke();
+        text(c, 'my corner of the internet', W / 2, H * .76, serif(W * .068), S.ink);
+        mono(c, 'EST. 2026', W / 2, H * .82, W * .03, S.sub);
+    } },
+    { cap: 'ML · Computer Vision · Edge AI · Quantum · Web', draw(c, W, H, S) {
+        body(c, W, H, S);
+        text(c, 'what I build', W / 2, H * .21, serif(W * .085), S.sub);
+        const words = ['Vision.', 'Edge AI.', 'Quantum.', 'Web.'];
+        const s = fit(c, 'Quantum.', disp, W * .64, W * .17);
+        words.forEach((w, i) => text(c, w, W * .18, H * .38 + i * s * 1.1, disp(s), `rgba(${S.ink},${1 - i * .2})`, 'left'));
+        mono(c, 'ML × HARDWARE × CODE — N°06', W / 2, H * .86, W * .028, S.sub);
+    } },
+    { cap: 'Something is cooking. Back soon.', draw(c, W, H, S) {
+        body(c, W, H, S);
+        const cx = W / 2, cy = H * .6;
+        c.save(); stadium(c, W, H); c.clip();
+        const g = c.createRadialGradient(cx, cy, 0, cx, cy, W * .62);
+        g.addColorStop(0, `rgba(${S.glow},.92)`); g.addColorStop(.45, `rgba(${S.glow},.32)`); g.addColorStop(1, `rgba(${S.glow},0)`);
+        c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+        c.strokeStyle = S.ring; c.lineWidth = W * .01;
+        c.beginPath(); c.arc(cx, cy, W * .22, 0, 7); c.stroke();
+        c.strokeStyle = S.steam; c.lineWidth = W * .012; c.lineCap = 'round';
+        for (let k = -1; k <= 1; k++) {           // steam
+          const x0 = cx + k * W * .1; c.beginPath(); c.moveTo(x0, cy - W * .05);
+          c.bezierCurveTo(x0 + W * .05, cy - W * .09, x0 - W * .05, cy - W * .13, x0, cy - W * .17); c.stroke();
+        }
+        const s = fit(c, 'Something’s', disp, W * .76, W * .19);
+        text(c, 'Something’s', W / 2, H * .26, disp(s), S.ink);
+        text(c, 'cooking.', W / 2, H * .26 + s * 1.12, serif(s * 1.2), S.accent);
+        if (tasted !== null) {                    // total visitors so far
+          const line = `${tasted.toLocaleString('en-IN')} ${tasted === 1 ? 'person has' : 'people have'} tasted this dish`;
+          const f = (z) => `italic 400 ${z}px ${SERIF}`;
+          text(c, line, W / 2, H * .845, f(fit(c, line, f, W * .78, W * .068)), S.ink);
+        }
+        mono(c, 'COMING SOON — N°07', W / 2, H * .91, W * .032, S.sub);
+    } },
+  ];
+
+  // ---------------------------------------------------------- visitors -----
+  // All-time total, kept by Abacus (free, no account). Each browser adds one,
+  // once; after that it only reads. Previews count separately from the live site.
+  let tasted = null;
+  async function loadTasted() {
+    const live = /(^|\.)saladi\.dev$/.test(location.hostname);
+    const url = `https://abacus.jasoncameron.dev/%s/saladi-dev/${live ? 'tasted' : 'tasted-preview'}`;
+    let first = true;
+    try { first = !localStorage.getItem('saladi-tasted'); } catch (e) {}
+    try {
+      let res = await fetch(url.replace('%s', first ? 'hit' : 'get'));
+      if (!res.ok && !first) res = await fetch(url.replace('%s', 'hit'));   // key not made yet
+      const json = await res.json();
+      if (typeof json.value !== 'number') return;
+      tasted = json.value;
+      try { localStorage.setItem('saladi-tasted', '1'); } catch (e) {}
+      if (pitch) { buildStrip(); render(); }
+    } catch (e) { /* counter is a nice-to-have: stay quiet if it's down */ }
+  }
+
+  // ------------------------------------------------------------- layout ----
+  let stage = document.getElementById('stage');
+  const capEl = document.getElementById('cap'), numEl = document.getElementById('num');
+  const strip = document.createElement('canvas');
+  let gl = null, ctx2 = null, prog, tex, U = {};
+  let vw, vh, dpr, W, H, gap, pitch, stripH, scroll = 0, base = 0;
+
+  try { gl = stage.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: true }); } catch (e) {}
+  if (!gl) ctx2 = stage.getContext('2d');
+  const maxTex = gl ? gl.getParameter(gl.MAX_TEXTURE_SIZE) : 8192;
+
+  function buildStrip() {
+    const k = Math.min(dpr * 1.25, (maxTex - 2) / stripH);
+    strip.width = Math.round(W * k); strip.height = Math.round(stripH * k);
+    const c = strip.getContext('2d');
+    c.fillStyle = T.page; c.fillRect(0, 0, strip.width, strip.height);
+    const pat = grainPattern(c);
+    CARDS.forEach((card, i) => {
+      c.save(); c.scale(k, k); c.translate(0, i * pitch + gap / 2);
+      c.save(); card.draw(c, W, H, T.cards[i]); c.restore();
+      c.save(); stadium(c, W, H); c.clip();
+      c.globalAlpha = .07; c.globalCompositeOperation = 'overlay'; c.fillStyle = pat; c.fillRect(0, 0, W, H);
+      c.restore(); c.restore();
+    });
+    if (gl) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, strip); }
+  }
+
+  function layout() {
+    const oldPitch = pitch;
+    vw = innerWidth; vh = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+    H = Math.max(200, Math.min(vh * .37, 460));
+    W = H * .75;
+    if (W > vw * .6) { W = vw * .6; H = W / .75; }
+    gap = H * .13; pitch = H + gap; stripH = pitch * CARDS.length;
+    base = reduceMotion ? 0 : pitch * .4;
+    const start = Math.max(0, (parseInt(new URLSearchParams(location.search).get('card'), 10) || 1) - 1) % CARDS.length;
+    scroll = oldPitch ? scroll * pitch / oldPitch : start * pitch + gap / 2 + H / 2 - vh / 2;   // ?card=N starts there
+    stage.width = Math.round(vw * dpr); stage.height = Math.round(vh * dpr);
+    if (gl) gl.viewport(0, 0, stage.width, stage.height);
+    buildStrip();
+  }
+
+  // ------------------------------------------------------------- shader ----
+  const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision highp float;
+  uniform sampler2D uTex; uniform vec2 uRes; uniform float uScroll,uW,uStrip,uDpr; uniform vec3 uBg;
+  vec3 samp(float x, float y){
+    float lx = x - (uRes.x*0.5 - uW*0.5);
+    if (lx < 0.0 || lx > uW) return uBg;
+    return texture2D(uTex, vec2(lx/uW, mod(y, uStrip)/uStrip)).rgb;
+  }
+  void main(){
+    vec2 p = gl_FragCoord.xy / uDpr; p.y = uRes.y - p.y;
+    float cy = uRes.y*0.5, cx = uRes.x*0.5;
+    float d = (p.y - cy) / cy, sg = sign(d);
+    float s = smoothstep(0.3, 1.0, abs(d)); s *= s;          // lens strength, 0 in the middle
+    if (s < 0.001) { gl_FragColor = vec4(samp(p.x, p.y + uScroll), 1.0); return; }
+    float dx = p.x - cx;
+    float ys = p.y - sg*s*uRes.y*0.05 + uScroll;              // stretch away from the centre
+    float st = 1.0 + 0.42*s;                                  // flare wider
+    float ca = 0.085*s;                                       // chromatic split
+    float shift = sg*ca*uRes.y*0.06;
+    float blur = s*uRes.y*0.035;
+    vec3 col = vec3(0.0); float tot = 0.0;
+    for (int i = 0; i < 9; i++) {
+      float t = float(i)/8.0 - 0.5, w = 1.0 - abs(t)*1.4;
+      float oy = t*blur, ox = t*blur*0.3;
+      col.r += w*samp(cx + dx/(st*(1.0+ca)) + ox, ys + oy + shift).r;
+      col.g += w*samp(cx + dx/st + ox, ys + oy).g;
+      col.b += w*samp(cx + dx/(st*(1.0-ca)) + ox, ys + oy - shift).b;
+      tot += w;
+    }
+    gl_FragColor = vec4(col/tot, 1.0);
+  }`;
+
+  function initGL() {
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog); gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['uTex', 'uRes', 'uScroll', 'uW', 'uStrip', 'uDpr', 'uBg'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  }
+
+  function render() {
+    if (gl) {
+      gl.uniform2f(U.uRes, vw, vh); gl.uniform1f(U.uScroll, scroll); gl.uniform1f(U.uW, W);
+      gl.uniform1f(U.uStrip, stripH); gl.uniform1f(U.uDpr, stage.width / vw); gl.uniform3fv(U.uBg, rgb(T.page));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    } else {                                                  // no WebGL: plain scrolling column
+      const c = ctx2; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = T.page; c.fillRect(0, 0, vw, vh);
+      const off = ((scroll % stripH) + stripH) % stripH;
+      for (let y = -off; y < vh; y += stripH) c.drawImage(strip, vw / 2 - W / 2, y, W, stripH);
+    }
+  }
+
+  // -------------------------------------------------------------- theme ----
+  const toggle = document.getElementById('theme');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    theme = t; T = THEMES[t];
+    document.documentElement.dataset.theme = t;
+    meta.setAttribute('content', T.page);
+    toggle.setAttribute('aria-pressed', String(t === 'light'));
+    if (pitch) { buildStrip(); render(); }
+  }
+  toggle.addEventListener('click', () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('saladi-theme', next); } catch (e) {}
+    if (!document.startViewTransition || reduceMotion) return applyTheme(next);
+    const r = toggle.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => applyTheme(next)).ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::view-transition-new(root)' });
+    });
+  });
+  applyTheme(theme);
+
+  // ------------------------------------------------------ link bubbles ---
+  // Every link, email included, opens in a new tab with a glass bubble pop.
+  function bubble(x, y) {
+    if (reduceMotion) return;
+    const ease = 'cubic-bezier(.2,.7,.2,1)', at = (sc) => `translate(-50%,-50%) scale(${sc})`;
+    const b = document.createElement('span'); b.className = 'bubble';
+    const ring = document.createElement('span'); ring.className = 'bubble-ring';
+    for (const el of [b, ring]) { el.style.left = x + 'px'; el.style.top = y + 'px'; document.body.appendChild(el); }
+    b.animate([{ transform: at(0), opacity: 1 }, { transform: at(1.05), opacity: 1, offset: .5 },
+               { transform: at(.96), opacity: 1, offset: .68 }, { transform: at(1.5), opacity: 0 }],
+              { duration: 950, easing: ease }).onfinish = () => b.remove();
+    ring.animate([{ transform: at(.3), opacity: .9 }, { transform: at(2.6), opacity: 0 }],
+                 { duration: 900, delay: 120, easing: ease, fill: 'backwards' }).onfinish = () => ring.remove();
+  }
+  document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    const r = a.getBoundingClientRect(), keyboard = e.detail === 0;
+    bubble(keyboard ? r.left + r.width / 2 : e.clientX, keyboard ? r.top + r.height / 2 : e.clientY);
+    window.open(a.href, '_blank', 'noopener,noreferrer');             // email too; opened in the click so it isn't blocked
+  });
+
+  // -------------------------------------------------------- caption sync ---
+  let shown = -1;
+  function syncCaption() {
+    const y = (((scroll + vh / 2) % stripH) + stripH) % stripH;
+    const i = Math.min(CARDS.length - 1, Math.floor(y / pitch));
+    if (i === shown) return;
+    shown = i;
+    numEl.textContent = `${String(i + 1).padStart(2, '0')} / ${String(CARDS.length).padStart(2, '0')}`;
+    capEl.textContent = CARDS[i].cap;
+    capEl.animate([{ opacity: 0, transform: 'translateY(8px)', filter: 'blur(6px)' },
+                   { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+                  { duration: 650, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+
+  // ------------------------------------------------------------ motion -----
+  let boost = 0, dragging = false, lastY = 0, lastT = 0, dragV = 0, prev = 0;
+  function bindInput() {
+    addEventListener('wheel', e => {
+      e.preventDefault();
+      boost = Math.max(-5000, Math.min(5000, boost + e.deltaY * (e.deltaMode === 1 ? 16 : 1) * 3));
+    }, { passive: false });
+    stage.addEventListener('pointerdown', e => {
+      dragging = true; lastY = e.clientY; lastT = performance.now(); dragV = 0; stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const now = performance.now(), dy = e.clientY - lastY;
+      scroll -= dy; dragV = dragV * .6 + (-dy / Math.max(1, now - lastT) * 1000) * .4;
+      lastY = e.clientY; lastT = now;
+    });
+    const release = () => { if (dragging) { dragging = false; boost = dragV - base; } };
+    stage.addEventListener('pointerup', release); stage.addEventListener('pointercancel', release);
+    addEventListener('keydown', e => {
+      if (e.target.closest && e.target.closest('button, a')) return;   // let the toggle and links own their keys
+      if (['ArrowDown', 'PageDown', ' '].includes(e.key)) boost += pitch * 3;
+      if (['ArrowUp', 'PageUp'].includes(e.key)) boost -= pitch * 3;
+    });
+  }
+
+  function frame(t) {
+    const dt = Math.min(.05, prev ? (t - prev) / 1000 : 0); prev = t;
+    if (!dragging) { scroll += (base + boost) * dt; boost *= Math.exp(-dt * 2.4); }
+    render(); syncCaption();
+    requestAnimationFrame(frame);
+  }
+
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
+
+  // --------------------------------------------------------------- boot ----
+  const fonts = Promise.all([
+    document.fonts.load(`700 80px ${DISPLAY}`), document.fonts.load(`italic 400 80px ${SERIF}`),
+    document.fonts.load(`500 20px ${MONO}`), document.fonts.load('700 80px "Noto Sans Telugu"', 'ఆ'),
+  ]);
+  Promise.race([fonts, new Promise(r => setTimeout(r, 2500))]).then(() => {
+    if (gl) { try { initGL(); } catch (e) {
+      console.warn(e); gl = null;                       // a WebGL canvas can't become 2D: swap in a fresh one
+      const fresh = stage.cloneNode(); stage.replaceWith(fresh); stage = fresh; ctx2 = stage.getContext('2d');
+    } }
+    bindInput();
+    layout();
+    loadTasted();
+    requestAnimationFrame(frame);
+    stage.classList.add('on'); document.body.classList.add('ready');
+  });
+})();
+</script>
+</body>
+</html>
