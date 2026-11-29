@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Akash Saladi — something's cooking</title>
-<meta name="description" content="saladi.dev — the personal site of Akash Saladi. Something is cooking. Back soon.">
+<title>Akash Saladi · something's cooking</title>
+<meta name="description" content="saladi.dev is the personal site of Akash Saladi. Something is cooking. Back soon.">
 <meta name="theme-color" content="#0a0a0a">
-<meta property="og:title" content="Akash Saladi — something's cooking">
+<meta property="og:title" content="Akash Saladi · something's cooking">
 <meta property="og:description" content="saladi.dev is coming soon.">
 <meta property="og:url" content="https://saladi.dev">
 <meta property="og:type" content="website">
@@ -136,7 +136,7 @@
 <body>
 <main class="sr">
   <h1>Akash Saladi</h1>
-  <p>saladi.dev — something is cooking. Back soon. Machine learning, computer vision, edge AI, quantum ML and the web.</p>
+  <p>saladi.dev: something is cooking. Back soon. Machine learning, computer vision, edge AI, quantum ML and the web.</p>
 </main>
 
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -156,7 +156,7 @@
     </span>
   </button>
 </div>
-<div class="corner bl" aria-live="polite"><span class="num" id="num">01 / 07</span><span id="cap">Hello — I am</span></div>
+<div class="corner bl" aria-live="polite"><span class="num" id="num">01 / 07</span><span id="cap">Hello, I am</span></div>
 <nav class="corner br" aria-label="Contact and social">
   <a class="mail" href="mailto:akash@saladi.dev" target="_blank" rel="noopener noreferrer">akash@saladi.dev</a>
   <div class="socials">
@@ -171,7 +171,7 @@
   </div>
 </nav>
 
-<noscript><p>Akash Saladi — something's cooking.</p></noscript>
+<noscript><p>Akash Saladi. Something's cooking.</p></noscript>
 
 <script>
 (() => {
@@ -269,9 +269,9 @@
   }
 
   const CARDS = [
-    { cap: 'Hello — I am', draw(c, W, H, S) {
+    { cap: 'Hello, I am', draw(c, W, H, S) {
         body(c, W, H, S);
-        mono(c, 'HELLO, WORLD — N°01', W / 2, H * .22, W * .032, S.sub);
+        mono(c, 'HELLO, WORLD · N°01', W / 2, H * .22, W * .032, S.sub);
         // "I" in the grotesque, "am" in the italic serif, centred as one line.
         const s = W * .34; c.font = disp(s); const w1 = c.measureText('I ').width;
         c.font = serif(s * 1.12); const w2 = c.measureText('am').width;
@@ -281,20 +281,20 @@
         mono(c, 'A STUDENT DEVELOPER', W / 2, H * .82, W * .03, S.sub);
         mono(c, 'FROM AMARAVATI, INDIA', W / 2, H * .86, W * .03, S.sub);
     } },
-    { cap: 'ఆ — the first letter of my name, in Telugu', draw(c, W, H, S) {
+    { cap: 'ఆ, the first letter of my name in Telugu', draw(c, W, H, S) {
         body(c, W, H, S);
         kolam(c, W / 2, H * .22, 5, W * .05, W * .011, S.accent);
         const tel = (s) => `700 ${s}px "Noto Sans Telugu", sans-serif`;
         const s = Math.min(H * .46, fit(c, 'ఆ', tel, W * .8, H * .46));
         text(c, 'ఆ', W / 2, H * .6, tel(s), S.ink, 'center', 'middle');
-        mono(c, 'TELUGU — N°02', W / 2, H * .91, W * .032, S.sub);
+        mono(c, 'TELUGU · N°02', W / 2, H * .91, W * .032, S.sub);
     } },
-    { cap: 'Akash — it means “sky”', draw(c, W, H, S) {
+    { cap: 'Akash, which means “sky”', draw(c, W, H, S) {
         body(c, W, H, S);
         c.fillStyle = S.star;
         [[.3, .16, 1], [.62, .12, .7], [.74, .26, 1.2], [.42, .3, .6], [.24, .4, .8], [.68, .42, .6]].forEach(([x, y, r]) => {
           c.beginPath(); c.arc(W * x, H * y, W * .009 * r, 0, 7); c.fill(); });
-        mono(c, 'FIRST NAME — N°03', W / 2, H * .5, W * .03, S.sub);
+        mono(c, 'FIRST NAME · N°03', W / 2, H * .5, W * .03, S.sub);
         const s = fit(c, 'Akash', disp, W * .78, W * .32);
         text(c, 'Akash', W / 2, H * .66, disp(s), S.ink);
         text(c, 'means “sky”', W / 2, H * .8, serif(W * .09), S.accent);
@@ -305,11 +305,11 @@
         const s = fit(c, 'Saladi', disp, H * .72, W * .5);
         text(c, 'Saladi', 0, 0, disp(s), S.ink, 'center', 'middle'); c.restore();
         c.fillStyle = S.accent; c.beginPath(); c.arc(W * .56, H * .1, W * .03, 0, 7); c.fill();
-        mono(c, 'SURNAME — N°04', W / 2, H * .93, W * .03, S.sub);
+        mono(c, 'SURNAME · N°04', W / 2, H * .93, W * .03, S.sub);
     } },
-    { cap: 'saladi.dev — my corner of the internet', draw(c, W, H, S) {
+    { cap: 'saladi.dev, my corner of the internet', draw(c, W, H, S) {
         body(c, W, H, S);
-        mono(c, 'SALADI — N°05', W / 2, H * .22, W * .032, S.sub);
+        mono(c, 'SALADI · N°05', W / 2, H * .22, W * .032, S.sub);
         const s = fit(c, 'dev', disp, W * .5, W * .36), y = H * .56;
         c.font = disp(s); const tw = c.measureText('dev').width, x = W / 2 - (tw + s * .27) / 2;
         c.fillStyle = S.accent; c.beginPath(); c.arc(x + s * .1, y - s * .09, s * .1, 0, 7); c.fill();
@@ -325,7 +325,7 @@
         const words = ['Vision.', 'Edge AI.', 'Quantum.', 'Web.'];
         const s = fit(c, 'Quantum.', disp, W * .64, W * .17);
         words.forEach((w, i) => text(c, w, W * .18, H * .38 + i * s * 1.1, disp(s), `rgba(${S.ink},${1 - i * .2})`, 'left'));
-        mono(c, 'ML × HARDWARE × CODE — N°06', W / 2, H * .86, W * .028, S.sub);
+        mono(c, 'ML × HARDWARE × CODE · N°06', W / 2, H * .86, W * .028, S.sub);
     } },
     { cap: 'Something is cooking. Back soon.', draw(c, W, H, S) {
         body(c, W, H, S);
@@ -349,7 +349,7 @@
           const f = (z) => `italic 400 ${z}px ${SERIF}`;
           text(c, line, W / 2, H * .845, f(fit(c, line, f, W * .78, W * .068)), S.ink);
         }
-        mono(c, 'COMING SOON — N°07', W / 2, H * .91, W * .032, S.sub);
+        mono(c, 'COMING SOON · N°07', W / 2, H * .91, W * .032, S.sub);
     } },
   ];
 
