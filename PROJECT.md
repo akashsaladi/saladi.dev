@@ -67,6 +67,8 @@ All dates 2026-11-29 unless noted. Built with Claude Code in one long session.
 11. **Certifications.** Hosted the Keysight and WISER certificates under `/certifications/`, then built the `/certifications` page in the site's style. Fixed the Keysight PDF's built-in title, which was misspelled "SRM Certifiactes".
 12. **Footer.** Built a shared footer with a full-width "Akash Saladi" wordmark and "Interested? Let's connect." It was added to the homepage too, but Akash asked to keep the homepage full screen, so the footer lives on the other pages only.
 
+13. **Tab title.** The homepage title (browser tab and link previews) is "Sky Saladi · something's cooking". Akash means "sky", so this is a deliberate play on the name. Other pages keep "Akash Saladi".
+
 ## Open items
 
 - Email forwarding for `akash@saladi.dev` not confirmed working.
