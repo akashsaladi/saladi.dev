@@ -15,7 +15,7 @@ The personal website of **Akash Saladi** (full name Harsha Siva Akash Saladi), a
 | URL | File | What it is |
 |---|---|---|
 | `/` | `index.html` | Homepage: the card column. Full screen, no scrolling, no footer (by design). |
-| `/certifications` | `certifications/index.html` | Card grid of 5 certifications, with the shared footer. |
+| `/certifications` | `certifications/index.html` | Card grid of 5 certifications, with the shared footer. Smooth scrolling (Lenis 1.1.13 from unpkg, desktop only) and fade-up reveals on scroll. |
 | `/resume` | `resume.pdf` | One-page resume PDF (rewrite in `vercel.json`). |
 | `/certifications/*.pdf`, `*.jpg` | `certifications/` | Original certificate files. `certifications/thumbs/` holds small preview images. |
 | `/favicon.svg` | `favicon.svg` | Telugu letter ఆ, dark on orange (the light-theme card). |
@@ -68,6 +68,8 @@ All dates 2026-11-29 unless noted. Built with Claude Code in one long session.
 12. **Footer.** Built a shared footer with a full-width "Akash Saladi" wordmark and "Interested? Let's connect." It was added to the homepage too, but Akash asked to keep the homepage full screen, so the footer lives on the other pages only.
 
 13. **Tab title.** Briefly "Sky Saladi · something's cooking" (Akash means "sky"), then set to just "Akash Saladi" at Akash's request. Keep it that way.
+
+14. **Smoother certifications page.** Scrolling stuttered, mainly on phones: the footer wordmark re-measured itself on every resize event, which phones fire while scrolling as the address bar hides; the card labels used a backdrop blur that is redrawn every frame. Fixed both (refit only when the width changes; solid label background), decoded images asynchronously, and added Lenis smooth scrolling plus fade-up reveals. The bottom wordmark only fades (no slide) so it can always reach its trigger.
 
 ## Open items
 

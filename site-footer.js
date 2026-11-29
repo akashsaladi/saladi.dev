@@ -38,7 +38,8 @@
   // Back to top scrolls smoothly instead of jumping.
   el.querySelector('a[href="#top"]').addEventListener('click', e => {
     e.preventDefault();
-    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (window.lenis) window.lenis.scrollTo(0, { duration: 1.4 });
+    else scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
 
   // Size the wordmark so it spans the full width, whatever the screen.
@@ -48,7 +49,12 @@
     const avail = word.clientWidth - parseFloat(getComputedStyle(word).paddingLeft) * 2;
     word.style.fontSize = (100 * avail / fit.scrollWidth) + 'px';
   };
-  size();
+  let lastW = 0, raf = 0;
+  const refit = () => {                       // phones fire resize while scrolling (URL bar); ignore height-only changes
+    if (word.clientWidth === lastW) return;
+    lastW = word.clientWidth; cancelAnimationFrame(raf); raf = requestAnimationFrame(size);
+  };
+  size(); lastW = word.clientWidth;
   if (document.fonts) document.fonts.ready.then(size);
-  addEventListener('resize', size);
+  addEventListener('resize', refit, { passive: true });
 })();
