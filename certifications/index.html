@@ -49,7 +49,8 @@
 
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:16px; }
   .card { display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:24px;
-          overflow:hidden; transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .25s, background .35s; }
+          overflow:hidden; transition:transform .35s cubic-bezier(.2,.7,.2,1), border-color .25s, background .35s,
+          opacity .9s ease, translate 1s cubic-bezier(.2,.7,.2,1); }
   .card:hover { transform:translateY(-4px); border-color:color-mix(in srgb, var(--hot) 55%, var(--line)); }
   .thumb { position:relative; aspect-ratio:16 / 10; background:var(--surface-2); overflow:hidden; }
   .thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
@@ -59,8 +60,7 @@
   .thumb.oracle { background:linear-gradient(145deg, #c74634, #8a2416); color:#fff; }
   .thumb.google { background:linear-gradient(145deg, #1a73e8, #0b3d91); color:#fff; }
   .tag { position:absolute; top:14px; left:14px; font-family:"Geist Mono", monospace; font-size:11px; letter-spacing:.1em;
-         text-transform:uppercase; padding:6px 10px; border-radius:999px; background:rgba(10,10,10,.62); color:#fff;
-         -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+         text-transform:uppercase; padding:6px 10px; border-radius:999px; background:rgba(10,10,10,.74); color:#fff; }
   .body { display:flex; flex-direction:column; gap:10px; padding:20px 20px 22px; flex:1; }
   .issuer { font-family:"Geist Mono", monospace; font-size:12px; letter-spacing:.06em; color:var(--muted); text-transform:uppercase; }
   .card h2 { font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:21px; line-height:1.18; letter-spacing:-.015em; }
@@ -90,6 +90,13 @@
   .orb svg { position:absolute; inset:0; margin:auto; color:#fff; filter:drop-shadow(0 0 6px rgba(255,255,255,.9)); transition:opacity .3s; }
   .orb .moon { width:12px; height:12px; } .orb .sun { width:15px; height:15px; }
   [data-theme="dark"] .orb .sun, [data-theme="light"] .orb .moon { opacity:0; }
+  /* smooth scroll (Lenis) and scroll-in reveals */
+  html.lenis, html.lenis body { height:auto; }
+  .lenis.lenis-smooth { scroll-behavior:auto !important; }
+  .js-reveal .reveal { opacity:0; translate:0 32px; }
+  .reveal { transition:opacity .9s ease, translate 1s cubic-bezier(.2,.7,.2,1); }
+  .js-reveal .reveal.in { opacity:1; translate:0 0; }
+  .js-reveal .sf-word.reveal { translate:0 0; }   /* last thing on the page: fade only, so it can always come into view */
   @media (prefers-reduced-motion: reduce) { *, *::before { transition:none !important; } }
 </style>
 </head>
@@ -144,7 +151,7 @@
     </article>
 
     <article class="card">
-      <div class="thumb"><img src="/certifications/thumbs/wiser-quantum-fundamentals.jpg" alt="WISER Quantum Fundamentals certificate awarded to Saladi Harsha Siva Akash" loading="lazy"><span class="tag">Quantum</span></div>
+      <div class="thumb"><img src="/certifications/thumbs/wiser-quantum-fundamentals.jpg" alt="WISER Quantum Fundamentals certificate awarded to Saladi Harsha Siva Akash" loading="lazy" decoding="async"><span class="tag">Quantum</span></div>
       <div class="body">
         <p class="issuer">WISER · Qubitech · Amaravati Quantum Valley</p>
         <h2>Quantum Fundamentals Program</h2>
@@ -154,7 +161,7 @@
     </article>
 
     <article class="card">
-      <div class="thumb"><img src="/certifications/thumbs/keysight-quantumpro-workshop.jpg" alt="Certificate of participation, Quantum Qubit Design using Keysight QuantumPro" loading="lazy"><span class="tag">Quantum</span></div>
+      <div class="thumb"><img src="/certifications/thumbs/keysight-quantumpro-workshop.jpg" alt="Certificate of participation, Quantum Qubit Design using Keysight QuantumPro" loading="lazy" decoding="async"><span class="tag">Quantum</span></div>
       <div class="body">
         <p class="issuer">Infinipoint Technologies · SRM University AP</p>
         <h2>Hands-on Workshop: Quantum Qubit Design using Keysight QuantumPro</h2>
@@ -167,6 +174,7 @@
 </div>
 <footer class="site-footer" data-site-footer></footer>
 <script src="/site-footer.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
 <script>
   const toggle = document.getElementById('theme'), meta = document.querySelector('meta[name="theme-color"]');
   const sync = () => { const t = document.documentElement.dataset.theme;
@@ -178,6 +186,27 @@
     sync();
   });
   sync();
+
+  // Smooth scrolling on desktop (Lenis leaves touch scrolling native) and fade-up reveals.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('DOMContentLoaded', () => {
+    if (!calm && window.Lenis) {
+      window.lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+      const loop = (t) => { window.lenis.raf(t); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+    if (calm || !('IntersectionObserver' in window)) return;
+    const items = [...document.querySelectorAll('.hero > *, .card, .sf-top > *, .sf-bottom, .sf-word')];
+    items.forEach((el, i) => {
+      el.classList.add('reveal');
+      if (el.classList.contains('card')) el.style.transitionDelay = `0s, 0s, 0s, ${(i % 3) * 90}ms, ${(i % 3) * 90}ms`;
+    });
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -4% 0px', threshold: 0.01 });
+    items.forEach(el => io.observe(el));
+  });
 </script>
 </body>
 </html>
