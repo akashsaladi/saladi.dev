@@ -15,6 +15,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/site-footer.css">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..600&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root, :root[data-theme="dark"] {
@@ -71,8 +72,6 @@
   .btn:hover, .btn:focus-visible { background:var(--hot); color:var(--on-hot); border-color:var(--hot); outline:none; }
   .btn svg { width:14px; height:14px; }
 
-  footer { margin-top:56px; display:flex; flex-wrap:wrap; gap:12px 24px; justify-content:space-between; color:var(--muted); font-size:14px; }
-  footer a { text-decoration:none; } footer a:hover { color:var(--hot); }
 
   /* small version of the site's glass orb theme toggle */
   .orb-toggle { position:relative; display:flex; align-items:center; justify-content:space-between; width:84px; height:28px;
@@ -94,7 +93,7 @@
   @media (prefers-reduced-motion: reduce) { *, *::before { transition:none !important; } }
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
   <header>
     <a class="mark" href="/">saladi<i>.</i>dev</a>
@@ -165,11 +164,9 @@
     </article>
   </main>
 
-  <footer>
-    <span>© 2026 Akash Saladi</span>
-    <span><a href="/resume" target="_blank" rel="noopener">Resume</a> · <a href="https://github.com/akashsaladi" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="mailto:akash@saladi.dev">akash@saladi.dev</a></span>
-  </footer>
 </div>
+<footer class="site-footer" data-site-footer></footer>
+<script src="/site-footer.js" defer></script>
 <script>
   const toggle = document.getElementById('theme'), meta = document.querySelector('meta[name="theme-color"]');
   const sync = () => { const t = document.documentElement.dataset.theme;
