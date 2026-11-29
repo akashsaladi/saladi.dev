@@ -8,7 +8,7 @@
     <div class="sf-inner">
       <div class="sf-top">
         <div>
-          <p class="sf-kicker">Something's cooking.<br>Let's build something.</p>
+          <p class="sf-kicker">Interested?<br>Let's connect.</p>
           <a class="sf-mail" href="mailto:akash@saladi.dev">akash@saladi.dev</a>
         </div>
         <nav class="sf-cols" aria-label="Footer">
