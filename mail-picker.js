@@ -2,7 +2,9 @@
 // or your default mail app. If nothing is picked within 5 seconds the default app opens.
 // Uses the page's own colour tokens (--bg, --ink, --muted, --hot, --on-hot).
 (() => {
-  const WAIT = 5000;
+  // Browsers only let a page open an outside app (mailto) for ~5s after a click,
+  // so the countdown reads 5 but really runs 4.5s to land inside that window.
+  const WAIT = 4500;
   const css = `
   .mp-back { position:fixed; inset:0; z-index:50; }
   .mp { position:fixed; z-index:51; width:min(340px, calc(100vw - 32px)); padding:16px; border-radius:22px;
@@ -26,6 +28,10 @@
   .mp-opt.mp-default { background:var(--ink); color:var(--bg); border-color:var(--ink); }
   .mp-opt.mp-default:hover, .mp-opt.mp-default:focus-visible { background:var(--hot); color:var(--on-hot); border-color:var(--hot); }
   .mp-foot { margin-top:12px; font:500 11.5px "Geist Mono", ui-monospace, monospace; letter-spacing:.03em; color:var(--muted); }
+  .mp-opt.mp-default.mp-nudge { background:var(--hot); color:var(--on-hot); border-color:var(--hot);
+                                animation:mp-nudge 1.2s ease-in-out infinite; }
+  @keyframes mp-nudge { 0%, 100% { box-shadow:0 0 0 0 color-mix(in srgb, var(--hot) 55%, transparent); }
+                        50% { box-shadow:0 0 0 6px color-mix(in srgb, var(--hot) 0%, transparent); } }
   .mp-bar { position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--hot); transform-origin:0 50%; }
   @media (max-width:560px) { .mp { left:16px !important; right:16px; top:auto !important; bottom:16px; width:auto; } }`;
 
@@ -86,13 +92,21 @@
     const bar = box.querySelector('.mp-bar'), foot = box.querySelector('.mp-foot');
     let n = box.querySelector('.mp-n');
     const anim = bar.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: WAIT, easing: 'linear', fill: 'forwards' });
-    anim.onfinish = () => mailApp(href);
+    anim.onfinish = () => {
+      // Still inside the click's permission window: open the app. Otherwise (paused too long,
+      // or Safari's ~1s window) the browser would silently ignore it, so ask for one tap instead.
+      if (!navigator.userActivation || navigator.userActivation.isActive) return mailApp(href);
+      const btn = box.querySelector('[data-app]');
+      stop('Tap the button to open your mail app.');
+      btn.lastChild.textContent = 'Tap to open your mail app';
+      btn.classList.add('mp-nudge'); btn.focus({ preventScroll: true });
+    };
     open = { box, back, bar, anim, link, tick: 0 };
     const tick = () => {
       if (!open || open.anim !== anim) return;
       cancelAnimationFrame(open.tick);
       if (anim.playState !== 'running' && anim.currentTime) return;
-      n.textContent = Math.max(1, Math.ceil((WAIT - (anim.currentTime || 0)) / 1000));
+      n.textContent = Math.max(1, Math.ceil((WAIT + 500 - (anim.currentTime || 0)) / 1000));
       open.tick = requestAnimationFrame(tick);
     };
     tick();

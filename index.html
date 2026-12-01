@@ -599,7 +599,7 @@
   function syncCaption() {
     const y = (((scroll + vh / 2) % stripH) + stripH) % stripH;
     const i = Math.min(CARDS.length - 1, Math.floor(y / pitch));
-    if (i === shown) return;
+    if (i === shown || !(i >= 0)) return;       // zero-size window: nothing laid out yet
     shown = i;
     showHire(i === HIRE);
     numEl.textContent = `${String(i + 1).padStart(2, '0')} / ${String(CARDS.length).padStart(2, '0')}`;
