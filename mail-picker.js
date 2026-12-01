@@ -1,10 +1,10 @@
 // Clicking any mailto: link opens a small picker: Gmail, Outlook, copy the address,
-// or your default mail app. If nothing is picked within 5 seconds the default app opens.
+// or your default mail app. If nothing is picked within 3 seconds Gmail opens in a new tab.
 // Uses the page's own colour tokens (--bg, --ink, --muted, --hot, --on-hot).
 (() => {
-  // Browsers only let a page open an outside app (mailto) for ~5s after a click,
-  // so the countdown reads 5 but really runs 4.5s to land inside that window.
-  const WAIT = 4500;
+  // Browsers only allow opening a tab without a fresh click for ~5s after the last one,
+  // so the countdown stays well inside that.
+  const WAIT = 3000;
   const css = `
   .mp-back { position:fixed; inset:0; z-index:50; }
   .mp { position:fixed; z-index:51; width:min(340px, calc(100vw - 32px)); padding:16px; border-radius:22px;
@@ -70,12 +70,12 @@
     box.innerHTML = `
       <div class="mp-head"><span class="mp-title">Write to me with…</span><button class="mp-x" type="button" aria-label="Close">×</button></div>
       <div class="mp-list">
-        <a class="mp-opt" data-web href="https://mail.google.com/mail/?view=cm&fs=1&to=${to}">${ICONS.gmail}Gmail<span class="mp-sub">web</span></a>
+        <a class="mp-opt mp-default" data-web data-gmail href="https://mail.google.com/mail/?view=cm&fs=1&to=${to}">${ICONS.gmail}<span class="mp-gl">Gmail</span><span class="mp-sub">web</span></a>
         <a class="mp-opt" data-web href="https://outlook.live.com/mail/0/deeplink/compose?to=${to}">${ICONS.outlook}Outlook<span class="mp-sub">web</span></a>
         <button class="mp-opt" type="button" data-copy>${ICONS.copy}<span class="mp-copy-l">Copy address</span><span class="mp-sub">${addr}</span></button>
-        <button class="mp-opt mp-default" type="button" data-app>${ICONS.app}Default mail app</button>
+        <button class="mp-opt" type="button" data-app>${ICONS.app}Default mail app</button>
       </div>
-      <p class="mp-foot" aria-live="off">Opening your mail app in <b class="mp-n">5</b>s</p>
+      <p class="mp-foot" aria-live="off">Opening Gmail in <b class="mp-n">3</b>s</p>
       <span class="mp-bar" aria-hidden="true"></span>`;
     document.body.append(back, box);
 
@@ -92,21 +92,23 @@
     const bar = box.querySelector('.mp-bar'), foot = box.querySelector('.mp-foot');
     let n = box.querySelector('.mp-n');
     const anim = bar.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: WAIT, easing: 'linear', fill: 'forwards' });
+    const gmail = box.querySelector('[data-gmail]');
     anim.onfinish = () => {
-      // Still inside the click's permission window: open the app. Otherwise (paused too long,
-      // or Safari's ~1s window) the browser would silently ignore it, so ask for one tap instead.
-      if (!navigator.userActivation || navigator.userActivation.isActive) return mailApp(href);
-      const btn = box.querySelector('[data-app]');
-      stop('Tap the button to open your mail app.');
-      btn.lastChild.textContent = 'Tap to open your mail app';
-      btn.classList.add('mp-nudge'); btn.focus({ preventScroll: true });
+      // Open Gmail in a new tab. If the browser blocks it (the click was too long ago, e.g. after
+      // pausing on hover, or Safari's ~1s window), ask for one tap on the Gmail button instead.
+      const active = !navigator.userActivation || navigator.userActivation.isActive;
+      const w = active ? window.open(gmail.href, '_blank') : null;
+      if (w) { w.opener = null; return close(false); }
+      stop('Tap Gmail to start writing.');
+      gmail.querySelector('.mp-gl').textContent = 'Tap to open Gmail';
+      gmail.classList.add('mp-nudge'); gmail.focus({ preventScroll: true });
     };
     open = { box, back, bar, anim, link, tick: 0 };
     const tick = () => {
       if (!open || open.anim !== anim) return;
       cancelAnimationFrame(open.tick);
       if (anim.playState !== 'running' && anim.currentTime) return;
-      n.textContent = Math.max(1, Math.ceil((WAIT + 500 - (anim.currentTime || 0)) / 1000));
+      n.textContent = Math.max(1, Math.ceil((WAIT - (anim.currentTime || 0)) / 1000));
       open.tick = requestAnimationFrame(tick);
     };
     tick();
