@@ -35,6 +35,13 @@
   const go = (url) => () => { location.href = url; };
   const tab = (url) => () => { window.open(url, '_blank', 'noopener,noreferrer'); };
   const here = (path) => location.pathname.replace(/\/$/, '') === path.replace(/\/$/, '');
+  // Email goes through the mail picker (Gmail, Outlook, copy, mail app), anchored to the page's own
+  // email link. Pages without the picker fall back to a plain mailto.
+  const email = () => {
+    const link = document.querySelector('a[href^="mailto:"]');
+    if (link && window.saladiMail) window.saladiMail(link);
+    else location.href = 'mailto:akash@saladi.dev';
+  };
 
   // Every command: group, label, hint, icon, run. `when` hides one that makes no sense on this page.
   const COMMANDS = [
@@ -44,6 +51,9 @@
       icon: I('<circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 7 5-3 5 3-1.5-7"/>') },
     { group: 'Pages', label: 'Resume', hint: 'PDF, new tab', run: tab('/resume'), keys: 'cv',
       icon: I('<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>') },
+
+    { group: 'Contact', label: 'Email me', hint: 'akash@saladi.dev', run: email, keys: 'mail gmail contact hire',
+      icon: I('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/>') },
 
     { group: 'Social', label: 'GitHub', hint: '@akashsaladi', run: tab('https://github.com/akashsaladi'), keys: 'code repos',
       icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg>' },

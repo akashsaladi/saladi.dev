@@ -140,6 +140,9 @@
     box.querySelector('.mp-opt').focus({ preventScroll: true });
   }
 
+  // Other scripts (the command palette) can open the picker for a mailto link on the page.
+  window.saladiMail = show;
+
   // Capture phase, so pages with their own link handlers never see mailto clicks.
   addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href^="mailto:"]');
