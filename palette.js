@@ -75,7 +75,7 @@
       icon: I('<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/>') },
 
     // Clicks the page's own theme toggle, so the saved choice and the reveal animation stay the same.
-    { group: 'Settings', get label() { return `Switch to ${isLight() ? 'dark' : 'light'} theme`; },
+    { group: 'Settings', id: 'theme', get label() { return `Switch to ${isLight() ? 'dark' : 'light'} theme`; },
       hint: 'theme', keys: 'mode colour color dark light', when: () => !!document.getElementById('theme'),
       run: () => document.getElementById('theme').click(),
       get icon() { return isLight()
@@ -117,17 +117,32 @@
     return span;
   }
 
+  // The last few commands used, newest first, kept per browser. Storage may be blocked: then no recents.
+  const RECENT_KEY = 'saladi-palette-recent';
+  const idOf = (c) => c.id || c.label;
+  function recents() {
+    try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch (e) { return []; }
+  }
+  function remember(c) {
+    const ids = [idOf(c), ...recents().filter(id => id !== idOf(c))].slice(0, 3);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(ids)); } catch (e) {}
+  }
+
   function render() {
     const list = ui.list; list.textContent = '';
     const q = ui.input.value.trim().toLowerCase().replace(/\s+/g, '');
+    const recent = recents();
     let shown = COMMANDS.filter(c => !c.when || c.when())
-      .map((c, order) => ({ c, order, m: score(c, q) })).filter(x => x.m);
-    // While searching, best match first and no group headings; otherwise the usual grouped order.
+      .map((c, order) => ({ c, order, m: score(c, q), r: recent.indexOf(idOf(c)) })).filter(x => x.m);
+    // While searching, best match first and no group headings. Otherwise recent ones lead under
+    // their own heading, then the rest in their usual groups.
     if (q) shown.sort((a, b) => b.m.s - a.m.s || a.order - b.order);
+    else shown.sort((a, b) => (a.r < 0) - (b.r < 0) || (a.r - b.r) * (a.r >= 0) || a.order - b.order);
     let group = '';
-    for (const { c, m } of shown) {
-      if (!q && c.group !== group) {
-        group = c.group;
+    for (const { c, m, r } of shown) {
+      const g = !q && r >= 0 ? 'Recent' : c.group;
+      if (!q && g !== group) {
+        group = g;
         const h = document.createElement('p'); h.className = 'cp-group'; h.textContent = group; list.appendChild(h);
       }
       const b = document.createElement('button'); b.type = 'button'; b.className = 'cp-item';
@@ -150,7 +165,7 @@
     items.forEach((el, k) => el.classList.toggle('on', k === ui.active));
     if (scroll) items[ui.active].scrollIntoView({ block: 'nearest' });
   }
-  function run(c) { close(); c.run(); }
+  function run(c) { remember(c); close(); c.run(); }
 
   function close() {
     if (!ui) return;
