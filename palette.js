@@ -169,5 +169,9 @@
     else if (e.key === 'Enter' && ui.active >= 0) { e.preventDefault(); run(ui.items[ui.active]._cmd); }
   }, true);
 
+  // The homepage turns every wheel turn into card motion and blocks normal scrolling.
+  // While the palette is open, keep wheel events to ourselves so its list scrolls instead.
+  addEventListener('wheel', e => { if (ui) e.stopPropagation(); }, { capture: true, passive: true });
+
   window.saladiPalette = { open, close };
 })();
