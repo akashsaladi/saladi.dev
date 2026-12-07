@@ -23,7 +23,8 @@
               text-transform:uppercase; color:var(--muted); }
   .cp-item { display:flex; align-items:center; gap:12px; width:100%; padding:11px 12px; border:0; border-radius:14px;
              background:none; color:var(--ink); font:500 15px Geist, system-ui, sans-serif; text-align:left; cursor:pointer; }
-  .cp-item:hover { background:color-mix(in srgb, var(--ink) 7%, transparent); }
+  .cp-item.on { background:color-mix(in srgb, var(--ink) 8%, transparent); }
+  .cp-item.on .cp-ico { background:var(--hot); color:var(--on-hot); }
   .cp-ico { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; flex:none;
             background:color-mix(in srgb, var(--ink) 7%, transparent); }
   .cp-ico svg { width:16px; height:16px; }
@@ -97,9 +98,20 @@
       b.querySelector('.cp-label').replaceWith(mark(c.label, m.pos));
       b.querySelector('.cp-hint').textContent = c.hint || '';
       b.addEventListener('click', () => run(c));
+      b.addEventListener('pointermove', () => select(ui.items.indexOf(b), false));
+      b._cmd = c;
       list.appendChild(b);
     }
     if (!shown.length) list.innerHTML = '<p class="cp-empty">No matches.</p>';
+    ui.items = [...list.querySelectorAll('.cp-item')];
+    select(0);
+  }
+  function select(i, scroll = true) {
+    const items = ui.items;
+    if (!items.length) { ui.active = -1; return; }
+    ui.active = (i + items.length) % items.length;        // wraps top to bottom
+    items.forEach((el, k) => el.classList.toggle('on', k === ui.active));
+    if (scroll) items[ui.active].scrollIntoView({ block: 'nearest' });
   }
   function run(c) { close(); c.run(); }
 
@@ -143,6 +155,9 @@
     if (!ui) return;
     e.stopPropagation();
     if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); select(ui.active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); select(ui.active - 1); }
+    else if (e.key === 'Enter' && ui.active >= 0) { e.preventDefault(); run(ui.items[ui.active]._cmd); }
   }, true);
 
   window.saladiPalette = { open, close };
