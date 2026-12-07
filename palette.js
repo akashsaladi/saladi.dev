@@ -16,8 +16,10 @@
               font:500 17px Geist, system-ui, sans-serif; }
   .cp-input::placeholder { color:var(--muted); }
   .cp-esc { font:500 11px "Geist Mono", ui-monospace, monospace; color:var(--muted); padding:4px 7px; border-radius:7px;
-            border:1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+            border:1px solid color-mix(in srgb, var(--ink) 14%, transparent); background:none; cursor:pointer; }
+  .cp-esc:hover, .cp-esc:focus-visible { color:var(--ink); outline:none; }
   .cp-list { max-height:min(52vh, 420px); overflow-y:auto; padding:8px; overscroll-behavior:contain; }
+  .cp-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
   .cp-empty { padding:22px 12px; text-align:center; color:var(--muted); font-size:14px; }
   .cp-group { padding:10px 10px 6px; font:500 11px "Geist Mono", ui-monospace, monospace; letter-spacing:.12em;
               text-transform:uppercase; color:var(--muted); }
@@ -143,9 +145,12 @@
       const g = !q && r >= 0 ? 'Recent' : c.group;
       if (!q && g !== group) {
         group = g;
-        const h = document.createElement('p'); h.className = 'cp-group'; h.textContent = group; list.appendChild(h);
+        const h = document.createElement('p'); h.className = 'cp-group'; h.textContent = group;
+        h.setAttribute('role', 'presentation'); list.appendChild(h);
       }
       const b = document.createElement('button'); b.type = 'button'; b.className = 'cp-item';
+      b.id = 'cp-opt-' + list.querySelectorAll('.cp-item').length;
+      b.setAttribute('role', 'option'); b.tabIndex = -1;
       b.innerHTML = `<span class="cp-ico">${c.icon}</span><span class="cp-label"></span><span class="cp-hint"></span>`;
       b.querySelector('.cp-label').replaceWith(mark(c.label, m.pos));
       b.querySelector('.cp-hint').textContent = c.hint || '';
@@ -156,13 +161,15 @@
     }
     if (!shown.length) list.innerHTML = '<p class="cp-empty">No matches.</p>';
     ui.items = [...list.querySelectorAll('.cp-item')];
+    ui.status.textContent = q ? `${ui.items.length} ${ui.items.length === 1 ? 'result' : 'results'}` : '';
     select(0);
   }
   function select(i, scroll = true) {
     const items = ui.items;
-    if (!items.length) { ui.active = -1; return; }
+    if (!items.length) { ui.active = -1; ui.input.removeAttribute('aria-activedescendant'); return; }
     ui.active = (i + items.length) % items.length;        // wraps top to bottom
-    items.forEach((el, k) => el.classList.toggle('on', k === ui.active));
+    items.forEach((el, k) => { el.classList.toggle('on', k === ui.active); el.setAttribute('aria-selected', String(k === ui.active)); });
+    ui.input.setAttribute('aria-activedescendant', items[ui.active].id);
     if (scroll) items[ui.active].scrollIntoView({ block: 'nearest' });
   }
   function run(c) { remember(c); close(); c.run(); }
@@ -185,15 +192,24 @@
     injectStyle();
     const back = document.createElement('div'); back.className = 'cp-back';
     const box = document.createElement('div'); box.className = 'cp';
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Search the site');
     box.innerHTML = `
       <label class="cp-field">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input class="cp-input" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
-        <span class="cp-esc">esc</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="cp-input" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="true" aria-controls="cp-list" aria-autocomplete="list" aria-label="Search pages and links">
+        <button class="cp-esc" type="button" aria-label="Close">esc</button>
       </label>
-      <div class="cp-list" data-lenis-prevent></div>`;
+      <div class="cp-list" id="cp-list" role="listbox" aria-label="Results" data-lenis-prevent></div>
+      <p class="cp-sr" role="status" aria-live="polite"></p>`;
     document.body.append(back, box);
-    ui = { back, box, input: box.querySelector('.cp-input'), list: box.querySelector('.cp-list'), from: document.activeElement };
+    ui = { back, box, input: box.querySelector('.cp-input'), list: box.querySelector('.cp-list'),
+           status: box.querySelector('[role="status"]'), from: document.activeElement };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      box.animate([{ opacity: 0, transform: 'translateX(-50%) translateY(-8px) scale(.98)' }, { opacity: 1, transform: 'translateX(-50%)' }],
+                  { duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      back.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+    }
     render();
     if (window.lenis) window.lenis.stop();               // smooth-scroll pages: hold the page still behind the palette
     ui.input.addEventListener('input', render);
@@ -215,6 +231,7 @@
     else if (e.key === 'ArrowDown') { e.preventDefault(); select(ui.active + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); select(ui.active - 1); }
     else if (e.key === 'Enter' && ui.active >= 0) { e.preventDefault(); run(ui.items[ui.active]._cmd); }
+    else if (e.key === 'Tab') { e.preventDefault(); select(ui.active + (e.shiftKey ? -1 : 1)); ui.input.focus(); }   // focus stays inside
   }, true);
 
   // The homepage turns every wheel turn into card motion and blocks normal scrolling.
