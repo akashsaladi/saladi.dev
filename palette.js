@@ -34,6 +34,7 @@
   const I = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${extra}>${d}</svg>`;
   const go = (url) => () => { location.href = url; };
   const tab = (url) => () => { window.open(url, '_blank', 'noopener,noreferrer'); };
+  const isLight = () => document.documentElement.dataset.theme === 'light';
   const here = (path) => location.pathname.replace(/\/$/, '') === path.replace(/\/$/, '');
   // Email goes through the mail picker (Gmail, Outlook, copy, mail app), anchored to the page's own
   // email link. Pages without the picker fall back to a plain mailto.
@@ -63,6 +64,14 @@
       icon: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.29 19.5h2.04L6.49 3.24H4.3z"/></svg>' },
     { group: 'Social', label: 'Instagram', hint: '@akashsaladi', run: tab('https://www.instagram.com/akashsaladi'), keys: 'insta photos',
       icon: I('<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/>') },
+
+    // Clicks the page's own theme toggle, so the saved choice and the reveal animation stay the same.
+    { group: 'Settings', get label() { return `Switch to ${isLight() ? 'dark' : 'light'} theme`; },
+      hint: 'theme', keys: 'mode colour color dark light', when: () => !!document.getElementById('theme'),
+      run: () => document.getElementById('theme').click(),
+      get icon() { return isLight()
+        ? I('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>')
+        : I('<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'); } },
   ];
 
   let ui = null;   // { back, box, input, list, from }
