@@ -27,6 +27,7 @@
   .cp-ico { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; flex:none;
             background:color-mix(in srgb, var(--ink) 7%, transparent); }
   .cp-ico svg { width:16px; height:16px; }
+  .cp-label mark { background:none; color:var(--hot); font-weight:700; }
   .cp-hint { margin-left:auto; font:500 12px "Geist Mono", ui-monospace, monospace; color:var(--muted); white-space:nowrap; }`;
 
   const I = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${extra}>${d}</svg>`;
@@ -40,24 +41,60 @@
       icon: I('<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>') },
     { group: 'Pages', label: 'Certifications', hint: '/certifications', run: go('/certifications'), when: () => !here('/certifications'),
       icon: I('<circle cx="12" cy="9" r="6"/><path d="m8.5 13.5-1.5 7 5-3 5 3-1.5-7"/>') },
-    { group: 'Pages', label: 'Resume', hint: 'PDF, new tab', run: tab('/resume'),
+    { group: 'Pages', label: 'Resume', hint: 'PDF, new tab', run: tab('/resume'), keys: 'cv',
       icon: I('<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>') },
   ];
 
   let ui = null;   // { back, box, input, list, from }
 
+  // Letters of the query in order, anywhere in the text ("crt" finds "Certifications").
+  // Returns the matched positions, or null. Earlier, tighter matches score higher.
+  function match(query, text) {
+    const t = text.toLowerCase(), pos = [];
+    let from = 0;
+    for (const ch of query) {
+      const i = t.indexOf(ch, from);
+      if (i < 0) return null;
+      pos.push(i); from = i + 1;
+    }
+    return pos;
+  }
+  function score(c, q) {
+    if (!q) return { s: 0, pos: [] };
+    const pos = match(q, c.label);
+    if (pos) {
+      const spread = pos[pos.length - 1] - pos[0];
+      return { s: 100 - pos[0] * 3 - spread, pos };
+    }
+    const extra = `${c.group} ${c.hint || ''} ${c.keys || ''}`;
+    return match(q, extra) ? { s: 10, pos: [] } : null;
+  }
+  function mark(label, pos) {
+    const span = document.createElement('span'); span.className = 'cp-label';
+    const set = new Set(pos);
+    [...label].forEach((ch, i) => {
+      if (set.has(i)) { const m = document.createElement('mark'); m.textContent = ch; span.appendChild(m); }
+      else span.appendChild(document.createTextNode(ch));
+    });
+    return span;
+  }
+
   function render() {
     const list = ui.list; list.textContent = '';
-    const shown = COMMANDS.filter(c => !c.when || c.when());
+    const q = ui.input.value.trim().toLowerCase().replace(/\s+/g, '');
+    let shown = COMMANDS.filter(c => !c.when || c.when())
+      .map((c, order) => ({ c, order, m: score(c, q) })).filter(x => x.m);
+    // While searching, best match first and no group headings; otherwise the usual grouped order.
+    if (q) shown.sort((a, b) => b.m.s - a.m.s || a.order - b.order);
     let group = '';
-    for (const c of shown) {
-      if (c.group !== group) {
+    for (const { c, m } of shown) {
+      if (!q && c.group !== group) {
         group = c.group;
         const h = document.createElement('p'); h.className = 'cp-group'; h.textContent = group; list.appendChild(h);
       }
       const b = document.createElement('button'); b.type = 'button'; b.className = 'cp-item';
       b.innerHTML = `<span class="cp-ico">${c.icon}</span><span class="cp-label"></span><span class="cp-hint"></span>`;
-      b.querySelector('.cp-label').textContent = c.label;
+      b.querySelector('.cp-label').replaceWith(mark(c.label, m.pos));
       b.querySelector('.cp-hint').textContent = c.hint || '';
       b.addEventListener('click', () => run(c));
       list.appendChild(b);
@@ -90,6 +127,7 @@
     document.body.append(back, box);
     ui = { back, box, input: box.querySelector('.cp-input'), list: box.querySelector('.cp-list'), from: document.activeElement };
     render();
+    ui.input.addEventListener('input', render);
     back.addEventListener('pointerdown', close);
     box.querySelector('.cp-esc').addEventListener('click', close);
     ui.input.focus({ preventScroll: true });
