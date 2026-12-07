@@ -147,6 +147,7 @@
     if (!ui) return;
     const { back, box, from } = ui; ui = null;
     back.remove(); box.remove();
+    if (window.lenis) window.lenis.start();
     if (from && from.focus) from.focus({ preventScroll: true });
   }
 
@@ -163,10 +164,11 @@
         <input class="cp-input" type="text" placeholder="Where to?" autocomplete="off" spellcheck="false">
         <span class="cp-esc">esc</span>
       </label>
-      <div class="cp-list"></div>`;
+      <div class="cp-list" data-lenis-prevent></div>`;
     document.body.append(back, box);
     ui = { back, box, input: box.querySelector('.cp-input'), list: box.querySelector('.cp-list'), from: document.activeElement };
     render();
+    if (window.lenis) window.lenis.stop();               // smooth-scroll pages: hold the page still behind the palette
     ui.input.addEventListener('input', render);
     back.addEventListener('pointerdown', close);
     box.querySelector('.cp-esc').addEventListener('click', close);
