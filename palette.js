@@ -28,6 +28,15 @@
   .cp-ico { display:grid; place-items:center; width:32px; height:32px; border-radius:10px; flex:none;
             background:color-mix(in srgb, var(--ink) 7%, transparent); }
   .cp-ico svg { width:16px; height:16px; }
+  .cp-wrap { display:inline-flex; align-items:center; gap:10px; }
+  .cp-open { display:inline-flex; align-items:center; gap:7px; height:28px; padding:0 11px; border-radius:999px; cursor:pointer;
+             border:1px solid color-mix(in srgb, var(--ink) 16%, transparent); background:color-mix(in srgb, var(--bg) 60%, transparent);
+             color:var(--ink); font:500 11.5px "Geist Mono", ui-monospace, monospace; letter-spacing:.02em;
+             -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); -webkit-tap-highlight-color:transparent;
+             transition:background .2s, color .2s, border-color .2s; }
+  .cp-open svg { width:13px; height:13px; }
+  .cp-open:hover, .cp-open:focus-visible { background:var(--hot); color:var(--on-hot); border-color:var(--hot); outline:none; }
+  @media (hover:none) { .cp-open { width:28px; padding:0; justify-content:center; } .cp-open .cp-keys { display:none; } }
   .cp-label mark { background:none; color:var(--hot); font-weight:700; }
   .cp-hint { margin-left:auto; font:500 12px "Geist Mono", ui-monospace, monospace; color:var(--muted); white-space:nowrap; }`;
 
@@ -151,11 +160,14 @@
     if (from && from.focus) from.focus({ preventScroll: true });
   }
 
+  function injectStyle() {
+    if (document.getElementById('cp-style')) return;
+    const s = document.createElement('style'); s.id = 'cp-style'; s.textContent = css; document.head.appendChild(s);
+  }
+
   function open() {
     if (ui) return;
-    if (!document.getElementById('cp-style')) {
-      const s = document.createElement('style'); s.id = 'cp-style'; s.textContent = css; document.head.appendChild(s);
-    }
+    injectStyle();
     const back = document.createElement('div'); back.className = 'cp-back';
     const box = document.createElement('div'); box.className = 'cp';
     box.innerHTML = `
@@ -193,6 +205,21 @@
   // The homepage turns every wheel turn into card motion and blocks normal scrolling.
   // While the palette is open, keep wheel events to ourselves so its list scrolls instead.
   addEventListener('wheel', e => { if (ui) e.stopPropagation(); }, { capture: true, passive: true });
+
+  // A small search button beside the theme toggle: the way in on phones, and a hint of the shortcut on desktop.
+  function addButton() {
+    const toggle = document.getElementById('theme');
+    if (!toggle || document.querySelector('.cp-open')) return;
+    injectStyle();
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'cp-open';
+    btn.setAttribute('aria-label', 'Search the site');
+    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="cp-keys">${mac ? '⌘K' : 'Ctrl K'}</span>`;
+    btn.addEventListener('click', open);
+    const wrap = document.createElement('span'); wrap.className = 'cp-wrap';
+    toggle.replaceWith(wrap); wrap.append(btn, toggle);
+  }
+  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', addButton); else addButton();
 
   window.saladiPalette = { open, close };
 })();
