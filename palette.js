@@ -6,7 +6,7 @@
              -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
   .cp { position:fixed; z-index:61; left:50%; top:min(18vh, 140px); transform:translateX(-50%);
         width:min(560px, calc(100vw - 32px)); border-radius:24px; overflow:hidden;
-        background:color-mix(in srgb, var(--bg) 92%, transparent); color:var(--ink);
+        background:var(--bg); color:var(--ink);
         border:1px solid color-mix(in srgb, var(--ink) 14%, transparent);
         box-shadow:0 30px 80px -24px rgba(0,0,0,.6); font-family:Geist, system-ui, sans-serif; }
   .cp-field { display:flex; align-items:center; gap:12px; padding:16px 18px;
