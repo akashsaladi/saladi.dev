@@ -20,6 +20,8 @@ The personal website of **Akash Saladi** (full name Harsha Siva Akash Saladi), a
 | `/certifications/*.pdf`, `*.jpg` | `certifications/` | Original certificate files. `certifications/thumbs/` holds small preview images. |
 | `/favicon.svg` | `favicon.svg` | Telugu letter ఆ, dark on orange (the light-theme card). |
 | | `site-footer.js`, `site-footer.css` | Shared footer injected into any page with `<footer class="site-footer" data-site-footer></footer>`. Edit once, every page updates. Not used on the homepage. |
+| | `palette.js` | Command palette on every page (see below). Load it with `<script src="/palette.js" defer></script>`. |
+| | `mail-picker.js` | Clicking any `mailto:` link opens a small menu: Gmail, Outlook, copy address, default mail app. After 3 seconds Gmail opens in a new tab. |
 | | `vercel.json` | `/resume` rewrite and PDF headers (inline view, saved as `Akash-Saladi-Resume.pdf`, no caching). |
 | | `.vercelignore`, `.gitignore` | Keep `*.mp4` (a design reference video) and `.vercel/` out of deploys and git. |
 
@@ -27,13 +29,23 @@ The personal website of **Akash Saladi** (full name Harsha Siva Akash Saladi), a
 
 Everything is plain HTML, CSS and JavaScript in `index.html`. No framework, no build step.
 
-1. **Cards are drawn in code.** Seven capsule cards are painted onto one tall offscreen 2D canvas (the "strip"). Card order: I am, ఆ (Telugu), Akash ("means sky"), Saladi, .dev, What I build, Something's cooking. Each card has a caption shown bottom-left.
+1. **Cards are drawn in code.** Eight capsule cards are painted onto one tall offscreen 2D canvas (the "strip"). Card order: I am, ఆ (Telugu), Akash ("means sky"), Saladi, .dev, What I build, Something's cooking, Wanna hire?. Each card has a caption shown bottom-left. On the last card the scroll parks and two cute spiders swing in on threads from the screen edges holding Certifications and Resume buttons; scrolling on reels them back up.
 2. **Glass lens.** A WebGL fragment shader samples the strip and, the further a pixel is from the vertical centre, stretches it wider, blurs it and splits the colour channels. The centre card stays sharp. If WebGL fails, a plain 2D canvas fallback scrolls the strip.
 3. **Motion.** Cards auto-scroll upward. Wheel, mouse drag, touch swipe and arrow keys speed it up or reverse it. `?card=N` starts on card N.
 4. **Themes.** Dark (default): black, white, graphite, grey, electric lime `#c6ff3d`. Light: the original palette, paper white, signal orange, cobalt `#2443ff`, ink. Each card has its own colours per theme (`THEMES` in the script). The choice is stored in `localStorage` key `saladi-theme` and shared by all pages.
 5. **Glass orb toggle.** Top right. A plain HTML/CSS rebuild of Rewamp UI's GlassOrbToggle (read from its source, not installed). Switching themes uses a circular View Transition reveal.
 6. **Visitor counter.** The last card says "N people have tasted this dish". Stored by the free Abacus service (`abacus.jasoncameron.dev`, namespace `saladi-dev`, key `tasted`; previews off saladi.dev use `tasted-preview`). Each browser counts once (`localStorage` key `saladi-tasted`).
-7. **Links.** Every link opens in a new tab (email too) and pops a glass bubble animation at the click point.
+7. **Links.** Every link opens in a new tab and pops a glass bubble animation at the click point. The email link opens the mail picker instead.
+
+## Command palette
+
+`palette.js`, on the homepage and the certifications page. **Ctrl+K** (⌘K on Mac), or the search button beside the theme toggle, opens a search box.
+
+- Commands: Home, Certifications, Resume (new tab), Email me (opens the mail picker), GitHub, LinkedIn, X, Instagram, and a light/dark theme switch. A page's own entry is hidden on that page.
+- Typing matches letters in order anywhere in a name ("crt" finds Certifications) and lights them up. Extra search words live in each command's `keys` (e.g. "cv" finds Resume, "twitter" finds X).
+- Arrow keys or Tab move, Enter runs, Esc closes. The last three commands used show first under "Recent" (`localStorage` key `saladi-palette-recent`).
+- While open it keeps keys and wheel events away from the page, so the homepage cards and the certifications page's smooth scrolling stay still.
+- To add a command, add an entry to `COMMANDS` in `palette.js`: `group`, `label`, `hint`, `icon`, `run`, and optionally `keys` and `when`.
 
 Fonts (Google Fonts): Bricolage Grotesque (display), Instrument Serif italic (accents), Geist and Geist Mono (UI and small print), Noto Sans Telugu (ఆ).
 
@@ -68,6 +80,14 @@ Fonts (Google Fonts): Bricolage Grotesque (display), Instrument Serif italic (ac
 13. **Tab title.** Briefly "Sky Saladi · something's cooking" (Akash means "sky"), then set to just "Akash Saladi" at Akash's request. Keep it that way.
 
 14. **Smoother certifications page.** Scrolling stuttered, mainly on phones: the footer wordmark re-measured itself on every resize event, which phones fire while scrolling as the address bar hides; the card labels used a backdrop blur that is redrawn every frame. Fixed both (refit only when the width changes; solid label background), decoded images asynchronously, and added Lenis smooth scrolling plus fade-up reveals. The bottom wordmark only fades (no slide) so it can always reach its trigger.
+
+15. **Full-width certifications page** (2026-12-01). Removed the 1120px column limit on the page and the shared footer.
+
+16. **Wanna hire? card** (2026-12-01). Eighth homepage card with two swinging spiders holding Certifications and Resume buttons. The spider is drawn in SVG from a reference image Akash supplied, in the theme colours.
+
+17. **Mail picker** (2026-12-01). The `mailto:` link opened Chrome because Windows hands mailto to the system's default mail handler, which no website can change. Added a menu of Gmail, Outlook, copy and default app. A timer that opened the default app failed silently: browsers only allow launching an outside app for about 5 seconds after a click. Akash chose a 3 second timer that opens Gmail in a new tab instead; if the browser blocks it, the Gmail button asks for one tap.
+
+18. **Command palette** (2026-12-08). Ctrl+K search over every page, link and setting on the site, built in small steps. See "Command palette" above.
 
 ## Open items
 
