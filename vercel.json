@@ -1,7 +1,11 @@
 {
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/resume", "destination": "/resume.pdf" }
+    { "source": "/resume", "destination": "/resume.pdf" },
+    { "source": "/((?!assets/|images/|certifications/.+\\.|resume\\.pdf|favicon\\.svg).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

@@ -1,3 +1,5 @@
 .vercel
 # design reference, not part of the site
 *.mp4
+node_modules
+dist
