@@ -1,39 +1,73 @@
-import { useCallback, useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Shell from './components/Shell.jsx';
-import RailContent from './components/RailContent.jsx';
+import { useCallback, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import Palette, { usePaletteHotkey } from './components/Palette.jsx';
-import { MailProvider, useMail } from './components/MailMenu.jsx';
-import ProfileLayout from './pages/ProfileLayout.jsx';
-import Posts from './pages/Posts.jsx';
-import Projects from './pages/Projects.jsx';
-import Research from './pages/Research.jsx';
-import Certifications from './pages/Certifications.jsx';
+import { MailProvider } from './components/MailMenu.jsx';
+import Dock from './components/Dock.jsx';
+import Hero from './sections/Hero.jsx';
+import Work from './sections/Work.jsx';
+import Research from './sections/Research.jsx';
+import Milestones from './sections/Milestones.jsx';
+import Certificates from './sections/Certificates.jsx';
+import Skills from './sections/Skills.jsx';
+import Contact from './sections/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { profile } from './data/profile.js';
+
+// Old addresses from the first site and the X-style draft still land on the right section.
+const PATHS = { '/': null, '/projects': 'work', '/research': 'research', '/certifications': 'certificates', '/contact': 'contact' };
+
+// Scroll to /#id (or an old path's section) and light the item up for a moment.
+function useJump() {
+  const { pathname, hash, key } = useLocation();
+  useEffect(() => {
+    const id = hash ? decodeURIComponent(hash.slice(1)) : PATHS[pathname];
+    if (!id) return;
+    const t = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      if (el.tagName !== 'SECTION') {
+        el.setAttribute('data-flash', '');
+        setTimeout(() => el.removeAttribute('data-flash'), 1800);
+      }
+    }, 80);
+    return () => clearTimeout(t);
+  }, [pathname, hash, key]);
+}
 
 function Site() {
   const [search, setSearch] = useState(false);
-  const mail = useMail();
+  const { pathname } = useLocation();
   usePaletteHotkey(setSearch);
+  useJump();
   const openSearch = useCallback(() => setSearch(true), []);
+  const known = pathname in PATHS;
+
+  useEffect(() => {
+    if (known) document.title = `${profile.name} · computer vision and TinyML`;
+  }, [known]);
 
   return (
     <>
       <a href="#main" className="sr-only z-[70] rounded-full bg-hot px-4 py-2 font-bold text-on-hot focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
         Skip to content
       </a>
-      <Shell onSearch={openSearch} onContact={(el) => mail.open(el)}
-        aside={<div className="sticky top-0 max-h-dvh overflow-y-auto py-3 [scrollbar-width:none]"><RailContent onSearch={openSearch} /></div>}>
-        <Routes>
-          <Route element={<ProfileLayout />}>
-            <Route index element={<Posts />} />
-            <Route path="projects" element={<Projects />} />
-            <Route path="research" element={<Research />} />
-            <Route path="certifications" element={<Certifications />} />
-          </Route>
-          <Route path="*" element={<NotFound onSearch={openSearch} />} />
-        </Routes>
-      </Shell>
+      {known ? (
+        <>
+          <Hero />
+          <main id="main">
+            <Work />
+            <Research />
+            <Milestones />
+            <Certificates />
+            <Skills />
+            <Contact />
+          </main>
+          <Dock onSearch={openSearch} />
+        </>
+      ) : (
+        <NotFound onSearch={openSearch} />
+      )}
       <Palette open={search} onClose={() => setSearch(false)} />
     </>
   );
