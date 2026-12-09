@@ -1,8 +1,8 @@
 <div align="center">
 
-# saladi.dev v2
+# saladi.dev v2 · showcase
 
-**The personal site of Akash Saladi, rebuilt as a profile page you scroll like X.**
+**The personal site of Akash Saladi: one scrolling page about computer vision, TinyML and the web.**
 
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
@@ -37,20 +37,20 @@
 
 ## Overview
 
-This branch (`redesign`) is a full rebuild of saladi.dev. The live site on `main` stays as it is until this one is ready.
+This branch (`showcase`) is the second take on the v2 rebuild. `main` (the live site) and `redesign` (an X-style layout) stay as they are.
 
-The layout borrows from an X profile: a menu on the left, the profile in the middle, and a column of cards on the right. Phones get one column with a tab bar at the bottom.
+The design borrows the look of a vision model's output, since that is what Akash works on: thin detection boxes with corner brackets and a label with a confidence score sit around the main pictures. Each section fills about one screen.
 
-- **Profile header:** banner with a 3D ring orb you can drag, a photo slot, name, bio and counts (EAPCET rank, certifications, patent).
-- **Four tabs:** Posts (milestones since 2023), Projects (with a 3D card deck), Research (plus education), Certifications (each links to its proof).
-- **Right column:** what I'm working on now, skills in a marquee you can drag to speed up, and contact links.
-- **Search:** press `Ctrl K` (or `/`) to jump to any page, project, certificate or post.
-- **Email menu:** Gmail, Outlook, copy the address, or the default mail app. Gmail opens in a new tab after 3 seconds if nothing is picked.
-- **Two themes:** dark by default, light with a glass orb switch and a circular reveal.
+- **Hero:** name in large type, one plain line on what he builds, three facts (patent, EAPCET rank, Java certification), and the 3D ring orb inside a detection box.
+- **Projects:** a large list. With a mouse, hovering a project floats its picture beside the cursor; on phones the picture sits under each project.
+- **Research:** the TinyML pest detector as a small pipeline (camera, classifier, alert) with pulses running along it, then the ANPR and quantum work.
+- **Milestones:** an airport-style split-flap board. The dates and labels flip into place once, the first time it is on screen. Event photos sit under it.
+- **Certificates, skills, contact:** certificates link to their proof, skills run as large moving type (with a pause button), and the contact section sets the email address large.
+- **Dock:** a floating menu at the bottom with a pill that follows the section on screen, search (`Ctrl K` or `/`) and the theme switch.
 
 Everything written on the site comes from `public/resume.pdf` and lives in one file, `src/data/profile.js`.
 
-> **Bottom line:** the site works end to end, but the pictures are still placeholders until the files in `IMAGES.md` are added.
+> **Bottom line:** the page works end to end in dark and light, on phones and desktops, but the pictures are placeholders until the files in `IMAGES.md` are added.
 
 ---
 
@@ -58,16 +58,16 @@ Everything written on the site comes from `public/resume.pdf` and lives in one f
 
 ```mermaid
 flowchart LR
-    A["src/data/profile.js"] --> B["Pages: Posts, Projects, Research, Certifications"]
+    A["src/data/profile.js"] --> B["Sections: projects, research, milestones, certificates, skills, contact"]
     C["Rewamp-UI components"] --> B
-    B --> D["Shell: side menu, centre column, right column"]
+    B --> D["One page: hero, sections, dock"]
     D --> E["Vite build to dist/"]
     E --> F["Vercel"]
 ```
 
-1. **Content:** `profile.js` holds every fact, link and picture name. Pages only read from it.
+1. **Content:** `profile.js` holds every fact, link and picture name. Sections only read from it.
 2. **Components:** the animated pieces in `src/components/rewamp/` are adapted from [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) to use the site's colours, work with a keyboard and respect reduced motion.
-3. **Routes:** React Router serves `/`, `/projects`, `/research` and `/certifications`. Anything else shows the 404 page. `/resume` still opens the PDF.
+3. **One page:** every section is on `/`. The old addresses `/projects`, `/research` and `/certifications` scroll to their section, anything else shows the 404 page, and `/resume` still opens the PDF.
 4. **Build:** Vite bundles the app into `dist/`. three.js loads in its own chunk after the page appears.
 
 ---
@@ -83,7 +83,7 @@ flowchart LR
 ```bash
 git clone https://github.com/akashsaladi/saladi.dev.git
 cd saladi.dev
-git checkout redesign
+git checkout showcase
 ```
 
 ### 2. Install
@@ -112,7 +112,7 @@ The npm scripts call `node node_modules/vite/bin/vite.js` directly instead of `v
 | `npm run build` | Builds the site into `dist/` |
 | `npm run preview` | Serves the built `dist/` to check it before deploying |
 
-**Changing content:** edit `src/data/profile.js`. Posts are listed newest first, and the first one is pinned.
+**Changing content:** edit `src/data/profile.js`. Milestones are listed newest first.
 
 ---
 
@@ -138,10 +138,11 @@ saladi.dev/
 └── src/
     ├── data/profile.js    ← all the content
     ├── lib/theme.js       ← dark and light theme
-    ├── App.jsx            ← routes, search and email menu
-    ├── components/        ← layout, header, search, email menu, image slots
+    ├── App.jsx            ← the page, search, email menu, old-address jumps
+    ├── sections/          ← hero, projects, research, milestones, certificates, skills, contact
+    ├── components/        ← dock, detection box, split-flap board, search, email menu, image slots
     │   └── rewamp/        ← components adapted from Rewamp-UI
-    └── pages/             ← the four tabs and the 404 page
+    └── pages/NotFound.jsx ← the 404 page
 ```
 
 ---
@@ -167,7 +168,7 @@ saladi.dev/
 
 ## Roadmap
 
-- [x] Layout, tabs, search, email menu, themes
+- [x] Sections, dock, search, email menu, themes
 - [ ] Add the pictures listed in `IMAGES.md`
 - [ ] Link each project to its own repository
 - [ ] Merge into `main` when it's ready to replace the live site
@@ -176,7 +177,8 @@ saladi.dev/
 
 ## Acknowledgements
 
-- [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch, ring orb, spotlight grid, text effects, pill tabs, marquee, call button and card deck
+- [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch, ring orb, spotlight grid, text reveals, the sliding pill, the marquee and the call button
+- Design references: sites collected on [motionsites.ai](https://motionsites.ai/) and [bestdesignsonx.com](https://bestdesignsonx.com/)
 - [Lucide](https://lucide.dev/) icons
 - Fonts: Bricolage Grotesque, Geist, Geist Mono and Instrument Serif from Google Fonts
 
