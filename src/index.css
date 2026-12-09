@@ -63,3 +63,6 @@
 
 /* Circular reveal when switching themes (View Transitions). */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* An item reached from search lights up for a moment. */
+[data-flash] { background-color: var(--hot-soft); transition: background-color .4s ease; }
