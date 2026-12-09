@@ -89,7 +89,9 @@ Fonts (Google Fonts): Bricolage Grotesque (display), Instrument Serif italic (ac
 
 18. **Command palette** (2026-12-08). Ctrl+K search over every page, link and setting on the site, built in small steps. See "Command palette" above.
 
+19. **v2 rebuild on the `redesign` branch** (2026-12-09). A full rebuild in React, Vite and Tailwind, laid out like an X profile, using components adapted from Rewamp-UI. `main` and the live site are unchanged. Static files moved into `public/` so their URLs stay the same. Content comes only from the resume (no phone number). Every picture is a named placeholder until its file is added (list in `IMAGES.md`). The old palette and mail picker were ported to React with the same behaviour. The npm scripts call Vite's JS file directly because npm's Windows shortcuts break on the `&` in this folder's path. See `README.md` on that branch.
+
 ## Open items
 
 - Email forwarding for `akash@saladi.dev` not confirmed working.
-- The real site will eventually replace the coming-soon page.
+- The real site will eventually replace the coming-soon page. The v2 rebuild on `redesign` is that site; it needs its pictures (`IMAGES.md`) before merging.
