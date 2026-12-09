@@ -25,12 +25,20 @@ export function SplitText({ text, as: Tag = 'span', className = '' }) {
   if (reduce) return <Tag className={className}>{text}</Tag>;
   return (
     <Tag className={className} aria-label={text}>
-      {text.split('').map((ch, i) => (
-        <motion.span key={i} custom={i} variants={splitVariants} initial="hidden" animate="visible"
-          aria-hidden="true" className="inline-block whitespace-pre">
-          {ch}
-        </motion.span>
-      ))}
+      {/* Letters stay grouped by word so a line only ever breaks between words. */}
+      {text.split(' ').map((word, w, words) => {
+        const start = words.slice(0, w).join(' ').length + (w ? 1 : 0);
+        return (
+          <span key={w} aria-hidden="true" className="inline-block whitespace-nowrap">
+            {word.split('').map((ch, i) => (
+              <motion.span key={i} custom={start + i} variants={splitVariants} initial="hidden" animate="visible" className="inline-block">
+                {ch}
+              </motion.span>
+            ))}
+            {w < words.length - 1 && <span className="inline-block">&nbsp;</span>}
+          </span>
+        );
+      })}
     </Tag>
   );
 }

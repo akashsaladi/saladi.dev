@@ -3,20 +3,20 @@ import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useSpring,
 
 // Adapted from Rewamp-UI's VelocityMarqueeText: a row of text that scrolls on its own and
 // speeds up while you drag across it. Changes: it takes a list of items, the size is set by
-// the caller, it works with touch, and it stands still for reduced motion.
+// the caller, it works with touch, it can be paused, and it stands still for reduced motion.
 const wrap = (min, max, v) => {
   const range = max - min;
   return ((((v - min) % range) + range) % range) + min;
 };
 
-function Row({ items, baseVelocity, boost, className }) {
+function Row({ items, baseVelocity, boost, className, paused }) {
   const base = useMotionValue(0);
   const x = useTransform(base, (v) => `${wrap(-25, -50, v)}%`);
   const dir = baseVelocity < 0 ? -1 : 1;
   const reduce = useReducedMotion();
 
   useAnimationFrame((_, delta) => {
-    if (reduce) return;
+    if (reduce || paused) return;
     let by = dir * Math.abs(baseVelocity) * (delta / 1000);
     by += by * Math.abs(boost.get());
     base.set(base.get() + by);
@@ -40,7 +40,7 @@ function Row({ items, baseVelocity, boost, className }) {
   );
 }
 
-export default function VelocityMarquee({ rows, className = '' }) {
+export default function VelocityMarquee({ rows, className = '', paused = false }) {
   const boost = useSpring(0, { damping: 50, stiffness: 400 });
   const last = useRef(null);
 
@@ -58,7 +58,7 @@ export default function VelocityMarquee({ rows, className = '' }) {
       <p className="sr-only">{rows.flat().join(', ')}</p>
       <div aria-hidden="true" className="flex flex-col gap-2">
         {rows.map((items, i) => (
-          <Row key={i} items={items} baseVelocity={i % 2 ? 2 : -2} boost={boost} className={className} />
+          <Row key={i} items={items} baseVelocity={i % 2 ? 2 : -2} boost={boost} className={className} paused={paused} />
         ))}
       </div>
     </div>
