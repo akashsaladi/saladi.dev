@@ -11,13 +11,16 @@ export const profile = {
   site: 'saladi.dev',
   email: 'akash@saladi.dev',
   joined: 'Started B.Tech in 2023',
+  // The plain sentence under the name in the hero.
+  intro: 'CSE student at SRM University AP. I build computer vision and TinyML systems that run offline on small hardware, and the web apps around them.',
+  // Three facts on the first screen.
+  facts: ['Patent filed for TinyML pest detection, 2025', 'AP EAPCET 2023 state rank 1021', 'Oracle Certified Java SE 17 Developer'],
+  portrait: { file: 'portrait.jpg', note: 'Portrait for the contact section, 4:5' },
   stats: [
     { value: '1021', label: 'AP EAPCET state rank' },
     { value: '5', label: 'certifications' },
     { value: '1', label: 'patent filed' },
   ],
-  avatar: { file: 'avatar.jpg', note: 'Square portrait, at least 400 × 400' },
-  banner: { file: 'banner.jpg', note: 'Wide banner, 1500 × 500 (optional, the orb shows until then)' },
 };
 
 export const socials = [
@@ -27,7 +30,7 @@ export const socials = [
   { label: 'Instagram', handle: '@akashsaladi', href: 'https://www.instagram.com/akashsaladi' },
 ];
 
-// Shown in the right column as "What's happening".
+// The "Now" line at the top of the hero uses the first entry.
 export const now = [
   { tag: 'Research · now', title: 'Automatic Number Plate Recognition', text: 'Reading number plates from traffic video for automated e-challans.' },
   { tag: 'Leading · 2026', title: 'IBM Quantum Qiskit Fall Fest', text: 'Student Executive Lead for Amaravati’s first Fall Fest.' },
@@ -40,12 +43,12 @@ export const skills = [
   { group: 'Tools', items: ['MySQL', 'MongoDB', 'Git', 'Linux', 'Vercel'] },
 ];
 
-// The Posts tab: milestones, newest first. `image` adds a picture slot to the post.
+// Milestones, newest first. Posts with an `image` also get a photo under the board.
 export const posts = [
   { date: '2026', kind: 'Leadership', text: 'Led Amaravati’s first IBM Quantum Qiskit Fall Fest as Student Executive Lead, part of IBM Quantum’s global student event series.',
-    image: { file: 'qiskit-fall-fest.jpg', note: 'Photo from the Qiskit Fall Fest, 16:9' } },
+    image: { file: 'qiskit-fall-fest.jpg', note: 'Photo from the Qiskit Fall Fest, 4:3' } },
   { date: 'Jul 2026', kind: 'Organising', text: 'Student organiser for NGIS 2026, a 5-day national workshop on Next Generation Intelligent Systems: 72 participants from 25 institutions. Ran logistics, branding and volunteers.',
-    image: { file: 'ngis-2026.jpg', note: 'Photo from the NGIS workshop, 16:9' } },
+    image: { file: 'ngis-2026.jpg', note: 'Photo from the NGIS workshop, 4:3' } },
   { date: '2026', kind: 'Certification', text: 'Oracle Certified Professional: Java SE 17 Developer.', link: { label: 'Verify on Oracle', href: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=60D721FE65E8F50B8D0ADDB7BC490249B40AF680A7784170C266582BB4A00DED' } },
   { date: 'Aug 2025', kind: 'Research', text: 'Started a research internship on Automatic Number Plate Recognition: a computer vision system that reads plates from traffic video for automated e-challan enforcement.' },
   { date: 'Jul 2025', kind: 'Patent', text: 'Finished my summer research internship on pest detection with TinyML. Led the invention disclosure and IP process under faculty supervision, and the patent is filed.',
@@ -61,7 +64,7 @@ export const projects = [
     image: { file: 'unibuddy.jpg', note: 'Screenshot of the Unibuddy dashboard, 16:10' }, href: 'https://github.com/akashsaladi' },
   { name: 'saladi.dev', tagline: 'This website', stack: ['JavaScript', 'WebGL', 'Canvas', 'React'],
     points: ['The first version hand-wrote a WebGL lens shader over canvas-drawn cards, with light and dark themes and no frameworks.',
-             'This version is a React rebuild using Rewamp UI components.'],
+             'This version is a React rebuild with Rewamp-UI components.'],
     image: { file: 'saladi-dev.jpg', note: 'Screenshot of the first saladi.dev, 16:10' }, href: 'https://github.com/akashsaladi/saladi.dev' },
   { name: 'Sentiment analysis', tagline: 'RNN vs LSTM vs GRU', stack: ['Python', 'TensorFlow', 'Keras'],
     points: ['Compared SimpleRNN, LSTM, GRU and BiLSTM on IMDB reviews, benchmarking accuracy, training time and parameter count.'],
@@ -69,6 +72,13 @@ export const projects = [
   { name: 'Invoice generator', tagline: 'Desktop billing app', stack: ['Python', 'Tkinter'],
     points: ['Generates itemised GST invoices. Built for, and used in, my father’s shop.'],
     image: { file: 'invoice.jpg', note: 'Screenshot of the invoice app, 16:10' }, href: 'https://github.com/akashsaladi' },
+];
+
+// The patented pest detector, drawn as a pipeline in the Research section.
+export const pipeline = [
+  { step: 'Camera', detail: 'OV7675 image sensor' },
+  { step: 'Classifier', detail: 'TinyML model on an Arduino Nano 33 BLE' },
+  { step: 'Alert', detail: 'Pest found, no internet needed' },
 ];
 
 export const research = [
@@ -80,7 +90,7 @@ export const research = [
   { title: 'Automatic Number Plate Recognition', role: 'Research Intern', when: 'Aug 2025 to now', where: 'SRM University AP',
     points: ['Computer vision system that reads number plates from traffic video for automated e-challan enforcement.'],
     tags: ['Computer vision', 'OpenCV'] },
-  { title: 'Quantum anomaly detection', role: 'Undergraduate Research (UROP)', when: 'SRM University AP', where: 'Qiskit',
+  { title: 'Quantum anomaly detection', role: 'Undergraduate Research (UROP)', when: null, where: 'SRM University AP',
     points: ['8-qubit quantum autoencoder with quantum-classical score fusion for intrusion detection on NSL-KDD.'],
     tags: ['Quantum ML', 'Qiskit'] },
 ];
