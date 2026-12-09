@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { ImagePlus } from 'lucide-react';
 
 // A picture that isn't there yet. Drop a file named `file` into public/images/ and it shows
-// up here by itself; until then a labelled placeholder says exactly which file goes where.
-export default function ImageSlot({ file, note, alt = '', ratio = '16 / 9', className = '', rounded = 'rounded-2xl', compact = false }) {
+// up here by itself; until then a labelled placeholder says exactly which file goes where
+// (or nothing at all, with hideMissing, for optional pictures like the banner).
+export default function ImageSlot({ file, note, alt = '', ratio = '16 / 9', className = '', rounded = 'rounded-2xl', compact = false, hideMissing = false }) {
   const [state, setState] = useState('loading');   // loading | ok | missing
   const src = `/images/${file}`;
 
@@ -16,7 +17,7 @@ export default function ImageSlot({ file, note, alt = '', ratio = '16 / 9', clas
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${state === 'ok' ? 'opacity-100' : 'opacity-0'}`}
         />
       )}
-      {state !== 'ok' && (
+      {state !== 'ok' && !hideMissing && (
         <div className={`absolute inset-0 flex flex-col items-center justify-center gap-1.5 border border-dashed border-muted/40 bg-raised/60 p-3 text-center ${rounded}`}
              role="img" aria-label={alt || `Placeholder for ${file}`}>
           <ImagePlus className="h-5 w-5 text-muted" strokeWidth={1.6} aria-hidden="true" />
