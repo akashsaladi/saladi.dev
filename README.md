@@ -7,7 +7,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![three.js](https://img.shields.io/badge/three.js-0.178-000000?logo=threedotjs&logoColor=white)](https://threejs.org/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?logo=framer&logoColor=white)](https://motion.dev/)
 
 [Overview](#overview) •
 [How it works](#how-it-works) •
@@ -41,7 +41,7 @@ This branch (`showcase`) is the second take on the v2 rebuild. `main` (the live 
 
 The design borrows the look of a vision model's output, since that is what Akash works on: thin detection boxes with corner brackets and a label with a confidence score sit around the main pictures. Each section fills about one screen.
 
-- **Hero:** name in large type, one plain line on what he builds, three facts (patent, EAPCET rank, Java certification), and the 3D ring orb inside a detection box.
+- **Hero:** name in large type, one plain line on what he builds, three facts (patent, EAPCET rank, Java certification), and a small number plate reader: a scan line finds the plate, a box locks onto it and the characters are read out one by one, after his ANPR research.
 - **Projects:** a large list. With a mouse, hovering a project floats its picture beside the cursor; on phones the picture sits under each project.
 - **Research:** the TinyML pest detector as a small pipeline (camera, classifier, alert) with pulses running along it, then the ANPR and quantum work.
 - **Milestones:** an airport-style split-flap board. The dates and labels flip into place once, the first time it is on screen. Event photos sit under it.
@@ -68,7 +68,7 @@ flowchart LR
 1. **Content:** `profile.js` holds every fact, link and picture name. Sections only read from it.
 2. **Components:** the animated pieces in `src/components/rewamp/` are adapted from [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) to use the site's colours, work with a keyboard and respect reduced motion.
 3. **One page:** every section is on `/`. The old addresses `/projects`, `/research` and `/certifications` scroll to their section, anything else shows the 404 page, and `/resume` still opens the PDF.
-4. **Build:** Vite bundles the app into `dist/`. three.js loads in its own chunk after the page appears.
+4. **Build:** Vite bundles the app into `dist/`. Framer Motion, which runs the animations, loads in its own chunk.
 
 ---
 
@@ -177,7 +177,7 @@ saladi.dev/
 
 ## Acknowledgements
 
-- [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch, ring orb, spotlight grid, text reveals, the sliding pill, the marquee and the call button
+- [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch, spotlight grid, text reveals, the sliding pill, the marquee and the call button
 - Design references: sites collected on [motionsites.ai](https://motionsites.ai/) and [bestdesignsonx.com](https://bestdesignsonx.com/)
 - [Lucide](https://lucide.dev/) icons
 - Fonts: Bricolage Grotesque, Geist, Geist Mono and Instrument Serif from Google Fonts
