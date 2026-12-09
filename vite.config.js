@@ -8,7 +8,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         // Keep the big libraries in their own cached files.
-        manualChunks: { three: ['three'], motion: ['framer-motion'] },
+        manualChunks: { motion: ['framer-motion'] },
       },
     },
     chunkSizeWarningLimit: 700,
