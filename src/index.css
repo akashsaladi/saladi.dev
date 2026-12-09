@@ -66,3 +66,20 @@
 
 /* An item reached from search lights up for a moment. */
 [data-flash] { background-color: var(--hot-soft); transition: background-color .4s ease; }
+
+/* Split-flap board: each new character drops in from the top half. */
+@keyframes flap { from { transform: rotateX(-88deg); opacity: .4; } to { transform: none; opacity: 1; } }
+.flap { animation: flap 70ms ease-out; transform-origin: 50% 0; }
+
+/* Pulse running along the research pipeline. */
+@keyframes run { from { left: 0; } to { left: calc(100% - 8px); } }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Hover layer: buttons step up on hover and press on click, text links draw an underline. */
+.btn-step { transition: transform .18s cubic-bezier(.2,.7,.2,1), background-color .2s, opacity .2s; }
+.btn-step:hover { transform: translateY(-1px); }
+.btn-step:active { transform: translateY(1px) scale(.98); }
+.link-draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; }
+.link-draw:hover, .link-draw:focus-visible { background-size: 100% 1px; }
