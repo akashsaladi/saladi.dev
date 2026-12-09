@@ -1,17 +1,13 @@
-import { lazy, Suspense } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FileText, Mail } from 'lucide-react';
 import SpotlightGrid from '../components/rewamp/SpotlightGrid.jsx';
 import GlassOrbToggle from '../components/rewamp/GlassOrbToggle.jsx';
 import { SplitText } from '../components/rewamp/TextEffects.jsx';
-import DetectBox from '../components/DetectBox.jsx';
+import PlateReader from '../components/PlateReader.jsx';
 import { useMail } from '../components/MailMenu.jsx';
 import { useTheme } from '../lib/theme.js';
 import { WRAP } from './common.jsx';
 import { profile, now } from '../data/profile.js';
-
-// three.js is large, so the orb loads in its own chunk once the page is up.
-const Orb = lazy(() => import('../components/rewamp/WireframeRingOrb.jsx'));
 
 export default function Hero() {
   const mail = useMail();
@@ -71,12 +67,8 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          <motion.div {...enter(2)} className="mx-auto w-full max-w-[460px] lg:col-span-5">
-            <DetectBox label="orb" score={0.97} className="aspect-square w-full">
-              <Suspense fallback={null}>
-                <Orb className="h-full w-full" ringCount={13} />
-              </Suspense>
-            </DetectBox>
+          <motion.div {...enter(2)} className="mx-auto w-full max-w-[520px] lg:col-span-5">
+            <PlateReader className="aspect-[4/3.4] w-full" />
           </motion.div>
         </div>
       </section>
