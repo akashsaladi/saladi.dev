@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { Search, CornerDownLeft, Home, FolderGit2, FlaskConical, Award, FileText, Mail, Copy, SunMoon, AtSign, Clock, ArrowUpRight, Hash } from 'lucide-react';
+import { Search, CornerDownLeft, Home, FolderGit2, FlaskConical, Award, CalendarClock, FileText, Mail, Copy, SunMoon, AtSign, Clock, ArrowUpRight, Hash } from 'lucide-react';
 import { profile, socials, projects, research, certifications, posts } from '../data/profile.js';
 import { useTheme } from '../lib/theme.js';
 import { useMail } from './MailMenu.jsx';
 
-// Ctrl+K (or Cmd+K) search, ported from the first site's palette.js: pages, contact,
-// socials and a theme switch, plus every project, paper, certificate and post.
+// Ctrl+K (or Cmd+K) search, ported from the first site's palette.js: sections, contact,
+// socials and a theme switch, plus every project, research entry, certificate and milestone.
 // The last three commands used show first under Recent (kept in this browser only).
 const RECENT_KEY = 'saladi-palette-recent';
 const recents = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch { return []; } };
@@ -32,7 +32,6 @@ function score(c, q) {
 
 export default function Palette({ open, onClose }) {
   const nav = useNavigate();
-  const { pathname } = useLocation();
   const { toggle, isLight } = useTheme();
   const mail = useMail();
   const reduce = useReducedMotion();
@@ -43,26 +42,28 @@ export default function Palette({ open, onClose }) {
   const lastFocus = useRef(null);
 
   const commands = useMemo(() => {
-    const go = (to) => () => nav(to);
+    // Everything lives on one page; a jump goes to /#id and the app scrolls there.
+    const go = (id) => () => nav({ pathname: '/', hash: id });
     const tab = (href) => () => window.open(href, '_blank', 'noopener');
-    const cmds = [
-      { id: 'p-posts', group: 'Pages', label: 'Posts', hint: 'Home', icon: Home, run: go('/'), keys: 'home timeline milestones', hide: pathname === '/' },
-      { id: 'p-projects', group: 'Pages', label: 'Projects', hint: '/projects', icon: FolderGit2, run: go('/projects'), keys: 'work code', hide: pathname === '/projects' },
-      { id: 'p-research', group: 'Pages', label: 'Research', hint: '/research', icon: FlaskConical, run: go('/research'), keys: 'papers internship patent', hide: pathname === '/research' },
-      { id: 'p-certs', group: 'Pages', label: 'Certifications', hint: '/certifications', icon: Award, run: go('/certifications'), keys: 'certificates badges', hide: pathname === '/certifications' },
-      { id: 'p-resume', group: 'Pages', label: 'Resume', hint: 'PDF, new tab', icon: FileText, run: tab('/resume'), keys: 'cv', ext: true },
+    return [
+      { id: 'p-top', group: 'Sections', label: 'Home', hint: 'Top of the page', icon: Home, run: go('top'), keys: 'start hero' },
+      { id: 'p-projects', group: 'Sections', label: 'Projects', hint: '#work', icon: FolderGit2, run: go('work'), keys: 'work code' },
+      { id: 'p-research', group: 'Sections', label: 'Research', hint: '#research', icon: FlaskConical, run: go('research'), keys: 'papers internship patent' },
+      { id: 'p-milestones', group: 'Sections', label: 'Milestones', hint: '#milestones', icon: CalendarClock, run: go('milestones'), keys: 'timeline posts history' },
+      { id: 'p-certs', group: 'Sections', label: 'Certificates', hint: '#certificates', icon: Award, run: go('certificates'), keys: 'certifications badges' },
+      { id: 'p-skills', group: 'Sections', label: 'Skills and education', hint: '#skills', icon: Hash, run: go('skills'), keys: 'languages tools education' },
+      { id: 'p-resume', group: 'Sections', label: 'Resume', hint: 'PDF, new tab', icon: FileText, run: tab('/resume'), keys: 'cv', ext: true },
       { id: 'c-email', group: 'Contact', label: 'Email me', hint: profile.email, icon: Mail, run: () => mail.open(null), keys: 'mail gmail contact hire' },
       { id: 'c-copy', group: 'Contact', label: 'Copy email address', hint: profile.email, icon: Copy, keys: 'clipboard',
         run: () => navigator.clipboard?.writeText(profile.email) },
       { id: 'a-theme', group: 'Actions', label: isLight ? 'Switch to dark mode' : 'Switch to light mode', hint: 'Theme', icon: SunMoon, run: () => toggle(), keys: 'theme dark light mode' },
       ...socials.map((s) => ({ id: `s-${s.label}`, group: 'Social', label: s.label, hint: s.handle, icon: AtSign, run: tab(s.href), keys: s.label === 'X' ? 'twitter' : '', ext: true })),
-      ...projects.map((p) => ({ id: `pr-${p.name}`, group: 'Projects', label: p.name, hint: p.tagline, icon: Hash, run: go(`/projects#${slug(p.name)}`), keys: p.stack.join(' '), deep: true })),
-      ...research.map((r) => ({ id: `r-${r.title}`, group: 'Research', label: r.title, hint: r.role, icon: Hash, run: go(`/research#${slug(r.title)}`), keys: r.tags.join(' '), deep: true })),
-      ...certifications.map((c) => ({ id: `ce-${c.title}`, group: 'Certifications', label: c.title, hint: c.issuer, icon: Award, run: go(`/certifications#${slug(c.title)}`), keys: c.year, deep: true })),
-      ...posts.map((p) => ({ id: `po-${p.kind}-${p.date}`, group: 'Posts', label: p.text.length > 64 ? `${p.text.slice(0, 62)}…` : p.text, hint: `${p.kind} · ${p.date}`, icon: Hash, run: go(`/#${slug(p.kind + ' ' + p.date)}`), keys: p.text, deep: true })),
+      ...projects.map((p) => ({ id: `pr-${p.name}`, group: 'Projects', label: p.name, hint: p.tagline, icon: Hash, run: go(`work-${slug(p.name)}`), keys: p.stack.join(' '), deep: true })),
+      ...research.map((r) => ({ id: `r-${r.title}`, group: 'Research', label: r.title, hint: r.role, icon: Hash, run: go(`research-${slug(r.title)}`), keys: r.tags.join(' '), deep: true })),
+      ...certifications.map((c) => ({ id: `ce-${c.title}`, group: 'Certificates', label: c.title, hint: c.issuer, icon: Award, run: go(`cert-${slug(c.title)}`), keys: c.year, deep: true })),
+      ...posts.map((p) => ({ id: `po-${p.kind}-${p.date}`, group: 'Milestones', label: p.text.length > 64 ? `${p.text.slice(0, 62)}…` : p.text, hint: `${p.kind} · ${p.date}`, icon: Hash, run: go(`milestone-${slug(p.kind + ' ' + p.date)}`), keys: p.text, deep: true })),
     ];
-    return cmds;
-  }, [nav, pathname, isLight, toggle, mail]);
+  }, [nav, isLight, toggle, mail]);
 
   const items = useMemo(() => {
     const recent = recents();
@@ -126,7 +127,7 @@ export default function Palette({ open, onClose }) {
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
               <input ref={input} autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey}
-                placeholder="Search projects, posts, certificates…" aria-label="Search"
+                placeholder="Search projects, research, certificates…" aria-label="Search"
                 role="combobox" aria-expanded="true" aria-controls="palette-list" aria-activedescendant={items[active] ? `pal-${active}` : undefined}
                 className="h-14 w-full bg-transparent text-[16px] outline-none placeholder:text-muted" />
               <kbd className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[11px] text-muted">Esc</kbd>
