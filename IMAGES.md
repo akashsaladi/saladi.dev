@@ -8,8 +8,6 @@ no code changes needed. Until then the site shows a dashed box with the file nam
 | `portrait.jpg` | Contact section, inside the detection box | 4:5, at least 800 × 1000 |
 | `og-card.png` | Preview card when the link is shared on X, LinkedIn, WhatsApp | 1200 × 630 |
 | `unibuddy.jpg` | Projects: Unibuddy dashboard screenshot | 16:10, at least 1280 × 800 |
-| `magpie.jpg` | Projects: the Magpie Android app | 16:10 |
-| `job-desk.jpg` | Projects: Job Desk app screenshot | 16:10 |
 | `tinyml-prototype.jpg` | Research: the Arduino pest-detection prototype | 16:9 |
 | `fest-session.jpg` | Events: a Fall Fest session with students | 4:3 |
 | `fest-stage.jpg` | Events: you on stage at the Fall Fest | 4:3 |

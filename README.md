@@ -45,8 +45,8 @@ This branch (`showcase`) keeps the live front page as it is and puts a full port
 What's on the portfolio:
 
 - **Hero:** name in large type, one plain line, three facts, and a small number plate reader after his ANPR research.
-- **Projects:** twelve projects. Four have picture cards, the rest are rows, and glass tabs filter them by web, AI and vision, quantum, or apps and tools.
-- **Try it:** two live demos, a glass lens to drag around and a small graph where Dijkstra's algorithm finds the path again as you move the points.
+- **Highlights:** Job Desk and Qiskit Fall Fest 2026, one big panel each. The Job Desk logo has a piece of glass on it that you can drag, and the fest panel has a two-qubit circuit you can run.
+- **Projects:** ten more projects. Two have picture cards, the rest are rows, and glass tabs filter them by web, AI and vision, quantum, or apps and tools.
 - **Research:** the TinyML pest detector as a small pipeline, then the ANPR and quantum work.
 - **Events:** Qiskit Fall Fest 2026 and NGIS 2026, with a stack of photos to drag through.
 - **Milestones:** an airport-style split-flap board.
@@ -147,9 +147,9 @@ saladi.dev/
 │   └── images/            ← your pictures go here
 └── src/
     ├── data/profile.js    ← all the content
-    ├── lib/               ← theme, Dijkstra's algorithm
+    ├── lib/               ← dark and light theme
     ├── App.jsx            ← the page, search, email menu, old-address jumps
-    ├── sections/          ← hero, projects, demos, research, events, milestones, certificates, skills, contact
+    ├── sections/          ← hero, highlights, projects, research, events, milestones, certificates, skills, contact
     ├── components/        ← glass, dock, detection box, split-flap board, search, email menu, image slots
     │   └── rewamp/        ← components adapted from Rewamp-UI
     └── pages/NotFound.jsx ← the 404 page
