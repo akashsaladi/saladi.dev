@@ -83,3 +83,18 @@ html { scroll-behavior: smooth; }
 .btn-step:active { transform: translateY(1px) scale(.98); }
 .link-draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; }
 .link-draw:hover, .link-draw:focus-visible { background-size: 100% 1px; }
+
+/* Liquid glass surfaces (components/Glass.jsx). The bending is a filter; this is the tint and rim. */
+.glass {
+  background: color-mix(in srgb, var(--bg) 58%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent),
+              inset 1px 1.5px 1px -.5px color-mix(in srgb, #fff 55%, transparent),
+              inset -1px -1.5px 1px -.5px color-mix(in srgb, #fff 26%, transparent),
+              0 18px 40px -18px rgba(0,0,0,.55);
+}
+.glass-lens { background: color-mix(in srgb, var(--ink) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 20%, transparent),
+              inset 1px 1.5px 1px -.5px rgba(255,255,255,.7), inset -1px -1.5px 1px -.5px rgba(255,255,255,.35), 0 4px 12px -4px rgba(0,0,0,.35); }
+.glass-clear { background: color-mix(in srgb, #fff 3%, transparent); }
+.glass-dock { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+.glass-dock ~ * { --muted: color-mix(in srgb, var(--ink) 72%, var(--bg)); }
+.glass-flat { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), inset 1px 1.5px 1px -.5px rgba(255,255,255,.5), inset -1px -1.5px 1px -.5px rgba(255,255,255,.25); }
