@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Akash Saladi</title>
-<meta name="description" content="saladi.dev is the personal site of Akash Saladi. Something is cooking. Back soon.">
+<meta name="description" content="Akash Saladi, CSE student at SRM University AP. Projects, research, events and the web.">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="Akash Saladi">
-<meta property="og:description" content="saladi.dev is coming soon.">
+<meta property="og:description" content="Projects, research, events and the web.">
+<meta property="og:image" content="https://saladi.dev/images/og-card.png">
+<link rel="canonical" href="https://saladi.dev/">
+<link rel="prefetch" href="/portfolio">
 <meta property="og:url" content="https://saladi.dev">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <script>
   // Pick the theme before first paint: saved choice, else the system setting.
@@ -49,7 +52,7 @@
             opacity:0; transform:translateY(6px); transition:opacity .9s .5s, transform .9s .5s cubic-bezier(.2,.7,.2,1); }
   .ready .corner { opacity:1; transform:none; }
   .tl { top:0; left:0; } .tr { top:0; right:0; }
-  .bl { bottom:0; left:0; max-width:56vw; } .br { bottom:0; right:0; text-align:right; }
+  .bl { bottom:0; left:0; max-width:calc(50vw - 134px); } .br { bottom:0; right:0; text-align:right; }
   .mark { font-family:"Bricolage Grotesque", sans-serif; font-weight:700; font-size:19px; letter-spacing:-.02em; line-height:1; }
   .mark i { font-style:normal; color:var(--hot); }
   .num { display:block; font-family:"Geist Mono", monospace; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.08em; }
@@ -130,6 +133,21 @@
     .bl { bottom:50px; max-width:none; right:0; }
     .fade.bot { height:200px; }
   }
+  /* Enter button. The glass itself is drawn in the shader below, so it bends the cards behind it;
+     this element only carries the label, the hit area and the focus ring. */
+  .enter { position:fixed; z-index:3; left:calc(50% - 118px); bottom:clamp(28px,5vh,52px); width:236px; height:62px; border-radius:999px;
+           display:flex; align-items:center; justify-content:center; gap:10px; color:var(--ink); text-decoration:none;
+           font:600 17px Geist, system-ui, sans-serif; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent;
+           opacity:0; transition:opacity .6s .7s; }
+  .ready .enter { opacity:1; }
+  .enter svg { width:18px; height:18px; transition:transform .35s cubic-bezier(.34,1.5,.55,1); }
+  .enter:hover svg, .enter:focus-visible svg { transform:translateX(4px); }
+  .enter:focus-visible { outline:2px solid var(--hot); outline-offset:6px; }
+  .no-gl .enter { border:1px solid var(--ico-line); background:color-mix(in srgb, var(--bg) 60%, transparent);
+                  -webkit-backdrop-filter:blur(14px) saturate(1.5); backdrop-filter:blur(14px) saturate(1.5); }
+  body.leaving .corner, body.leaving .enter, body.leaving .hire { opacity:0; transition:opacity .25s; }
+  @media (max-width:720px) { .enter { bottom:158px; } }
+  @media (max-width:560px) { .enter { bottom:188px; height:58px; } }
   /* "Wanna hire?" card: two web-slingers swing in from the edges holding the links */
   .hire { position:fixed; inset:0; z-index:2; pointer-events:none; visibility:hidden; }
   .hire.on { visibility:visible; }
@@ -223,7 +241,11 @@
   </div></div></div></div>
 </div>
 
-<noscript><p>Akash Saladi. Something's cooking.</p></noscript>
+<a class="enter" id="enter" href="/portfolio">Enter portfolio
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+</a>
+
+<noscript><p>Akash Saladi. The portfolio needs JavaScript, but the resume is at saladi.dev/resume.</p></noscript>
 <script src="/mail-picker.js" defer></script>
 <script src="/palette.js" defer></script>
 
@@ -479,6 +501,7 @@
     scroll = oldPitch ? scroll * pitch / oldPitch : start * pitch + gap / 2 + H / 2 - vh / 2;   // ?card=N starts there
     stage.width = Math.round(vw * dpr); stage.height = Math.round(vh * dpr);
     if (gl) gl.viewport(0, 0, stage.width, stage.height);
+    placeGlass(); moveGlass(0, 0);
     buildStrip();
     if (hireOn) placeHire();
   }
@@ -487,17 +510,17 @@
   const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
   const FS = `precision highp float;
   uniform sampler2D uTex; uniform vec2 uRes; uniform float uScroll,uW,uStrip,uDpr; uniform vec3 uBg;
+  uniform vec4 uGlass; uniform vec2 uPtr; uniform float uTint; uniform vec3 uTintCol;
   vec3 samp(float x, float y){
     float lx = x - (uRes.x*0.5 - uW*0.5);
     if (lx < 0.0 || lx > uW) return uBg;
     return texture2D(uTex, vec2(lx/uW, mod(y, uStrip)/uStrip)).rgb;
   }
-  void main(){
-    vec2 p = gl_FragCoord.xy / uDpr; p.y = uRes.y - p.y;
+  vec3 scene(vec2 p){
     float cy = uRes.y*0.5, cx = uRes.x*0.5;
     float d = (p.y - cy) / cy, sg = sign(d);
     float s = smoothstep(0.3, 1.0, abs(d)); s *= s;          // lens strength, 0 in the middle
-    if (s < 0.001) { gl_FragColor = vec4(samp(p.x, p.y + uScroll), 1.0); return; }
+    if (s < 0.001) return samp(p.x, p.y + uScroll);
     float dx = p.x - cx;
     float ys = p.y - sg*s*uRes.y*0.05 + uScroll;              // stretch away from the centre
     float st = 1.0 + 0.42*s;                                  // flare wider
@@ -513,7 +536,43 @@
       col.b += w*samp(cx + dx/(st*(1.0-ca)) + ox, ys + oy - shift).b;
       tot += w;
     }
-    gl_FragColor = vec4(col/tot, 1.0);
+    return col/tot;
+  }
+  // Signed distance to the glass pill: negative inside, 0 on the rim.
+  float pill(vec2 q){
+    float r = min(uGlass.z, uGlass.w);
+    vec2 d = abs(q) - uGlass.zw + r;
+    return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - r;
+  }
+  void main(){
+    float day = step(0.5, uBg.r);                                   // light theme: shade the rim instead of lighting it
+    vec2 p = gl_FragCoord.xy / uDpr; p.y = uRes.y - p.y;
+    vec2 q = p - uGlass.xy;
+    float d = uGlass.z > 1.0 ? pill(q) : 1e3;
+    if (d > 1.0) {
+      float sh = exp(-max(pill(q - vec2(0.0, 9.0)), 0.0) / 15.0);   // soft shadow the pill casts
+      gl_FragColor = vec4(scene(p) * (1.0 - mix(0.32, 0.13, day)*sh*step(1.0, uGlass.z)), 1.0); return;
+    }
+    vec2 n = normalize(vec2(pill(q + vec2(.5,0.)) - pill(q - vec2(.5,0.)), pill(q + vec2(0.,.5)) - pill(q - vec2(0.,.5))) + 1e-5);
+    float bevel = min(uGlass.w * 0.8, 26.0);
+    float e = clamp(1.0 + d/bevel, 0.0, 1.0);                       // 0 on the flat, 1 at the rim
+    float bend = e*e*e / max(sqrt(1.0 - e*e*0.94), 0.3);             // slope of a rounded edge
+    vec2 off = -n * bend * bevel * 1.15 - q * 0.05;                  // the rim folds the page in, the middle magnifies
+    vec3 col = vec3(0.0);
+    for (int i = 0; i < 4; i++) {                                    // a little frost, plus a colour split at the rim
+      float a = float(i) * 1.5708 + 0.6; vec2 j = vec2(cos(a), sin(a)) * (2.6 - 1.8*e);
+      col.r += scene(p + off*1.12 + j).r; col.g += scene(p + off + j).g; col.b += scene(p + off*0.88 + j).b;
+    }
+    col = mix(col*0.25, uTintCol, uTint * (1.0 - 0.45*e*(1.0 - step(0.99, uTint))));
+    float keep = 1.0 - step(0.99, uTint);
+    float light = dot(n, normalize(vec2(-0.55, -0.83)));
+    float rim = smoothstep(-2.6, -0.4, d) * (0.22 + 0.7*pow(max(light, 0.0), 2.0) + 0.45*pow(max(-light, 0.0), 3.0));
+    float glow = exp(-dot(p - uPtr, p - uPtr) / 2600.0) * 0.13;      // light under the pointer
+    float edge = smoothstep(-1.6, -0.4, d);
+    vec3 night = col + rim + glow + 0.05*e;
+    vec3 noon = col * (1.0 - 0.2*e*e*(0.55 - 0.45*light) - 0.2*edge) + 0.5*pow(max(light, 0.0), 2.0)*smoothstep(-5.0, -2.5, d)*(1.0 - edge) + glow*0.3;
+    col = mix(col, mix(night, noon, day), keep);
+    gl_FragColor = vec4(mix(col, scene(p), smoothstep(-0.5, 1.0, d)), 1.0);
   }`;
 
   function initGL() {
@@ -526,7 +585,7 @@
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    ['uTex', 'uRes', 'uScroll', 'uW', 'uStrip', 'uDpr', 'uBg'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+    ['uTex', 'uRes', 'uScroll', 'uW', 'uStrip', 'uDpr', 'uBg', 'uGlass', 'uPtr', 'uTint', 'uTintCol'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
     tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
@@ -535,10 +594,50 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
 
+  // ------------------------------------------------------- enter glass ----
+  // The pill sits under the "Enter portfolio" link. It swells on a spring when pointed at, and
+  // on click it grows until it covers the screen, then the portfolio opens behind it.
+  const enterEl = document.getElementById('enter');
+  const glass = { x: 0, y: 0, w: 0, h: 0, tint: .6 }, home = { x: 0, y: 0, w: 0, h: 0 }, ptr = { x: -999, y: -999 };
+  let swell = 0, swellV = 0, want = 0, leave = 0;
+  const clear = () => (theme === 'light' ? .5 : .6);             // how much of the page colour fogs the glass
+  function placeGlass() {
+    const r = enterEl.getBoundingClientRect();
+    home.x = r.left + r.width / 2; home.y = r.top + r.height / 2; home.w = r.width / 2; home.h = r.height / 2;
+  }
+  function moveGlass(dt, now) {
+    swellV += ((want - swell) * 260 - swellV * 17) * dt; swell += swellV * dt;
+    const s = reduceMotion ? 0 : swell;
+    let k = leave ? Math.min(1, (now - leave) / 620) : 0; k = k * k * (3 - 2 * k);
+    const mix = (a, b) => a + (b - a) * k;
+    glass.x = mix(home.x, vw / 2); glass.y = mix(home.y, vh / 2);
+    glass.w = mix(home.w + s * 9, vw / 2 + vh); glass.h = mix(home.h + s * 5, vh * .95);
+    glass.tint = leave ? mix(clear(), 1) : clear();
+  }
+  enterEl.addEventListener('pointerenter', () => { want = 1; });
+  enterEl.addEventListener('pointerleave', () => { want = 0; ptr.x = ptr.y = -999; });
+  enterEl.addEventListener('pointerdown', () => { want = -.7; });
+  enterEl.addEventListener('pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; });
+  enterEl.addEventListener('focus', () => { if (enterEl.matches(':focus-visible')) want = 1; });
+  enterEl.addEventListener('blur', () => { want = 0; });
+  enterEl.addEventListener('click', (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();                                       // opens in this tab, unlike the other links
+    if (leave) return;
+    if (reduceMotion || !gl) { location.href = enterEl.href; return; }
+    leave = performance.now(); document.body.classList.add('leaving');
+    setTimeout(() => { location.href = enterEl.href; }, 640);
+  });
+  addEventListener('pageshow', (e) => {                       // coming back with the Back button
+    if (e.persisted) { leave = 0; want = 0; document.body.classList.remove('leaving'); }
+  });
+
   function render() {
     if (gl) {
       gl.uniform2f(U.uRes, vw, vh); gl.uniform1f(U.uScroll, scroll); gl.uniform1f(U.uW, W);
       gl.uniform1f(U.uStrip, stripH); gl.uniform1f(U.uDpr, stage.width / vw); gl.uniform3fv(U.uBg, rgb(T.page));
+      gl.uniform4f(U.uGlass, glass.x, glass.y, glass.w, glass.h); gl.uniform2f(U.uPtr, ptr.x, ptr.y);
+      gl.uniform1f(U.uTint, glass.tint); gl.uniform3fv(U.uTintCol, rgb(leave ? (theme === 'dark' ? '#000000' : '#ffffff') : T.page));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     } else {                                                  // no WebGL: plain scrolling column
       const c = ctx2; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.fillStyle = T.page; c.fillRect(0, 0, vw, vh);
@@ -691,7 +790,7 @@
     if (holding && !dragging) {                // park the hire card in the middle until the visitor scrolls on
       scroll += (hireTarget() - scroll) * (1 - Math.exp(-dt * 4)); boost *= Math.exp(-dt * 6);
     } else if (!dragging) { scroll += (base + boost) * dt; boost *= Math.exp(-dt * 2.4); }
-    render(); syncCaption();
+    moveGlass(dt, t); render(); syncCaption();
     requestAnimationFrame(frame);
   }
 
@@ -708,6 +807,7 @@
       console.warn(e); gl = null;                       // a WebGL canvas can't become 2D: swap in a fresh one
       const fresh = stage.cloneNode(); stage.replaceWith(fresh); stage = fresh; ctx2 = stage.getContext('2d');
     } }
+    if (!gl) document.documentElement.classList.add('no-gl');
     bindInput();
     layout();
     loadTasted();
