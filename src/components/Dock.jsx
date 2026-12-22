@@ -13,8 +13,8 @@ export const SECTIONS = [
   { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
-// Sections without a button of their own light up the one before them.
-const PARENT = { lab: 'work', milestones: 'events', skills: 'certificates' };
+// Sections without a button of their own light up the one they belong with.
+const PARENT = { highlights: 'work', milestones: 'events', skills: 'certificates' };
 
 // Which section is in the middle of the screen.
 function useActiveSection() {

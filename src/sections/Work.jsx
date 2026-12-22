@@ -100,8 +100,8 @@ function Row({ p }) {
   );
 }
 
-// Everything I built. Four projects get a card with a picture, the rest are rows, and the tabs
-// narrow both down.
+// The rest of the projects (Job Desk has its own panel above). Two get a card with a picture, the
+// others are rows, and the tabs narrow both down.
 export default function Work() {
   const [kind, setKind] = useState('all');
   const reduce = useReducedMotion();
@@ -114,7 +114,7 @@ export default function Work() {
 
   return (
     <Section id="work">
-      <Heading id="work" index="01" soft="Filter by kind.">Things I built.</Heading>
+      <Heading id="work" index="02" soft="Filter by kind.">More things I built.</Heading>
       <Filters kind={kind} onPick={setKind} />
       <p className="sr-only" aria-live="polite">{shown.length} projects shown</p>
 

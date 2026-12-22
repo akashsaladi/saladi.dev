@@ -55,6 +55,26 @@ export const posts = [
   { date: '2023', kind: 'Milestone', text: 'AP EAPCET 2023: state rank 1021 out of 3 lakh+ candidates. Started B.Tech in Computer Science at SRM University AP.' },
 ];
 
+// The two big panels right after the intro. The picture for each one is in sections/Highlights.jsx.
+export const highlights = [
+  { id: 'work-job-desk', name: 'Job Desk', role: 'A Windows app I made for a careful job search',
+    text: 'It puts the open source career-ops engine behind a normal desktop app, so finding, checking and applying to jobs takes a few clicks instead of terminal commands.',
+    points: ['Scores how well each job fits and tracks it from saved to closed.',
+             'Makes a resume for every job, with a LaTeX editor and live preview built in.',
+             'Fills in the application form, then stops. You always press Submit yourself.'],
+    stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'],
+    caption: 'Drag the glass over the logo. The app is a 35 MB installer, and its code is private for now.',
+    links: [{ label: 'The career-ops engine', href: 'https://github.com/santifer/career-ops' }] },
+  { id: 'fall-fest', name: 'Qiskit Fall Fest 2026', role: 'Student Executive Lead and co-organiser',
+    text: 'SRM University AP ran the fest as an IBM Quantum Partner Plus Host, part of IBM Quantum’s global series of student-led quantum events.',
+    points: ['Organised with faculty and a student team at SRM University AP.',
+             'A cyclone hit during campus week, so the team moved the fest online.',
+             'IBM gave me its 2026 Qiskit Fall Fest Mentor badge.'],
+    caption: 'A Bell pair, the hello world of Qiskit. Run it: the two qubits always agree.',
+    links: [{ label: 'My IBM badge', href: 'https://www.credly.com/badges/35b06d05-a87f-418d-bc8f-fb75124bbdeb/public_url' },
+            { label: 'Event site', href: 'https://www.qffsrmap2026.com' }, { label: 'More about the event', href: '#events' }] },
+];
+
 // Filters above the project list.
 export const kinds = [
   { id: 'all', label: 'All' },
@@ -75,20 +95,14 @@ export const projects = [
   { name: 'saladi.dev', featured: true, kinds: ['web'], tagline: 'The site you are on', stack: ['WebGL', 'Canvas', 'React', 'Tailwind CSS'],
     text: 'The front page is a single WebGL shader with no framework, and its glass button is drawn in the same shader. This part is React.',
     image: { file: 'saladi-dev.jpg', note: 'Screenshot of the front page, 16:10' }, href: GH + '/saladi.dev' },
-  { name: 'Magpie', featured: true, kinds: ['tools'], tagline: 'Save anything from a link', stack: ['Python', 'Kotlin', 'yt-dlp', 'FFmpeg'],
-    text: 'Copy a link, type mag, and the video, photos or file land in Downloads. There is an Android app too, so you can share a link to it from any app.',
-    image: { file: 'magpie.jpg', note: 'The Magpie Android app, 16:10' }, href: GH + '/magpie' },
-  { name: 'Job Desk', featured: true, kinds: ['tools', 'web'], tagline: 'Desktop app for a careful job search', stack: ['Tauri', 'Rust', 'React', 'TypeScript'],
-    text: 'A Windows app with its own installer, built on the open source career-ops engine. The code is private for now.',
-    image: { file: 'job-desk.jpg', note: 'Screenshot of the Job Desk app, 16:10' } },
+  { name: 'Magpie', kinds: ['tools'], tagline: 'Save anything from a link', stack: ['Python', 'Kotlin', 'yt-dlp', 'FFmpeg'],
+    text: 'Copy a link, type mag, and the video, photos or file land in Downloads. There is an Android app too, so you can share a link to it from any app.', href: GH + '/magpie' },
   { name: 'Number plate reader', kinds: ['ai'], tagline: 'Plates from traffic video', stack: ['Python', 'YOLO', 'OpenCV', 'EasyOCR', 'Tesseract'],
     text: 'Picks the sharpest frames, finds the plate with YOLO, reads it with OCR and logs the result to a CSV file.', href: GH + '/ANPR' },
   { name: 'Quantum anomaly detection', kinds: ['quantum', 'ai'], tagline: 'Finding network attacks with 8 qubits', stack: ['Qiskit', 'Python', 'NSL-KDD'], team: 'UROP team project',
     text: 'Fusing a 32-parameter quantum autoencoder with a classical one lifts ROC-AUC from 0.896 to 0.948. The classical model alone still does best, at 0.961.' },
   { name: 'CARE-QSearch', kinds: ['quantum'], tagline: 'Grover search over clinical records', stack: ['Python', 'Qiskit'], team: 'With two co-authors',
     text: '119,040 simulated runs on two heart disease datasets. One of the search plans keeps success close to standard Grover and cuts mean cost by about 12%.', href: GH + '/CARE-QSearch' },
-  { name: 'Shortest path visualizer', kinds: ['web'], tagline: 'Dijkstra next to Bellman-Ford', stack: ['React', 'TypeScript', 'SVG'],
-    text: 'Draw a graph, drag the points and step through both algorithms with the pseudocode lit up line by line. A small version is just below.', href: GH + '/shortest-path-visualizer' },
   { name: 'Sentiment analysis', kinds: ['ai'], tagline: 'Four recurrent networks compared', stack: ['Python', 'TensorFlow', 'Keras'], team: 'Course project, team of two',
     text: 'On IMDB reviews LSTM came first with 86.76% accuracy. GRU got within about a point, and BiLSTM took 1.8 times as long for no gain.',
     image: { file: 'sentiment.png', note: 'Accuracy, precision, recall and F1 for the four models' }, href: GH + '/Sentiment-Analysis-RNN-LSTM-GRU' },

@@ -5,7 +5,7 @@ import { MailProvider } from './components/MailMenu.jsx';
 import Dock from './components/Dock.jsx';
 import Hero from './sections/Hero.jsx';
 import Work from './sections/Work.jsx';
-import Lab from './sections/Lab.jsx';
+import Highlights from './sections/Highlights.jsx';
 import Events from './sections/Events.jsx';
 import Research from './sections/Research.jsx';
 import Milestones from './sections/Milestones.jsx';
@@ -58,8 +58,8 @@ function Site() {
         <>
           <Hero />
           <main id="main">
+            <Highlights />
             <Work />
-            <Lab />
             <Research />
             <Events />
             <Milestones />
