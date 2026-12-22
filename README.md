@@ -188,7 +188,8 @@ saladi.dev/
 
 ## Acknowledgements
 
-- [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch, spotlight grid, text reveals, the sliding pill, the marquee and the call button
+- [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch, spotlight grid, text reveals, the sliding pill, the marquee, the photo stack and the call button
+- [liquid-glass](https://github.com/bilalgursen/liquid-glass) for the look of the glass (the code here is its own, much smaller version)
 - Design references: sites collected on [motionsites.ai](https://motionsites.ai/) and [bestdesignsonx.com](https://bestdesignsonx.com/)
 - [Lucide](https://lucide.dev/) icons
 - Fonts: Bricolage Grotesque, Geist, Geist Mono and Instrument Serif from Google Fonts
