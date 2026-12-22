@@ -14,13 +14,13 @@ import NotFound from './pages/NotFound.jsx';
 import { profile } from './data/profile.js';
 
 // Old addresses from the first site and the X-style draft still land on the right section.
-const PATHS = { '/': null, '/projects': 'work', '/research': 'research', '/certifications': 'certificates', '/contact': 'contact' };
+const PATHS = { '/portfolio': null, '/projects': 'work', '/research': 'research', '/certifications': 'certificates', '/contact': 'contact' };
 
-// Scroll to /#id (or an old path's section) and light the item up for a moment.
+// Scroll to /portfolio#id (or an old path's section) and light the item up for a moment.
 function useJump() {
   const { pathname, hash, key } = useLocation();
   useEffect(() => {
-    const id = hash ? decodeURIComponent(hash.slice(1)) : PATHS[pathname];
+    const id = hash ? decodeURIComponent(hash.slice(1)) : PATHS[pathname.replace(/\/$/, '')];
     if (!id) return;
     const t = setTimeout(() => {
       const el = document.getElementById(id);
@@ -41,7 +41,7 @@ function Site() {
   usePaletteHotkey(setSearch);
   useJump();
   const openSearch = useCallback(() => setSearch(true), []);
-  const known = pathname in PATHS;
+  const known = pathname.replace(/\/$/, '') in PATHS;
 
   useEffect(() => {
     if (known) document.title = `${profile.name} · computer vision and TinyML`;

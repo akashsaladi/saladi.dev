@@ -15,7 +15,7 @@ export default function NotFound({ onSearch }) {
           This page doesn’t exist, or it moved when the site was rebuilt.
         </p>
         <div className="relative mt-6 flex gap-2">
-          <Link to="/" className="rounded-full bg-ink px-5 py-2.5 text-[15px] font-bold text-bg">Go to the home page</Link>
+          <Link to="/portfolio" className="rounded-full bg-ink px-5 py-2.5 text-[15px] font-bold text-bg">Go to the portfolio</Link>
           <button type="button" onClick={onSearch} className="cursor-pointer rounded-full border border-line px-5 py-2.5 text-[15px] font-bold hover:bg-raised">
             Search
           </button>

@@ -42,8 +42,8 @@ export default function Palette({ open, onClose }) {
   const lastFocus = useRef(null);
 
   const commands = useMemo(() => {
-    // Everything lives on one page; a jump goes to /#id and the app scrolls there.
-    const go = (id) => () => nav({ pathname: '/', hash: id });
+    // Everything lives on one page; a jump goes to /portfolio#id and the app scrolls there.
+    const go = (id) => () => nav({ pathname: '/portfolio', hash: id });
     const tab = (href) => () => window.open(href, '_blank', 'noopener');
     return [
       { id: 'p-top', group: 'Sections', label: 'Home', hint: 'Top of the page', icon: Home, run: go('top'), keys: 'start hero' },

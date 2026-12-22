@@ -5,7 +5,7 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/resume", "destination": "/resume.pdf" },
-    { "source": "/((?!assets/|images/|certifications/.+\\.|resume\\.pdf|favicon\\.svg).*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|images/|certifications/.+\\.|resume\\.pdf|favicon\\.svg|palette\\.js|mail-picker\\.js).+)", "destination": "/portfolio" }
   ],
   "headers": [
     {
