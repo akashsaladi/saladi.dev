@@ -37,18 +37,23 @@
 
 ## Overview
 
-This branch (`showcase`) is the second take on the v2 rebuild. `main` (the live site) and `redesign` (an X-style layout) stay as they are.
+This branch (`showcase`) keeps the live front page as it is and puts a full portfolio behind it. There are two pages:
 
-The design borrows the look of a vision model's output, since that is what Akash works on: thin detection boxes with corner brackets and a label with a confidence score sit around the main pictures. Each section fills about one screen.
+- **Front door (`/`):** the original page, a column of cards bent by a hand-written WebGL lens. It gains one thing, a liquid glass **Enter portfolio** button. The glass is drawn in the same shader, so it bends the cards moving behind it. On click it grows until it fills the screen and the portfolio opens.
+- **Portfolio (`/portfolio`):** a React page with everything else.
 
-- **Hero:** name in large type, one plain line on what he builds, three facts (patent, EAPCET rank, Java certification), and a small number plate reader: a scan line finds the plate, a box locks onto it and the characters are read out one by one, after his ANPR research.
-- **Projects:** a large list. With a mouse, hovering a project floats its picture beside the cursor; on phones the picture sits under each project.
-- **Research:** the TinyML pest detector as a small pipeline (camera, classifier, alert) with pulses running along it, then the ANPR and quantum work.
-- **Milestones:** an airport-style split-flap board. The dates and labels flip into place once, the first time it is on screen. Event photos sit under it.
-- **Certificates, skills, contact:** certificates link to their proof, skills run as large moving type (with a pause button), and the contact section sets the email address large.
-- **Dock:** a floating menu at the bottom with a pill that follows the section on screen, search (`Ctrl K` or `/`) and the theme switch.
+What's on the portfolio:
 
-Everything written on the site comes from `public/resume.pdf` and lives in one file, `src/data/profile.js`.
+- **Hero:** name in large type, one plain line, three facts, and a small number plate reader after his ANPR research.
+- **Projects:** twelve projects. Four have picture cards, the rest are rows, and glass tabs filter them by web, AI and vision, quantum, or apps and tools.
+- **Try it:** two live demos, a glass lens to drag around and a small graph where Dijkstra's algorithm finds the path again as you move the points.
+- **Research:** the TinyML pest detector as a small pipeline, then the ANPR and quantum work.
+- **Events:** Qiskit Fall Fest 2026 and NGIS 2026, with a stack of photos to drag through.
+- **Milestones:** an airport-style split-flap board.
+- **Certificates, skills, contact:** certificates link to their proof, skills run as large moving type (with a pause button).
+- **Dock:** a floating glass menu with a lens that slides to the section on screen, search (`Ctrl K` or `/`) and the theme switch.
+
+Everything written on the portfolio lives in one file, `src/data/profile.js`. The facts come from `public/resume.pdf` and each project's own README.
 
 > **Bottom line:** the page works end to end in dark and light, on phones and desktops, but the pictures are placeholders until the files in `IMAGES.md` are added.
 
@@ -58,17 +63,19 @@ Everything written on the site comes from `public/resume.pdf` and lives in one f
 
 ```mermaid
 flowchart LR
-    A["src/data/profile.js"] --> B["Sections: projects, research, milestones, certificates, skills, contact"]
-    C["Rewamp-UI components"] --> B
-    B --> D["One page: hero, sections, dock"]
-    D --> E["Vite build to dist/"]
+    H["index.html: front door, WebGL"] -- "Enter portfolio" --> D["portfolio/index.html: React page"]
+    A["src/data/profile.js"] --> D
+    C["Rewamp-UI components"] --> D
+    H --> E["Vite build to dist/"]
+    D --> E
     E --> F["Vercel"]
 ```
 
 1. **Content:** `profile.js` holds every fact, link and picture name. Sections only read from it.
 2. **Components:** the animated pieces in `src/components/rewamp/` are adapted from [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) to use the site's colours, work with a keyboard and respect reduced motion.
-3. **One page:** every section is on `/`. The old addresses `/projects`, `/research` and `/certifications` scroll to their section, anything else shows the 404 page, and `/resume` still opens the PDF.
-4. **Build:** Vite bundles the app into `dist/`. Framer Motion, which runs the animations, loads in its own chunk.
+3. **Glass:** `src/components/Glass.jsx` draws a small lens picture and hands it to an SVG filter that bends the page behind the element. Only Chromium browsers can do that, so Safari and Firefox show frosted glass of the same shape.
+4. **Addresses:** `/projects`, `/research`, `/events`, `/certifications` and `/contact` open the portfolio at that section, anything else shows the 404 page, and `/resume` still opens the PDF.
+5. **Build:** Vite builds both pages into `dist/`. Framer Motion, which runs the animations, loads in its own chunk.
 
 ---
 
@@ -129,18 +136,21 @@ saladi.dev/
 ├── README.md              ← you are here
 ├── IMAGES.md              ← pictures to add, with names and sizes
 ├── PROJECT.md             ← history and notes on the site
-├── index.html             ← page shell, share tags, theme picked before first paint
+├── index.html             ← the front door: cards, lens shader, Enter portfolio button
+├── portfolio/index.html   ← page shell for the React portfolio
 ├── vercel.json            ← build settings, /resume rewrite, routes for the app
 ├── public/                ← files served as they are
 │   ├── resume.pdf
+│   ├── palette.js         ← search on the front door
+│   ├── mail-picker.js     ← email menu on the front door
 │   ├── certifications/    ← certificate files and thumbnails
 │   └── images/            ← your pictures go here
 └── src/
     ├── data/profile.js    ← all the content
-    ├── lib/theme.js       ← dark and light theme
+    ├── lib/               ← theme, Dijkstra's algorithm
     ├── App.jsx            ← the page, search, email menu, old-address jumps
-    ├── sections/          ← hero, projects, research, milestones, certificates, skills, contact
-    ├── components/        ← dock, detection box, split-flap board, search, email menu, image slots
+    ├── sections/          ← hero, projects, demos, research, events, milestones, certificates, skills, contact
+    ├── components/        ← glass, dock, detection box, split-flap board, search, email menu, image slots
     │   └── rewamp/        ← components adapted from Rewamp-UI
     └── pages/NotFound.jsx ← the 404 page
 ```
@@ -170,7 +180,8 @@ saladi.dev/
 
 - [x] Sections, dock, search, email menu, themes
 - [ ] Add the pictures listed in `IMAGES.md`
-- [ ] Link each project to its own repository
+- [x] Link each project to its own repository
+- [x] Front door with the Enter portfolio button
 - [ ] Merge into `main` when it's ready to replace the live site
 
 ---
