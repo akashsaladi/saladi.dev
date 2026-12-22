@@ -178,7 +178,7 @@
 <body>
 <main class="sr">
   <h1>Akash Saladi</h1>
-  <p>saladi.dev: something is cooking. Back soon. Machine learning, computer vision, edge AI, quantum ML and the web.</p>
+  <p>saladi.dev: projects, research and events by Akash Saladi. Machine learning, computer vision, edge AI, quantum ML and the web.</p>
   <p>Wanna hire me? See my <a href="/certifications">certifications</a> and <a href="/resume">resume</a>.</p>
 </main>
 
@@ -405,7 +405,7 @@
         words.forEach((w, i) => text(c, w, W * .18, H * .38 + i * s * 1.1, disp(s), `rgba(${S.ink},${1 - i * .2})`, 'left'));
         mono(c, 'ML × HARDWARE × CODE · N°06', W / 2, H * .86, W * .028, S.sub);
     } },
-    { cap: 'Something is cooking. Back soon.', draw(c, W, H, S) {
+    { cap: 'It’s cooked. Press Enter portfolio and dig in.', draw(c, W, H, S) {
         body(c, W, H, S);
         const cx = W / 2, cy = H * .6;
         c.save(); stadium(c, W, H); c.clip();
@@ -419,15 +419,15 @@
           const x0 = cx + k * W * .1; c.beginPath(); c.moveTo(x0, cy - W * .05);
           c.bezierCurveTo(x0 + W * .05, cy - W * .09, x0 - W * .05, cy - W * .13, x0, cy - W * .17); c.stroke();
         }
-        const s = fit(c, 'Something’s', disp, W * .76, W * .19);
-        text(c, 'Something’s', W / 2, H * .26, disp(s), S.ink);
-        text(c, 'cooking.', W / 2, H * .26 + s * 1.12, serif(s * 1.2), S.accent);
+        const s = fit(c, 'Dinner’s', disp, W * .76, W * .145);
+        text(c, 'Dinner’s', W / 2, H * .26, disp(s), S.ink);
+        text(c, 'ready.', W / 2, H * .26 + s * 1.12, serif(s * 1.2), S.accent);
         if (tasted !== null) {                    // total visitors so far
           const line = `${tasted.toLocaleString('en-IN')} ${tasted === 1 ? 'person has' : 'people have'} tasted this dish`;
           const f = (z) => `italic 400 ${z}px ${SERIF}`;
           text(c, line, W / 2, H * .845, f(fit(c, line, f, W * .78, W * .068)), S.ink);
         }
-        mono(c, 'COMING SOON · N°07', W / 2, H * .91, W * .032, S.sub);
+        mono(c, 'NOW SERVING · N°07', W / 2, H * .91, W * .032, S.sub);
     } },
     { cap: 'Wanna hire me? Grab a link.', draw(c, W, H, S) {
         body(c, W, H, S);

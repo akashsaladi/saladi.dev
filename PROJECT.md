@@ -4,7 +4,7 @@ For humans and AI agents. Read this first before changing anything in this repo.
 
 ## What it is
 
-The personal website of **Akash Saladi** (full name Harsha Siva Akash Saladi), a CSE student at SRM University AP. Right now it is a "something's cooking" coming-soon page: an endless column of capsule cards that introduce him one at a time, viewed through a glass-lens effect.
+The personal website of **Akash Saladi** (full name Harsha Siva Akash Saladi), a CSE student at SRM University AP. Right now it is a front door to the portfolio: an endless column of capsule cards that introduce him one at a time, viewed through a glass-lens effect.
 
 - Live: https://saladi.dev (also https://www.saladi.dev; https://saladi-dev.vercel.app redirects here)
 - Repo: https://github.com/akashsaladi/saladi.dev (public)
@@ -29,7 +29,7 @@ The personal website of **Akash Saladi** (full name Harsha Siva Akash Saladi), a
 
 Everything is plain HTML, CSS and JavaScript in `index.html`. No framework, no build step.
 
-1. **Cards are drawn in code.** Eight capsule cards are painted onto one tall offscreen 2D canvas (the "strip"). Card order: I am, ఆ (Telugu), Akash ("means sky"), Saladi, .dev, What I build, Something's cooking, Wanna hire?. Each card has a caption shown bottom-left. On the last card the scroll parks and two cute spiders swing in on threads from the screen edges holding Certifications and Resume buttons; scrolling on reels them back up.
+1. **Cards are drawn in code.** Eight capsule cards are painted onto one tall offscreen 2D canvas (the "strip"). Card order: I am, ఆ (Telugu), Akash ("means sky"), Saladi, .dev, What I build, Dinner’s ready, Wanna hire?. Each card has a caption shown bottom-left. On the last card the scroll parks and two cute spiders swing in on threads from the screen edges holding Certifications and Resume buttons; scrolling on reels them back up.
 2. **Glass lens.** A WebGL fragment shader samples the strip and, the further a pixel is from the vertical centre, stretches it wider, blurs it and splits the colour channels. The centre card stays sharp. If WebGL fails, a plain 2D canvas fallback scrolls the strip.
 3. **Motion.** Cards auto-scroll upward. Wheel, mouse drag, touch swipe and arrow keys speed it up or reverse it. `?card=N` starts on card N.
 4. **Themes.** Dark (default): black, white, graphite, grey, electric lime `#c6ff3d`. Light: the original palette, paper white, signal orange, cobalt `#2443ff`, ink. Each card has its own colours per theme (`THEMES` in the script). The choice is stored in `localStorage` key `saladi-theme` and shared by all pages.
