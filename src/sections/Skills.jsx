@@ -9,7 +9,7 @@ export default function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-h" className="flex min-h-svh flex-col justify-center overflow-hidden py-24">
       <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <Heading id="skills" index="05" soft="Drag the rows to speed them up.">Skills and tools.</Heading>
+        <Heading id="skills" index="07" soft="Drag the rows to speed them up.">Skills and tools.</Heading>
       </div>
 
       <div className="relative border-y border-line py-6">

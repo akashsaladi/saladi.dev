@@ -12,13 +12,14 @@ export const profile = {
   email: 'akash@saladi.dev',
   joined: 'Started B.Tech in 2023',
   // The plain sentence under the name in the hero.
-  intro: 'CSE student at SRM University AP. I build computer vision and TinyML systems that run offline on small hardware, and the web apps around them.',
+  line: 'I build websites and apps, teach small machines to see, and run student events.',
+  intro: 'CSE student at SRM University AP. My work runs from WebGL and full stack web apps to TinyML, computer vision and quantum research.',
   // Three facts on the first screen.
-  facts: ['Patent filed for TinyML pest detection, 2025', 'AP EAPCET 2023 state rank 1021', 'Oracle Certified Java SE 17 Developer'],
+  facts: ['Patent filed for TinyML pest detection, 2025', 'Student Executive Lead, Qiskit Fall Fest 2026', 'Oracle Certified Java SE 17 Developer'],
   portrait: { file: 'portrait.jpg', note: 'Portrait for the contact section, 4:5' },
   stats: [
     { value: '1021', label: 'AP EAPCET state rank' },
-    { value: '5', label: 'certifications' },
+    { value: '6', label: 'certifications' },
     { value: '1', label: 'patent filed' },
   ],
 };
@@ -37,41 +38,85 @@ export const now = [
 ];
 
 export const skills = [
-  { group: 'Languages', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'C/C++'] },
+  { group: 'Languages', items: ['Python', 'Java', 'JavaScript', 'TypeScript', 'Kotlin', 'C/C++'] },
   { group: 'AI / ML', items: ['PyTorch', 'TensorFlow', 'OpenCV', 'TinyML', 'Qiskit'] },
-  { group: 'Web', items: ['React', 'Node.js', 'Express', 'FastAPI', 'Flask', 'Django'] },
+  { group: 'Web', items: ['React', 'WebGL', 'Tailwind CSS', 'Node.js', 'Express', 'FastAPI', 'Flask', 'Django'] },
   { group: 'Tools', items: ['MySQL', 'MongoDB', 'Git', 'Linux', 'Vercel'] },
 ];
 
-// Milestones, newest first. Posts with an `image` also get a photo under the board.
+// Milestones, newest first.
 export const posts = [
-  { date: '2026', kind: 'Leadership', text: 'Led Amaravati’s first IBM Quantum Qiskit Fall Fest as Student Executive Lead, part of IBM Quantum’s global student event series.',
-    image: { file: 'qiskit-fall-fest.jpg', note: 'Photo from the Qiskit Fall Fest, 4:3' } },
-  { date: 'Jul 2026', kind: 'Organising', text: 'Student organiser for NGIS 2026, a 5-day national workshop on Next Generation Intelligent Systems: 72 participants from 25 institutions. Ran logistics, branding and volunteers.',
-    image: { file: 'ngis-2026.jpg', note: 'Photo from the NGIS workshop, 4:3' } },
+  { date: '2026', kind: 'Leadership', text: 'Led Amaravati’s first IBM Quantum Qiskit Fall Fest as Student Executive Lead, part of IBM Quantum’s global student event series.' },
+  { date: 'Jul 2026', kind: 'Organising', text: 'Student organiser for NGIS 2026, a 5-day national workshop on Next Generation Intelligent Systems: 72 participants from 25 institutions. Ran logistics, branding and volunteers.' },
   { date: '2026', kind: 'Certification', text: 'Oracle Certified Professional: Java SE 17 Developer.', link: { label: 'Verify on Oracle', href: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=60D721FE65E8F50B8D0ADDB7BC490249B40AF680A7784170C266582BB4A00DED' } },
   { date: 'Aug 2025', kind: 'Research', text: 'Started a research internship on Automatic Number Plate Recognition: a computer vision system that reads plates from traffic video for automated e-challan enforcement.' },
-  { date: 'Jul 2025', kind: 'Patent', text: 'Finished my summer research internship on pest detection with TinyML. Led the invention disclosure and IP process under faculty supervision, and the patent is filed.',
-    image: { file: 'tinyml-prototype.jpg', note: 'The Arduino pest-detection prototype, 4:3' } },
+  { date: 'Jul 2025', kind: 'Patent', text: 'Finished my summer research internship on pest detection with TinyML. Led the invention disclosure and IP process under faculty supervision, and the patent is filed.' },
   { date: '2025', kind: 'Hackathon', text: 'Took part in the Amaravati Quantum Valley Hackathon 2025.' },
   { date: '2023', kind: 'Milestone', text: 'AP EAPCET 2023: state rank 1021 out of 3 lakh+ candidates. Started B.Tech in Computer Science at SRM University AP.' },
 ];
 
+// Filters above the project list.
+export const kinds = [
+  { id: 'all', label: 'All' },
+  { id: 'web', label: 'Web' },
+  { id: 'ai', label: 'AI and vision' },
+  { id: 'quantum', label: 'Quantum' },
+  { id: 'tools', label: 'Apps and tools' },
+];
+
+const GH = 'https://github.com/akashsaladi';
+
+// `featured` projects get a large card with a picture; the rest are rows. `href` is left out
+// when the code is not linked. Facts come from each project's README.
 export const projects = [
-  { name: 'Unibuddy', tagline: 'Automated academic dashboard', stack: ['React', 'Node.js', 'FastAPI', 'PyTorch'],
-    points: ['Microservices web app with REST APIs for portal automation and real-time attendance analytics.',
-             'Serves a custom PyTorch/ONNX CAPTCHA model through FastAPI, with encrypted caching and unit-tested crypto, deployed via Vercel CI/CD.'],
-    image: { file: 'unibuddy.jpg', note: 'Screenshot of the Unibuddy dashboard, 16:10' }, href: 'https://github.com/akashsaladi' },
-  { name: 'saladi.dev', tagline: 'This website', stack: ['JavaScript', 'WebGL', 'Canvas', 'React'],
-    points: ['The first version hand-wrote a WebGL lens shader over canvas-drawn cards, with light and dark themes and no frameworks.',
-             'This version is a React rebuild with Rewamp-UI components.'],
-    image: { file: 'saladi-dev.jpg', note: 'Screenshot of the first saladi.dev, 16:10' }, href: 'https://github.com/akashsaladi/saladi.dev' },
-  { name: 'Sentiment analysis', tagline: 'RNN vs LSTM vs GRU', stack: ['Python', 'TensorFlow', 'Keras'],
-    points: ['Compared SimpleRNN, LSTM, GRU and BiLSTM on IMDB reviews, benchmarking accuracy, training time and parameter count.'],
-    image: { file: 'sentiment.jpg', note: 'Chart comparing the four models, 16:10' }, href: 'https://github.com/akashsaladi' },
-  { name: 'Invoice generator', tagline: 'Desktop billing app', stack: ['Python', 'Tkinter'],
-    points: ['Generates itemised GST invoices. Built for, and used in, my father’s shop.'],
-    image: { file: 'invoice.jpg', note: 'Screenshot of the invoice app, 16:10' }, href: 'https://github.com/akashsaladi' },
+  { name: 'Unibuddy', featured: true, kinds: ['web', 'ai'], tagline: 'Attendance dashboard for SRM AP students', stack: ['React', 'TypeScript', 'Node.js', 'FastAPI', 'PyTorch'],
+    text: 'Live attendance, class status and schedule analytics. A React front end, an Express API and a separate Python service that runs a PyTorch model.',
+    image: { file: 'unibuddy.jpg', note: 'Screenshot of the Unibuddy dashboard, 16:10' }, href: GH + '/unibuddy' },
+  { name: 'saladi.dev', featured: true, kinds: ['web'], tagline: 'The site you are on', stack: ['WebGL', 'Canvas', 'React', 'Tailwind CSS'],
+    text: 'The front page is a single WebGL shader with no framework, and its glass button is drawn in the same shader. This part is React.',
+    image: { file: 'saladi-dev.jpg', note: 'Screenshot of the front page, 16:10' }, href: GH + '/saladi.dev' },
+  { name: 'Magpie', featured: true, kinds: ['tools'], tagline: 'Save anything from a link', stack: ['Python', 'Kotlin', 'yt-dlp', 'FFmpeg'],
+    text: 'Copy a link, type mag, and the video, photos or file land in Downloads. There is an Android app too, so you can share a link to it from any app.',
+    image: { file: 'magpie.jpg', note: 'The Magpie Android app, 16:10' }, href: GH + '/magpie' },
+  { name: 'Job Desk', featured: true, kinds: ['tools', 'web'], tagline: 'Desktop app for a careful job search', stack: ['Tauri', 'Rust', 'React', 'TypeScript'],
+    text: 'A Windows app with its own installer, built on the open source career-ops engine. The code is private for now.',
+    image: { file: 'job-desk.jpg', note: 'Screenshot of the Job Desk app, 16:10' } },
+  { name: 'Number plate reader', kinds: ['ai'], tagline: 'Plates from traffic video', stack: ['Python', 'YOLO', 'OpenCV', 'EasyOCR', 'Tesseract'],
+    text: 'Picks the sharpest frames, finds the plate with YOLO, reads it with OCR and logs the result to a CSV file.', href: GH + '/ANPR' },
+  { name: 'Quantum anomaly detection', kinds: ['quantum', 'ai'], tagline: 'Finding network attacks with 8 qubits', stack: ['Qiskit', 'Python', 'NSL-KDD'], team: 'UROP team project',
+    text: 'Fusing a 32-parameter quantum autoencoder with a classical one lifts ROC-AUC from 0.896 to 0.948. The classical model alone still does best, at 0.961.' },
+  { name: 'CARE-QSearch', kinds: ['quantum'], tagline: 'Grover search over clinical records', stack: ['Python', 'Qiskit'], team: 'With two co-authors',
+    text: '119,040 simulated runs on two heart disease datasets. One of the search plans keeps success close to standard Grover and cuts mean cost by about 12%.', href: GH + '/CARE-QSearch' },
+  { name: 'Shortest path visualizer', kinds: ['web'], tagline: 'Dijkstra next to Bellman-Ford', stack: ['React', 'TypeScript', 'SVG'],
+    text: 'Draw a graph, drag the points and step through both algorithms with the pseudocode lit up line by line. A small version is just below.', href: GH + '/shortest-path-visualizer' },
+  { name: 'Sentiment analysis', kinds: ['ai'], tagline: 'Four recurrent networks compared', stack: ['Python', 'TensorFlow', 'Keras'], team: 'Course project, team of two',
+    text: 'On IMDB reviews LSTM came first with 86.76% accuracy. GRU got within about a point, and BiLSTM took 1.8 times as long for no gain.',
+    image: { file: 'sentiment.png', note: 'Accuracy, precision, recall and F1 for the four models' }, href: GH + '/Sentiment-Analysis-RNN-LSTM-GRU' },
+  { name: 'Spam detector', kinds: ['ai', 'web'], tagline: 'Is this message spam?', stack: ['FastAPI', 'LSTM', 'Python'],
+    text: 'An LSTM behind a FastAPI service, with a JSON API and a plain web form.', href: GH + '/Spam-detection-in-e-mail-sms' },
+  { name: 'Phone Tidy', kinds: ['tools'], tagline: 'Frees up phone storage on its own', stack: ['PowerShell', 'Shell', 'adb'],
+    text: 'Plug the phone into a Windows PC and it moves files to the memory card and clears junk. No root, and no app on the phone.', href: GH + '/phone-tidy' },
+  { name: 'Invoice generator', kinds: ['tools'], tagline: 'GST bills as PDF', stack: ['Python', 'Tkinter', 'FPDF'], team: 'Team of two',
+    text: 'Type in the items or load a CSV file and get an itemised GST invoice. Used in my father’s shop.', href: GH + '/Automatic-Invoice-Generator' },
+];
+
+// Events I helped run. Photos show up once the files are in public/images/.
+export const events = [
+  { id: 'qiskit-fall-fest', name: 'Qiskit Fall Fest 2026', when: 'October 2026', role: 'Student Executive Lead and co-organiser',
+    text: 'SRM University AP hosted the fest as an IBM Quantum Partner Plus Host. It is part of IBM Quantum’s global series of student-led quantum events. When a cyclone hit during campus week, the team moved it online.',
+    links: [{ label: 'Event site', href: 'https://www.qffsrmap2026.com' },
+            { label: 'SRM AP announcement', href: 'https://www.srmap.edu.in/news/srm-university-ap-hosts-srmap-qiskit-fall-fest-2026-as-exclusive-ibm-quantum-partner-plus-host-in-amaravati/' },
+            { label: 'My IBM mentor badge', href: 'https://www.credly.com/badges/35b06d05-a87f-418d-bc8f-fb75124bbdeb/public_url' }] },
+  { id: 'ngis-2026', name: 'NGIS 2026', when: '6 to 10 July 2026', role: 'Student organiser',
+    text: 'A five-day national workshop on Next Generation Intelligent Systems. I looked after logistics, branding and volunteers.',
+    stats: [{ value: '72', label: 'participants' }, { value: '25', label: 'institutions' }] },
+];
+export const eventPhotos = [
+  { file: 'fest-session.jpg', note: 'A Fall Fest session with students' },
+  { file: 'fest-stage.jpg', note: 'Akash on stage at the Fall Fest' },
+  { file: 'fest-team.jpg', note: 'The Fall Fest organising team' },
+  { file: 'ngis-group.jpg', note: 'NGIS 2026 group photo' },
+  { file: 'ngis-work.jpg', note: 'Akash at work during NGIS 2026' },
 ];
 
 // The patented pest detector, drawn as a pipeline in the Research section.
@@ -96,6 +141,8 @@ export const research = [
 ];
 
 export const certifications = [
+  { title: '2026 Qiskit Fall Fest Mentor', issuer: 'IBM', year: '2026', mono: 'Fall Fest Mentor', tone: 'ibm',
+    href: 'https://www.credly.com/badges/35b06d05-a87f-418d-bc8f-fb75124bbdeb/public_url', cta: 'Verify on Credly' },
   { title: 'Oracle Certified Professional: Java SE 17 Developer', issuer: 'Oracle', year: '2026', mono: 'Java SE 17', tone: 'oracle',
     href: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=60D721FE65E8F50B8D0ADDB7BC490249B40AF680A7784170C266582BB4A00DED', cta: 'Verify on Oracle' },
   { title: 'Inspect Rich Documents with Gemini Multimodality and Multimodal RAG', issuer: 'Google Cloud', year: '2026', mono: 'Gemini', tone: 'google',

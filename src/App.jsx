@@ -5,6 +5,8 @@ import { MailProvider } from './components/MailMenu.jsx';
 import Dock from './components/Dock.jsx';
 import Hero from './sections/Hero.jsx';
 import Work from './sections/Work.jsx';
+import Lab from './sections/Lab.jsx';
+import Events from './sections/Events.jsx';
 import Research from './sections/Research.jsx';
 import Milestones from './sections/Milestones.jsx';
 import Certificates from './sections/Certificates.jsx';
@@ -14,7 +16,7 @@ import NotFound from './pages/NotFound.jsx';
 import { profile } from './data/profile.js';
 
 // Old addresses from the first site and the X-style draft still land on the right section.
-const PATHS = { '/portfolio': null, '/projects': 'work', '/research': 'research', '/certifications': 'certificates', '/contact': 'contact' };
+const PATHS = { '/portfolio': null, '/projects': 'work', '/research': 'research', '/events': 'events', '/certifications': 'certificates', '/contact': 'contact' };
 
 // Scroll to /portfolio#id (or an old path's section) and light the item up for a moment.
 function useJump() {
@@ -44,7 +46,7 @@ function Site() {
   const known = pathname.replace(/\/$/, '') in PATHS;
 
   useEffect(() => {
-    if (known) document.title = `${profile.name} · computer vision and TinyML`;
+    if (known) document.title = `${profile.name} · web, vision and quantum`;
   }, [known]);
 
   return (
@@ -57,7 +59,9 @@ function Site() {
           <Hero />
           <main id="main">
             <Work />
+            <Lab />
             <Research />
+            <Events />
             <Milestones />
             <Certificates />
             <Skills />

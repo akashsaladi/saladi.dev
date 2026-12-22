@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Camera, Cpu, BellRing } from 'lucide-react';
+import ImageSlot from '../components/ImageSlot.jsx';
 import { slug } from '../components/Palette.jsx';
 import { Section, Heading } from './common.jsx';
 import { research, pipeline } from '../data/profile.js';
@@ -41,7 +42,7 @@ export default function Research() {
   const [lead, ...rest] = research;
   return (
     <Section id="research">
-      <Heading id="research" index="02" soft="Vision, edge AI and quantum ML.">Research.</Heading>
+      <Heading id="research" index="03" soft="Vision, edge AI and quantum ML.">Research.</Heading>
 
       <div className="grid gap-5 lg:grid-cols-12">
         <article id={`research-${slug(lead.title)}`} className="scroll-mt-24 lg:col-span-7">
@@ -50,9 +51,10 @@ export default function Research() {
           <p className="mt-1 text-[15px] font-semibold text-hot">{lead.role} · patent filed</p>
           <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-muted">{lead.points[0]} {lead.points[2]}</p>
           <div className="mt-6"><Pipeline /></div>
+          <ImageSlot file="tinyml-prototype.jpg" note="The Arduino pest-detection prototype, 16:9" alt="The pest detection prototype" ratio="16 / 9" className="mt-5 border border-line" />
         </article>
 
-        <div className="grid gap-5 lg:col-span-5">
+        <div className="grid content-start gap-5 lg:col-span-5">
           {rest.map((r) => (
             <article key={r.title} id={`research-${slug(r.title)}`}
               className="scroll-mt-24 rounded-2xl border border-line p-5 transition-transform duration-200 hover:-translate-y-0.5 sm:p-6">

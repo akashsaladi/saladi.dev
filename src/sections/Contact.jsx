@@ -10,7 +10,7 @@ export default function Contact() {
   const mail = useMail();
   return (
     <Section id="contact" className="pb-32">
-      <Heading id="contact" index="06" soft="Email is the quickest way to reach me.">Contact.</Heading>
+      <Heading id="contact" index="08" soft="Email is the quickest way to reach me.">Contact.</Heading>
 
       <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-8">

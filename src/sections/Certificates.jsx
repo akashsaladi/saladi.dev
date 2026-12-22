@@ -5,6 +5,7 @@ import { certifications } from '../data/profile.js';
 
 // Badges without a certificate scan get a tile in the issuer's colours.
 const TONES = {
+  ibm: 'bg-[#0f62fe] text-white',
   oracle: 'bg-[#c74634] text-white',
   google: 'bg-[linear-gradient(135deg,#4285f4,#34a853_45%,#fbbc05_75%,#ea4335)] text-white',
 };
@@ -12,14 +13,14 @@ const TONES = {
 export default function Certificates() {
   return (
     <Section id="certificates">
-      <Heading id="certificates" index="04" soft="Each one links to its proof.">Certificates.</Heading>
+      <Heading id="certificates" index="06" soft="Each one links to its proof.">Certificates.</Heading>
 
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {certifications.map((c, i) => (
-          <li key={c.title} className={i === 0 ? 'lg:col-span-2 lg:row-span-1' : ''}>
+        {certifications.map((c) => (
+          <li key={c.title}>
             <a id={`cert-${slug(c.title)}`} href={c.href} target="_blank" rel="noopener noreferrer"
               className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-line transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-hot">
-              <div className={`relative overflow-hidden bg-raised ${i === 0 ? 'aspect-[16/7]' : 'aspect-[16/10]'}`}>
+              <div className="relative aspect-[16/10] overflow-hidden bg-raised">
                 {c.thumb ? (
                   <img src={c.thumb} alt={`${c.title} certificate`} loading="lazy" decoding="async"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />

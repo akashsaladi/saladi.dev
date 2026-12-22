@@ -23,7 +23,7 @@ export default function Hero() {
     <SpotlightGrid className="min-h-svh" cell={44} radius={320}>
       <section id="top" aria-labelledby="top-h" className="relative flex min-h-svh flex-col">
         <div className={`${WRAP} flex items-center justify-between pt-5`}>
-          <a href="#top" className="font-display text-[20px] font-extrabold tracking-tight">saladi<span className="text-hot">.</span>dev</a>
+          <a href="/" aria-label="saladi.dev, back to the front page" className="font-display text-[20px] font-extrabold tracking-tight">saladi<span className="text-hot">.</span>dev</a>
           <div className="flex items-center gap-3">
             <a href="/resume" target="_blank" rel="noopener" className="link-draw text-[14px] font-semibold">Resume</a>
             <span className="sm:hidden"><GlassOrbToggle isLight={isLight} onToggle={toggle} scale={0.3} /></span>
@@ -40,12 +40,12 @@ export default function Hero() {
               Now: {now[0].title.toLowerCase().replace(/^automatic/, 'research on automatic')}
             </motion.p>
 
-            <h1 id="top-h" className="font-display text-[clamp(60px,11vw,156px)] font-extrabold leading-[.88] tracking-[-0.045em]">
+            <h1 id="top-h" className="font-display text-[clamp(60px,min(11vw,16svh),156px)] font-extrabold leading-[.88] tracking-[-0.045em]">
               <SplitText text={profile.name} className="block" />
             </h1>
 
             <motion.p {...enter(1)} className="mt-6 max-w-[34ch] font-serif text-[clamp(24px,2.6vw,34px)] italic leading-[1.15]">
-              Computer vision and TinyML for small, offline hardware.
+              {profile.line}
             </motion.p>
             <motion.p {...enter(2)} className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-muted">{profile.intro}</motion.p>
 

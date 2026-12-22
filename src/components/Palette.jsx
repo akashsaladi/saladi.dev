@@ -49,6 +49,8 @@ export default function Palette({ open, onClose }) {
       { id: 'p-top', group: 'Sections', label: 'Home', hint: 'Top of the page', icon: Home, run: go('top'), keys: 'start hero' },
       { id: 'p-projects', group: 'Sections', label: 'Projects', hint: '#work', icon: FolderGit2, run: go('work'), keys: 'work code' },
       { id: 'p-research', group: 'Sections', label: 'Research', hint: '#research', icon: FlaskConical, run: go('research'), keys: 'papers internship patent' },
+      { id: 'p-lab', group: 'Sections', label: 'Try it', hint: '#lab', icon: Hash, run: go('lab'), keys: 'demo glass lens dijkstra path playground' },
+      { id: 'p-events', group: 'Sections', label: 'Events', hint: '#events', icon: CalendarClock, run: go('events'), keys: 'qiskit fall fest ngis workshop leadership organiser' },
       { id: 'p-milestones', group: 'Sections', label: 'Milestones', hint: '#milestones', icon: CalendarClock, run: go('milestones'), keys: 'timeline posts history' },
       { id: 'p-certs', group: 'Sections', label: 'Certificates', hint: '#certificates', icon: Award, run: go('certificates'), keys: 'certifications badges' },
       { id: 'p-skills', group: 'Sections', label: 'Skills and education', hint: '#skills', icon: Hash, run: go('skills'), keys: 'languages tools education' },
