@@ -2,21 +2,23 @@ import { useCallback, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Palette, { usePaletteHotkey } from './components/Palette.jsx';
 import { MailProvider } from './components/MailMenu.jsx';
-import Dock from './components/Dock.jsx';
+import Nav from './components/Nav.jsx';
 import Hero from './sections/Hero.jsx';
 import Work from './sections/Work.jsx';
-import Highlights from './sections/Highlights.jsx';
 import Events from './sections/Events.jsx';
 import Research from './sections/Research.jsx';
-import Milestones from './sections/Milestones.jsx';
-import Certificates from './sections/Certificates.jsx';
-import Skills from './sections/Skills.jsx';
+import Index from './sections/Index.jsx';
+import Record from './sections/Record.jsx';
 import Contact from './sections/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
+import { siderealDeg } from './lib/sky.js';
 import { profile } from './data/profile.js';
 
+// The sky at the top starts from the moment the page was opened.
+const FROM = siderealDeg(performance.timeOrigin);
+
 // Old addresses from the first site and the X-style draft still land on the right section.
-const PATHS = { '/portfolio': null, '/projects': 'work', '/research': 'research', '/events': 'events', '/certifications': 'certificates', '/contact': 'contact' };
+const PATHS = { '/portfolio': null, '/projects': 'projects', '/research': 'research', '/events': 'events', '/certifications': 'certificates', '/contact': 'contact' };
 
 // Scroll to /portfolio#id (or an old path's section) and light the item up for a moment.
 function useJump() {
@@ -51,23 +53,23 @@ function Site() {
 
   return (
     <>
-      <a href="#main" className="sr-only z-[70] rounded-full bg-hot px-4 py-2 font-bold text-on-hot focus:not-sr-only focus:fixed focus:left-3 focus:top-3">
+      <a href="#main" className="skip">
         Skip to content
       </a>
       {known ? (
         <>
-          <Hero />
+          <Nav onSearch={openSearch} />
+          <Hero from={FROM} />
           <main id="main">
-            <Highlights />
             <Work />
-            <Research />
             <Events />
-            <Milestones />
-            <Certificates />
-            <Skills />
-            <Contact />
+            <Research />
+            <div className="plate-ground">
+              <Index />
+              <Record />
+            </div>
           </main>
-          <Dock onSearch={openSearch} />
+          <Contact />
         </>
       ) : (
         <NotFound onSearch={openSearch} />

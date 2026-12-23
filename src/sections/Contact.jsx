@@ -1,55 +1,44 @@
-import { ArrowUpRight } from 'lucide-react';
-import HireButton from '../components/rewamp/HireButton.jsx';
-import ImageSlot from '../components/ImageSlot.jsx';
-import DetectBox from '../components/DetectBox.jsx';
+import { useEffect, useRef, useState } from 'react';
+import SpaceSpiral from '../components/SpaceSpiral.jsx';
+import Photo from '../components/Photo.jsx';
 import { useMail } from '../components/MailMenu.jsx';
-import { Section, Heading } from './common.jsx';
 import { profile, socials } from '../data/profile.js';
 
+const DEG_PER_MIN = 0.25068; // one turn per sidereal day
+
+// How long this visit has lasted, which is also how far the real sky has turned.
+function useVisit(ref) {
+  const [min, setMin] = useState(0);
+  useEffect(() => {
+    let t;
+    const read = () => setMin(performance.now() / 60000);
+    const io = new IntersectionObserver(([e]) => { clearInterval(t); if (e.isIntersecting) { read(); t = setInterval(read, 10000); } });
+    io.observe(ref.current);
+    return () => { clearInterval(t); io.disconnect(); };
+  }, [ref]);
+  return min;
+}
+
 export default function Contact() {
-  const mail = useMail();
+  const mail = useMail(), box = useRef(null), min = useVisit(box);
+  const whole = Math.max(1, Math.round(min));
   return (
-    <Section id="contact" className="pb-32">
-      <Heading id="contact" index="08" soft="Email is the quickest way to reach me.">Contact.</Heading>
-
-      <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-8">
-          <a href={`mailto:${profile.email}`}
-            className="link-draw font-display [overflow-wrap:anywhere] text-[clamp(38px,7.4vw,112px)] font-extrabold leading-[.95] tracking-[-0.04em] transition-colors hover:text-hot">
-            {profile.email}
-          </a>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <HireButton label="Email me" onClick={(el) => mail.open(el)} />
-            <a href="/resume" target="_blank" rel="noopener" className="link-draw text-[15px] font-semibold">Read the resume</a>
-          </div>
-
-          <ul className="mt-12 grid border-t border-line sm:grid-cols-2">
-            {socials.map((s) => (
-              <li key={s.label} className="border-b border-line">
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="group flex min-h-14 items-center justify-between gap-3 py-3 pr-2">
-                  <span className="text-[16px] font-semibold">{s.label} <span className="font-normal text-muted">{s.handle}</span></span>
-                  <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="mx-auto w-full max-w-[340px] pt-6 lg:col-span-4">
-          <DetectBox label="akash" score={0.99}>
-            <ImageSlot file={profile.portrait.file} note={profile.portrait.note} alt={`${profile.name}, portrait`} ratio="4 / 5" rounded="rounded-none" />
-          </DetectBox>
-        </div>
+    <section ref={box} id="contact" aria-labelledby="contact-h" className="contact">
+      <SpaceSpiral />
+      <div className="page contact-in">
+        <h2 id="contact-h" className="title">Write to me</h2>
+        <a className="contact-mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <p className="links">
+          <button type="button" className="link" onClick={(e) => mail.open(e.currentTarget)}>Pick a mail app</button>
+          <a className="link" href="/resume" target="_blank" rel="noopener">Resume</a>
+          {socials.map((s) => <a key={s.label} className="link" href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
+        </p>
+        <Photo file={profile.portrait.file} note={`${profile.name}, portrait`} className="contact-photo" />
       </div>
-
-      <footer className="mt-20 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-[13px] text-muted">
-        <span>© {new Date().getFullYear()} {profile.fullName}</span>
-        <span className="flex gap-4">
-          <a href="#certificates" className="link-draw">Certificates</a>
-          <a href="/resume" target="_blank" rel="noopener" className="link-draw">Resume</a>
-          <span>Press Ctrl K to search</span>
-        </span>
+      <footer className="page contact-foot">
+        <p>You’ve been here {whole === 1 ? 'about a minute' : `about ${whole} minutes`}. In that time the sky over Amaravati turned {(min * DEG_PER_MIN).toFixed(1)}°.</p>
+        <p>© {new Date().getFullYear()} {profile.fullName}</p>
       </footer>
-    </Section>
+    </section>
   );
 }

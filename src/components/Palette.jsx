@@ -47,13 +47,12 @@ export default function Palette({ open, onClose }) {
     const tab = (href) => () => window.open(href, '_blank', 'noopener');
     return [
       { id: 'p-top', group: 'Sections', label: 'Home', hint: 'Top of the page', icon: Home, run: go('top'), keys: 'start hero' },
-      { id: 'p-projects', group: 'Sections', label: 'Projects', hint: '#work', icon: FolderGit2, run: go('work'), keys: 'work code' },
-      { id: 'p-research', group: 'Sections', label: 'Research', hint: '#research', icon: FlaskConical, run: go('research'), keys: 'papers internship patent' },
-      { id: 'p-highlights', group: 'Sections', label: 'Job Desk and Fall Fest', hint: '#highlights', icon: Hash, run: go('highlights'), keys: 'highlights jobdesk job desk app tauri rust qiskit quantum festival start' },
-      { id: 'p-events', group: 'Sections', label: 'Events', hint: '#events', icon: CalendarClock, run: go('events'), keys: 'qiskit fall fest ngis workshop leadership organiser' },
-      { id: 'p-milestones', group: 'Sections', label: 'Milestones', hint: '#milestones', icon: CalendarClock, run: go('milestones'), keys: 'timeline posts history' },
-      { id: 'p-certs', group: 'Sections', label: 'Certificates', hint: '#certificates', icon: Award, run: go('certificates'), keys: 'certifications badges' },
-      { id: 'p-skills', group: 'Sections', label: 'Skills and education', hint: '#skills', icon: Hash, run: go('skills'), keys: 'languages tools education' },
+      { id: 'p-projects', group: 'Sections', label: 'Projects', hint: 'Everything I’ve built', icon: FolderGit2, run: go('projects'), keys: 'work code index' },
+      { id: 'p-research', group: 'Sections', label: 'Research', hint: 'Pests, plates, quantum', icon: FlaskConical, run: go('research'), keys: 'papers internship patent' },
+      { id: 'p-events', group: 'Sections', label: 'Events', hint: 'Fall Fest and NGIS', icon: CalendarClock, run: go('events'), keys: 'qiskit fall fest ngis workshop leadership organiser' },
+      { id: 'p-milestones', group: 'Sections', label: 'Milestones', hint: '2023 to now', icon: CalendarClock, run: go('milestones'), keys: 'timeline posts history' },
+      { id: 'p-certs', group: 'Sections', label: 'Certificates', hint: 'With links to verify', icon: Award, run: go('certificates'), keys: 'certifications badges' },
+      { id: 'p-skills', group: 'Sections', label: 'Tools and education', hint: 'What I use', icon: Hash, run: go('skills'), keys: 'languages tools education' },
       { id: 'p-resume', group: 'Sections', label: 'Resume', hint: 'PDF, new tab', icon: FileText, run: tab('/resume'), keys: 'cv', ext: true },
       { id: 'c-email', group: 'Contact', label: 'Email me', hint: profile.email, icon: Mail, run: () => mail.open(null), keys: 'mail gmail contact hire' },
       { id: 'c-copy', group: 'Contact', label: 'Copy email address', hint: profile.email, icon: Copy, keys: 'clipboard',
@@ -118,21 +117,21 @@ export default function Palette({ open, onClose }) {
   return createPortal(
     <AnimatePresence>
       {open && (
-        <motion.div key="palette" className="fixed inset-0 z-[60] flex items-start justify-center bg-black/50 px-3 pt-[12vh] backdrop-blur-[2px]"
+        <motion.div key="palette" className="fixed inset-0 z-[60] flex items-start justify-center bg-black/60 px-3 pt-[12vh]"
           initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={reduce ? undefined : { opacity: 0 }} transition={{ duration: 0.16 }}
           onMouseDown={(e) => e.target === e.currentTarget && onClose()}
           onWheelCapture={(e) => e.stopPropagation()}>
           <motion.div role="dialog" aria-modal="true" aria-label="Search the site"
             initial={reduce ? false : { opacity: 0, y: -8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? undefined : { opacity: 0, y: -6, scale: 0.98 }} transition={{ duration: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
-            className="w-full max-w-[560px] overflow-hidden rounded-2xl border border-line bg-bg text-ink shadow-[0_30px_80px_-24px_rgba(0,0,0,.7)]">
+            className="w-full max-w-[560px] overflow-hidden border border-line bg-bg text-ink shadow-[0_30px_80px_-24px_rgba(0,0,0,.7)]">
             <div className="flex items-center gap-3 border-b border-line px-4">
               <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
               <input ref={input} autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey}
                 placeholder="Search projects, research, certificates…" aria-label="Search"
                 role="combobox" aria-expanded="true" aria-controls="palette-list" aria-activedescendant={items[active] ? `pal-${active}` : undefined}
                 className="h-14 w-full bg-transparent text-[16px] outline-none placeholder:text-muted" />
-              <kbd className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[11px] text-muted">Esc</kbd>
+              <kbd className="border border-line px-1.5 pb-0 pt-0.5 text-[13px] text-muted">Esc</kbd>
             </div>
             <ul ref={list} id="palette-list" role="listbox" aria-label="Results" className="max-h-[min(420px,60vh)] overflow-y-auto overscroll-contain p-2">
               {items.length === 0 && <li className="px-3 py-8 text-center text-[14px] text-muted">Nothing matches “{q}”.</li>}
@@ -143,13 +142,13 @@ export default function Palette({ open, onClose }) {
                 const Icon = c.recent ? Clock : c.icon;
                 return (
                   <li key={c.id + (c.recent ? '-r' : '')} role="presentation">
-                    {show && <p className="px-3 pb-1 pt-3 font-mono text-[11px] uppercase tracking-[.08em] text-muted first:pt-1">{heading}</p>}
+                    {show && <p className="px-3 pb-1 pt-3 text-[14px] text-muted first:pt-1">{heading}</p>}
                     <div id={`pal-${i}`} data-i={i} role="option" aria-selected={i === active}
                       onMouseMove={() => setActive(i)} onClick={() => run(c)}
-                      className={`flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 ${i === active ? 'bg-raised' : ''}`}>
+                      className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 ${i === active ? 'bg-raised' : ''}`}>
                       <Icon className={`h-[18px] w-[18px] shrink-0 ${i === active ? 'text-hot' : 'text-muted'}`} aria-hidden="true" />
-                      <span className="min-w-0 flex-1 truncate text-[15px]">{c.label}</span>
-                      <span className="hidden max-w-[40%] truncate text-[12.5px] text-muted sm:block">{c.hint}</span>
+                      <span className="min-w-0 flex-1 truncate text-[17px]">{c.label}</span>
+                      <span className="hidden max-w-[40%] truncate text-[14px] text-muted sm:block">{c.hint}</span>
                       {i === active && (c.ext
                         ? <ArrowUpRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                         : <CornerDownLeft className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />)}
@@ -158,7 +157,7 @@ export default function Palette({ open, onClose }) {
                 );
               })}
             </ul>
-            <p className="flex justify-between border-t border-line px-4 py-2 font-mono text-[11px] text-muted" aria-live="polite">
+            <p className="flex justify-between border-t border-line px-4 py-2 text-[14px] text-muted" aria-live="polite">
               <span>{items.length} result{items.length === 1 ? '' : 's'}</span>
               <span>↑↓ move · Enter open</span>
             </p>

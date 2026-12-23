@@ -6,7 +6,7 @@ const read = () => (document.documentElement.dataset.theme === 'light' ? 'light'
 
 function apply(theme) {
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#ffffff' : '#000000');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#eef2f4' : '#080d18');
   try { localStorage.setItem(KEY, theme); } catch (e) { /* private mode: theme just won't persist */ }
   window.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
 }

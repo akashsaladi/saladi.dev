@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -18,6 +19,8 @@ const portfolioRoutes = {
 
 export default defineConfig({
   appType: 'mpa',
+  // Pictures that exist right now, so the page never asks for one that hasn't been added.
+  define: { __PICTURES__: JSON.stringify(readdirSync('public/images')) },
   plugins: [portfolioRoutes, react(), tailwindcss()],
   build: {
     rollupOptions: {

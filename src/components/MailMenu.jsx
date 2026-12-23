@@ -87,8 +87,8 @@ function Picker({ anchor, addr, onClose }) {
     setTimeout(() => setCopied(false), 1600);
   };
 
-  const opt = 'flex w-full min-w-0 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-[14px] border px-3 py-2.5 text-left text-[14.5px] font-medium transition-[background,color,border-color,transform] duration-200 hover:translate-x-[3px] hover:border-hot hover:bg-hot hover:text-on-hot focus-visible:translate-x-[3px] focus-visible:border-hot focus-visible:bg-hot focus-visible:text-on-hot focus-visible:outline-none';
-  const sub = 'ml-auto min-w-0 truncate font-mono text-[11px] tracking-wide opacity-65';
+  const opt = 'flex w-full min-w-0 cursor-pointer items-center gap-2.5 whitespace-nowrap border px-3 py-2.5 text-left text-[17px] font-medium transition-[background-color,color,border-color] duration-150 hover:border-hot hover:bg-hot hover:text-on-hot focus-visible:border-hot focus-visible:bg-hot focus-visible:text-on-hot focus-visible:outline-none';
+  const sub = 'ml-auto min-w-0 truncate text-[14px] opacity-75';
   const secs = Math.max(1, Math.ceil(left / 1000));
   const foot = {
     counting: <>Opening Gmail in <b>{secs}</b>s</>,
@@ -106,17 +106,17 @@ function Picker({ anchor, addr, onClose }) {
         onPointerEnter={(e) => e.pointerType === 'mouse' && setState((s) => (s === 'counting' ? 'paused' : s))}
         onPointerLeave={(e) => e.pointerType === 'mouse' && setState((s) => (s === 'paused' ? 'counting' : s))}
         style={pos ? { left: pos.left, top: pos.top } : undefined}
-        className={`fixed z-[51] overflow-hidden rounded-[22px] border border-line bg-bg/90 p-4 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,.55)] backdrop-blur-xl ${
+        className={`fixed z-[51] overflow-hidden border border-line bg-bg p-4 text-ink shadow-[0_24px_60px_-20px_rgba(0,0,0,.55)] ${
           pos ? 'w-[340px]' : 'inset-x-4 bottom-4'} ${pos === null && innerWidth > 560 ? 'invisible' : ''}`}>
         <div className="mb-3 flex items-baseline justify-between gap-3">
-          <span className="font-serif text-[22px] italic leading-tight">Write to me with…</span>
-          <button type="button" onClick={() => onClose(true)} aria-label="Close" className="cursor-pointer rounded-lg p-1 text-muted hover:text-ink">
+          <span className="text-[22px] font-semibold leading-tight">Write to me with</span>
+          <button type="button" onClick={() => onClose(true)} aria-label="Close" className="-m-2 cursor-pointer p-3 text-muted hover:text-ink">
             <X className="h-5 w-5" />
           </button>
         </div>
         <div className="grid gap-1.5">
           <a ref={gmailRef} href={href.gmail} target="_blank" rel="noopener noreferrer" onClick={() => onClose(false)}
-            className={`${opt} ${state === 'blocked' ? 'animate-pulse border-hot bg-hot text-on-hot' : 'border-ink bg-ink text-bg'}`}>
+            className={`${opt} ${state === 'blocked' ? 'border-hot bg-hot text-on-hot' : 'border-ink bg-ink text-bg'}`}>
             <Mail className="h-[17px] w-[17px] shrink-0" />{state === 'blocked' ? 'Tap to open Gmail' : 'Gmail'}<span className={sub}>web</span>
           </a>
           <a href={href.outlook} target="_blank" rel="noopener noreferrer" onClick={() => onClose(false)} className={`${opt} border-line bg-raised/50`}>
@@ -130,7 +130,7 @@ function Picker({ anchor, addr, onClose }) {
             <Send className="h-[17px] w-[17px] shrink-0" />Default mail app
           </button>
         </div>
-        <p className="mt-3 font-mono text-[11.5px] tracking-wide text-muted">{foot}</p>
+        <p className="mt-3 text-[15px] text-muted">{foot}</p>
         {state === 'counting' || state === 'paused' ? (
           <span aria-hidden="true" className="absolute bottom-0 left-0 h-[3px] w-full origin-left bg-hot" style={{ transform: `scaleX(${left / WAIT})` }} />
         ) : null}

@@ -12,16 +12,8 @@ export const profile = {
   email: 'akash@saladi.dev',
   joined: 'Started B.Tech in 2023',
   // The plain sentence under the name in the hero.
-  line: 'I build websites and apps, teach small machines to see, and run student events.',
-  intro: 'CSE student at SRM University AP. My work runs from WebGL and full stack web apps to TinyML, computer vision and quantum research.',
-  // Three facts on the first screen.
-  facts: ['Patent filed for TinyML pest detection, 2025', 'Student Executive Lead, Qiskit Fall Fest 2026', 'Oracle Certified Java SE 17 Developer'],
+  line: 'I build websites and apps, teach small machines to see, and run student events. I study computer science at SRM University AP.',
   portrait: { file: 'portrait.jpg', note: 'Portrait for the contact section, 4:5' },
-  stats: [
-    { value: '1021', label: 'AP EAPCET state rank' },
-    { value: '6', label: 'certifications' },
-    { value: '1', label: 'patent filed' },
-  ],
 };
 
 export const socials = [
@@ -29,12 +21,6 @@ export const socials = [
   { label: 'LinkedIn', handle: 'in/akashsaladi', href: 'https://www.linkedin.com/in/akashsaladi' },
   { label: 'X', handle: '@akash_saladi', href: 'https://x.com/akash_saladi' },
   { label: 'Instagram', handle: '@akashsaladi', href: 'https://www.instagram.com/akashsaladi' },
-];
-
-// The "Now" line at the top of the hero uses the first entry.
-export const now = [
-  { tag: 'Research · now', title: 'Automatic Number Plate Recognition', text: 'Reading number plates from traffic video for automated e-challans.' },
-  { tag: 'Leading · 2026', title: 'IBM Quantum Qiskit Fall Fest', text: 'Student Executive Lead for Amaravati’s first Fall Fest.' },
 ];
 
 export const skills = [
@@ -55,25 +41,14 @@ export const posts = [
   { date: '2023', kind: 'Milestone', text: 'AP EAPCET 2023: state rank 1021 out of 3 lakh+ candidates. Started B.Tech in Computer Science at SRM University AP.' },
 ];
 
-// The two big panels right after the intro. The picture for each one is in sections/Highlights.jsx.
-export const highlights = [
-  { id: 'work-job-desk', name: 'Job Desk', role: 'A Windows app I made for a careful job search',
-    text: 'It puts the open source career-ops engine behind a normal desktop app, so finding, checking and applying to jobs takes a few clicks instead of terminal commands.',
-    points: ['Scores how well each job fits and tracks it from saved to closed.',
-             'Makes a resume for every job, with a LaTeX editor and live preview built in.',
-             'Fills in the application form, then stops. You always press Submit yourself.'],
-    stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'],
-    caption: 'Drag the glass over the logo. The app is a 35 MB installer, and its code is private for now.',
-    links: [{ label: 'The career-ops engine', href: 'https://github.com/santifer/career-ops' }] },
-  { id: 'fall-fest', name: 'Qiskit Fall Fest 2026', role: 'Student Executive Lead and co-organiser',
-    text: 'SRM University AP ran the fest as an IBM Quantum Partner Plus Host, part of IBM Quantum’s global series of student-led quantum events.',
-    points: ['Organised with faculty and a student team at SRM University AP.',
-             'A cyclone hit during campus week, so the team moved the fest online.',
-             'IBM gave me its 2026 Qiskit Fall Fest Mentor badge.'],
-    caption: 'A Bell pair, the hello world of Qiskit. Run it: the two qubits always agree.',
-    links: [{ label: 'My IBM badge', href: 'https://www.credly.com/badges/35b06d05-a87f-418d-bc8f-fb75124bbdeb/public_url' },
-            { label: 'Event site', href: 'https://www.qffsrmap2026.com' }, { label: 'More about the event', href: '#events' }] },
-];
+// The first piece of work on the page.
+export const jobDesk = {
+  name: 'Job Desk', role: 'It fills in the application, then stops. You always press Submit yourself.',
+  text: 'A Windows app I made for a careful job search. Finding, checking and applying to jobs takes a few clicks instead of terminal commands.',
+  more: 'It scores how well each job fits, tracks it from saved to closed, and makes a resume for every one, with a LaTeX editor and live preview built in.',
+  stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'],
+  engine: 'https://github.com/santifer/career-ops',
+};
 
 // Filters above the project list.
 export const kinds = [
@@ -86,26 +61,28 @@ export const kinds = [
 
 const GH = 'https://github.com/akashsaladi';
 
-// `featured` projects get a large card with a picture; the rest are rows. `href` is left out
-// when the code is not linked. Facts come from each project's README.
+// `above` marks projects told in full higher up the page; the index only points back to them.
+// `href` is left out when the code is not linked. Facts come from each project's README.
 export const projects = [
-  { name: 'Unibuddy', featured: true, kinds: ['web', 'ai'], tagline: 'Attendance dashboard for SRM AP students', stack: ['React', 'TypeScript', 'Node.js', 'FastAPI', 'PyTorch'],
+  { name: 'Job Desk', kinds: ['tools', 'ai'], tagline: 'A Windows app for a careful job search', stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'], above: '#work-job-desk' },
+  { name: 'Pest detector', kinds: ['ai'], tagline: 'Finds pests on a chip, with no internet', stack: ['TinyML', 'Arduino'], above: '#research-pest-detection-using-tinyml' },
+  { name: 'Unibuddy', kinds: ['web', 'ai'], tagline: 'Attendance dashboard for SRM AP students', stack: ['React', 'TypeScript', 'Node.js', 'FastAPI', 'PyTorch'],
     text: 'Live attendance, class status and schedule analytics. A React front end, an Express API and a separate Python service that runs a PyTorch model.',
-    image: { file: 'unibuddy.jpg', note: 'Screenshot of the Unibuddy dashboard, 16:10' }, href: GH + '/unibuddy' },
-  { name: 'saladi.dev', featured: true, kinds: ['web'], tagline: 'The site you are on', stack: ['WebGL', 'Canvas', 'React', 'Tailwind CSS'],
+    href: GH + '/unibuddy' },
+  { name: 'saladi.dev', kinds: ['web'], tagline: 'The site you are on', stack: ['WebGL', 'Canvas', 'React', 'Tailwind CSS'],
     text: 'The front page is a single WebGL shader with no framework, and its glass button is drawn in the same shader. This part is React.',
-    image: { file: 'saladi-dev.jpg', note: 'Screenshot of the front page, 16:10' }, href: GH + '/saladi.dev' },
+    image: { file: 'saladi-dev.jpg', note: 'The front page of saladi.dev', what: 'the front page' }, href: GH + '/saladi.dev' },
   { name: 'Magpie', kinds: ['tools'], tagline: 'Save anything from a link', stack: ['Python', 'Kotlin', 'yt-dlp', 'FFmpeg'],
     text: 'Copy a link, type mag, and the video, photos or file land in Downloads. There is an Android app too, so you can share a link to it from any app.', href: GH + '/magpie' },
   { name: 'Number plate reader', kinds: ['ai'], tagline: 'Plates from traffic video', stack: ['Python', 'YOLO', 'OpenCV', 'EasyOCR', 'Tesseract'],
-    text: 'Picks the sharpest frames, finds the plate with YOLO, reads it with OCR and logs the result to a CSV file.', href: GH + '/ANPR' },
+    above: '#research-automatic-number-plate-recognition' },
   { name: 'Quantum anomaly detection', kinds: ['quantum', 'ai'], tagline: 'Finding network attacks with 8 qubits', stack: ['Qiskit', 'Python', 'NSL-KDD'], team: 'UROP team project',
-    text: 'Fusing a 32-parameter quantum autoencoder with a classical one lifts ROC-AUC from 0.896 to 0.948. The classical model alone still does best, at 0.961.' },
+    above: '#research-quantum-anomaly-detection' },
   { name: 'CARE-QSearch', kinds: ['quantum'], tagline: 'Grover search over clinical records', stack: ['Python', 'Qiskit'], team: 'With two co-authors',
     text: '119,040 simulated runs on two heart disease datasets. One of the search plans keeps success close to standard Grover and cuts mean cost by about 12%.', href: GH + '/CARE-QSearch' },
   { name: 'Sentiment analysis', kinds: ['ai'], tagline: 'Four recurrent networks compared', stack: ['Python', 'TensorFlow', 'Keras'], team: 'Course project, team of two',
     text: 'On IMDB reviews LSTM came first with 86.76% accuracy. GRU got within about a point, and BiLSTM took 1.8 times as long for no gain.',
-    image: { file: 'sentiment.png', note: 'Accuracy, precision, recall and F1 for the four models' }, href: GH + '/Sentiment-Analysis-RNN-LSTM-GRU' },
+    image: { file: 'sentiment.png', note: 'Accuracy, precision, recall and F1 for the four models', what: 'the chart' }, href: GH + '/Sentiment-Analysis-RNN-LSTM-GRU' },
   { name: 'Spam detector', kinds: ['ai', 'web'], tagline: 'Is this message spam?', stack: ['FastAPI', 'LSTM', 'Python'],
     text: 'An LSTM behind a FastAPI service, with a JSON API and a plain web form.', href: GH + '/Spam-detection-in-e-mail-sms' },
   { name: 'Phone Tidy', kinds: ['tools'], tagline: 'Frees up phone storage on its own', stack: ['PowerShell', 'Shell', 'adb'],
@@ -116,13 +93,14 @@ export const projects = [
 
 // Events I helped run. Photos show up once the files are in public/images/.
 export const events = [
-  { id: 'qiskit-fall-fest', name: 'Qiskit Fall Fest 2026', when: 'October 2026', role: 'Student Executive Lead and co-organiser',
-    text: 'SRM University AP hosted the fest as an IBM Quantum Partner Plus Host. It is part of IBM Quantum’s global series of student-led quantum events. When a cyclone hit during campus week, the team moved it online.',
+  { id: 'qiskit-fall-fest', name: 'Qiskit Fall Fest 2026', when: 'October 2026', role: 'I was its Student Executive Lead and a co-organiser',
+    headline: 'I led Amaravati’s first Qiskit Fall Fest',
+    text: 'SRM University AP hosted it as an IBM Quantum Partner Plus Host, in IBM Quantum’s global series of student-led events.',
     links: [{ label: 'Event site', href: 'https://www.qffsrmap2026.com' },
             { label: 'SRM AP announcement', href: 'https://www.srmap.edu.in/news/srm-university-ap-hosts-srmap-qiskit-fall-fest-2026-as-exclusive-ibm-quantum-partner-plus-host-in-amaravati/' },
             { label: 'My IBM mentor badge', href: 'https://www.credly.com/badges/35b06d05-a87f-418d-bc8f-fb75124bbdeb/public_url' }] },
   { id: 'ngis-2026', name: 'NGIS 2026', when: '6 to 10 July 2026', role: 'Student organiser',
-    text: 'A five-day national workshop on Next Generation Intelligent Systems. I looked after logistics, branding and volunteers.',
+    text: 'I was a student organiser for this national workshop on Next Generation Intelligent Systems, 6 to 10 July 2026. I looked after logistics, branding and volunteers.',
     stats: [{ value: '72', label: 'participants' }, { value: '25', label: 'institutions' }] },
 ];
 export const eventPhotos = [
@@ -133,13 +111,24 @@ export const eventPhotos = [
   { file: 'ngis-work.jpg', note: 'Akash at work during NGIS 2026' },
 ];
 
-// The patented pest detector, drawn as a pipeline in the Research section.
-export const pipeline = [
-  { step: 'Camera', detail: 'OV7675 image sensor' },
-  { step: 'Classifier', detail: 'TinyML model on an Arduino Nano 33 BLE' },
-  { step: 'Alert', detail: 'Pest found, no internet needed' },
-];
+// The three research stories on the page.
+export const pest = {
+  headline: 'Teaching a chip to spot pests',
+  role: 'Summer Research Intern, May to July 2025',
+  text: 'A tiny OV7675 camera looks at a leaf. A TinyML model on an Arduino Nano 33 BLE decides what it sees, right there in the field. If it finds a pest it raises the alert, with no internet needed.',
+  patent: 'I led the invention disclosure and IP process under faculty supervision, and the patent is filed.',
+};
+export const plates = {
+  name: 'Reading number plates', role: 'Research Intern, August 2025 to now', href: GH + '/ANPR',
+  text: 'A computer vision system that reads plates from traffic video for automated e-challans. It picks the sharpest frames, finds the plate with YOLO, reads it with OCR and logs the result to a CSV file.',
+};
+export const quantum = {
+  name: 'Quantum helped. Classical still won.', role: 'Undergraduate research team project (UROP)',
+  text: 'We looked for network attacks with a quantum autoencoder of 8 qubits and 32 parameters. Joining its score with a classical model’s made it much better, and the classical model alone still did best.',
+  scores: [{ label: 'Before joining', value: 0.896 }, { label: 'Joined with classical', value: 0.948 }, { label: 'Classical alone', value: 0.961, best: true }],
+};
 
+// Used by the search box to find each story.
 export const research = [
   { title: 'Pest detection using TinyML', role: 'Summer Research Intern', when: 'May to Jul 2025', where: 'SRM University AP',
     points: ['Low-power TinyML image classifiers on an Arduino Nano 33 BLE for real-time, offline pest detection.',
