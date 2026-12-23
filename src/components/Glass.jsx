@@ -6,7 +6,7 @@ import { motion, useAnimationControls, useReducedMotion } from 'framer-motion';
 // it to bend whatever is behind the element. Only Chromium browsers can run an SVG filter on the
 // backdrop, so the others get frosted glass with the same shape and rim, or
 // a clear tint where blur is 0 and something underneath has to stay readable.
-export const canRefract = typeof navigator !== 'undefined'
+export const canRefract = typeof navigator !== 'undefined' && !matchMedia('(pointer: coarse)').matches
   && !!navigator.userAgentData?.brands?.some((b) => /Chromium/.test(b.brand));
 
 // Red holds the sideways push and green the up/down push for every pixel; 128 means "leave it".
@@ -71,17 +71,23 @@ export default function Glass({ className = '', bezel = 16, depth = 22, blur = 1
           <filter id={id} x="0" y="0" width={size.w} height={size.h} filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
             <feImage href={map} x="0" y="0" width={size.w} height={size.h} preserveAspectRatio="none" result="map" />
             <feGaussianBlur in="SourceGraphic" stdDeviation={blur} result="src" />
-            {/* Each colour bends by a slightly different amount, like light through a real edge. */}
-            <feDisplacementMap in="src" in2="map" scale={depth * 2 * (1 + split)} xChannelSelector="R" yChannelSelector="G" result="d0" />
-            <feColorMatrix in="d0" values={channel(0)} result="r" />
-            <feDisplacementMap in="src" in2="map" scale={depth * 2} xChannelSelector="R" yChannelSelector="G" result="d1" />
-            <feColorMatrix in="d1" values={channel(1)} result="g" />
-            <feDisplacementMap in="src" in2="map" scale={depth * 2 * (1 - split)} xChannelSelector="R" yChannelSelector="G" result="d2" />
-            <feColorMatrix in="d2" values={channel(2)} result="b" />
-            <feBlend in="r" in2="g" mode="screen" result="rg" />
-            <feBlend in="rg" in2="b" mode="screen" result="rgb" />
-            {/* Displacement picks whole pixels, so a touch of blur takes the jagged edge off. */}
-            <feGaussianBlur in="rgb" stdDeviation={smooth} />
+            {split === 0 ? (
+              // One bend for all colours: a third of the work, for glass that stays on screen.
+              <feDisplacementMap in="src" in2="map" scale={depth * 2} xChannelSelector="R" yChannelSelector="G" />
+            ) : (
+              // Each colour bends by a slightly different amount, like light through a real edge.
+              <>
+                <feDisplacementMap in="src" in2="map" scale={depth * 2 * (1 + split)} xChannelSelector="R" yChannelSelector="G" result="d0" />
+                <feColorMatrix in="d0" values={channel(0)} result="r" />
+                <feDisplacementMap in="src" in2="map" scale={depth * 2} xChannelSelector="R" yChannelSelector="G" result="d1" />
+                <feColorMatrix in="d1" values={channel(1)} result="g" />
+                <feDisplacementMap in="src" in2="map" scale={depth * 2 * (1 - split)} xChannelSelector="R" yChannelSelector="G" result="d2" />
+                <feColorMatrix in="d2" values={channel(2)} result="b" />
+                <feBlend in="r" in2="g" mode="screen" result="rg" />
+                <feBlend in="rg" in2="b" mode="screen" result="rgb" />
+                <feGaussianBlur in="rgb" stdDeviation={smooth} />
+              </>
+            )}
           </filter>
         </svg>
       )}
