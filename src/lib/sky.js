@@ -28,22 +28,22 @@ function parse(text, limit) {
   return [...groups.values()];
 }
 
-export function createSky(canvas, text, { limit = 6 } = {}) {
+export function createSky(canvas, text, { limit = 6, pole = () => 0.5 } = {}) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
   const groups = parse(text, limit);
   const sinP = Math.sin(LAT * RAD), cosP = Math.cos(LAT * RAD), sinA = Math.sin(AIM * RAD), cosA = Math.cos(AIM * RAD);
   let W = 0, H = 0, k = 1, x0 = 0, y0 = 0;
 
-  // Fit the view to the canvas: the horizon sits on its bottom edge, the pole above the middle.
+  // Fit the view to the canvas: the horizon sits on its bottom edge, the pole at the given share of its width.
   function resize() {
     const box = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = box.width; H = box.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const wide = W < 700 ? 70 : 104;
-    k = Math.max(W, H * 1.05) / (4 * Math.tan((wide / 4) * RAD));
-    x0 = W / 2; y0 = H + 2 * k * Math.tan((-AIM / 2) * RAD);
+    k = Math.max(W * (1 + Math.abs(pole() - 0.5)), H * 1.05) / (4 * Math.tan((wide / 4) * RAD));
+    x0 = W * pole(); y0 = H + 2 * k * Math.tan((-AIM / 2) * RAD);
     for (const g of groups) for (const s of g.stars) {
       const p = 90 - s.dec; // distance from the pole
       const top = y0 - 2 * k * Math.tan(((LAT + p - AIM) / 2) * RAD), low = y0 - 2 * k * Math.tan(((LAT - p - AIM) / 2) * RAD);

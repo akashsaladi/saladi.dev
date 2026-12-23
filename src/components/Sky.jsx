@@ -20,7 +20,7 @@ export default function Sky({ from, turn, open = false }) {
     const paint = (share = 1) => { const n = now.current; sky.current?.draw(n.from, n.turn * share, n.isLight); };
     import('../data/stars.js').then(({ default: text }) => {
       if (dead) return;
-      sky.current = createSky(canvas.current, text, { limit: small() ? 5.2 : 6 });
+      sky.current = createSky(canvas.current, text, { limit: small() ? 5.2 : 6, pole: () => (open ? (innerWidth <= 860 ? 0.66 : 0.7) : 0.5) });
       if (!sky.current) return;
       const still = !open || matchMedia('(prefers-reduced-motion: reduce)').matches;
       const start = performance.now();

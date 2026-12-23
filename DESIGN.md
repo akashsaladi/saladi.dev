@@ -4,7 +4,7 @@ This covers `/portfolio`. The front page (`/`) has its own look and is not descr
 
 ## The idea
 
-Akash means sky. The page opens on the real sky over Amaravati and ends with one small person under a galaxy. Between the two, the work stays on the ground: each piece is told once, with something you can try that shows what it really does.
+Akash means sky. The page opens on the real sky over Amaravati, with someone on a hill photographing it, and ends with one small person under a galaxy. Between the two, the work stays on the ground: each piece is told once, with something you can try that shows what it really does.
 
 Everything else follows from three rules:
 
@@ -23,13 +23,19 @@ Everything else follows from three rules:
 
 | Direction | Idea | Why it won or lost |
 |---|---|---|
-| **Long exposure** (chosen) | The true star field as star trails, the name as the horizon | Personal, true to a place, and calm once it has drawn |
+| **Long exposure** (chosen) | The true star field as star trails | Personal, true to a place, and calm once it has drawn |
 | Small machine | The page as a tiny camera sees it | The best interaction, but it makes everything look like farm research. Kept for the pest detector |
 | The index | Every project in one huge list | Quick to scan, but nothing leads. Kept, at a calmer size, for the project list |
 
 ## Order of the page
 
 Sky and name, Job Desk, events, research, all projects, the record (certificates, milestones, education, tools), contact.
+
+## The first screen
+
+Name, one sentence and a button at the top, sky behind all of it, hill and photographer at the bottom. The star trails fade out behind the text and turn around a point to its right.
+
+An earlier version stood the name on the horizon, huge, with the text and links below it. It looked like a website footer, so it went. Keep the name at the top.
 
 ## Colour
 

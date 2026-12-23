@@ -44,7 +44,7 @@ This branch (`showcase`) keeps the live front page as it is and puts a full port
 
 What's on the portfolio:
 
-- **The sky:** the real stars over Amaravati at the moment you open the page, drawn as star trails, with the name standing on the horizon. A slider sets how long the shutter stays open.
+- **The sky:** the real stars over Amaravati at the moment you open the page, drawn as star trails above a photographer on a hill. A slider sets how long the shutter stays open.
 - **Job Desk:** an example form that fills itself in, then stops before the tick box and Submit.
 - **Events:** Qiskit Fall Fest 2026 with a two-qubit circuit that runs, and NGIS 2026.
 - **Research:** a leaf where you find the pest the way a tiny camera would, a number plate reader, and the quantum result next to the classical one.
