@@ -109,7 +109,7 @@ export function TravellingLens({ active, className = '' }) {
     const row = ref.current.parentElement;
     const read = () => {
       const on = row.querySelector('[data-lens="on"]');
-      if (on) setBox({ x: on.offsetLeft, y: on.offsetTop, width: on.offsetWidth, height: on.offsetHeight });
+      setBox(on ? { x: on.offsetLeft, y: on.offsetTop, width: on.offsetWidth, height: on.offsetHeight } : null);
     };
     read();
     const ro = new ResizeObserver(read); ro.observe(row);

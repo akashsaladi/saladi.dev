@@ -30,6 +30,9 @@ function useJump() {
       const el = document.getElementById(id);
       if (!el) return;
       el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      // Keyboard and screen reader users carry on from here, not from the top.
+      if (!el.matches('a, button, input')) el.tabIndex = -1;
+      el.focus({ preventScroll: true });
       if (el.tagName !== 'SECTION') {
         el.setAttribute('data-flash', '');
         setTimeout(() => el.removeAttribute('data-flash'), 1800);

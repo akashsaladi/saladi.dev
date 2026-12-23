@@ -1,8 +1,10 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { slug } from '../components/Palette.jsx';
 import { projects, kinds } from '../data/profile.js';
 
+const pictures = new Set(__PICTURES__);
 const has = (p, id) => id === 'all' || p.kinds.includes(id);
 
 function Filters({ kind, onPick }) {
@@ -34,7 +36,7 @@ function Row({ p }) {
       <div>
         <p>{p.above ? p.tagline : p.text}</p>
         <p className="small">{p.above ? 'Told above' : [p.stack.join(', '), p.team].filter(Boolean).join('. ')}</p>
-        {p.image && (
+        {p.image && pictures.has(p.image.file) && (
           <>
             <button type="button" className="link small" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? 'Hide' : 'Show'} {p.image.what}</button>
             {open && <img src={`/images/${p.image.file}`} alt={p.image.note} decoding="async" />}
@@ -47,6 +49,11 @@ function Row({ p }) {
 
 export default function Index() {
   const [kind, setKind] = useState('all');
+  const { hash, key } = useLocation();
+  // A search result or link can point at a project the filter is hiding.
+  useEffect(() => {
+    if (hash === '#projects' || projects.some((p) => hash === `#work-${slug(p.name)}`)) setKind('all');
+  }, [hash, key]);
   const shown = projects.filter((p) => has(p, kind));
   return (
     <section id="projects" aria-labelledby="projects-h" className="page index">

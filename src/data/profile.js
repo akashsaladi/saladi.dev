@@ -68,7 +68,7 @@ export const projects = [
   { name: 'Pest detector', kinds: ['ai'], tagline: 'Finds pests on a chip, with no internet', stack: ['TinyML', 'Arduino'], above: '#research-pest-detection-using-tinyml' },
   { name: 'Unibuddy', kinds: ['web', 'ai'], tagline: 'Attendance dashboard for SRM AP students', stack: ['React', 'TypeScript', 'Node.js', 'FastAPI', 'PyTorch'],
     text: 'Live attendance, class status and schedule analytics. A React front end, an Express API and a separate Python service that runs a PyTorch model.',
-    href: GH + '/unibuddy' },
+    image: { file: 'unibuddy.jpg', note: 'The Unibuddy dashboard', what: 'the dashboard' }, href: GH + '/unibuddy' },
   { name: 'saladi.dev', kinds: ['web'], tagline: 'The site you are on', stack: ['WebGL', 'Canvas', 'React', 'Tailwind CSS'],
     text: 'The front page is a single WebGL shader with no framework, and its glass button is drawn in the same shader. This part is React.',
     image: { file: 'saladi-dev.jpg', note: 'The front page of saladi.dev', what: 'the front page' }, href: GH + '/saladi.dev' },

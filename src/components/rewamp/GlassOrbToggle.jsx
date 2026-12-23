@@ -21,7 +21,6 @@ export default function GlassOrbToggle({ isLight, onToggle, scale = 0.36, classN
       <span className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${scale})`, width: W, height: H }}>
         <motion.span
           whileHover={{ scale: 1.015 }}
-          whileTap={{ scale: 0.985 }}
           animate={{
             backgroundColor: isLight ? '#56565E' : '#18181B',
             borderColor: isLight ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.08)',

@@ -10,7 +10,9 @@ const portfolioRoutes = {
   name: 'portfolio-routes',
   configureServer(server) {
     server.middlewares.use((req, res, next) => {
-      if (PAGES.test(req.url)) req.url = '/portfolio/index.html';
+      // Any other plain address gets the same page, which shows its own 404.
+      const lost = req.headers.accept?.includes('text/html') && /^\/[^@.?]+(\?.*)?$/.test(req.url) && !/^\/(resume|src|node_modules)\b/.test(req.url);
+      if (PAGES.test(req.url) || lost) req.url = '/portfolio/index.html';
       else if (/^\/resume\/?$/.test(req.url)) req.url = '/resume.pdf';
       next();
     });
