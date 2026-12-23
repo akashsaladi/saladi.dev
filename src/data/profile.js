@@ -68,7 +68,6 @@ export const highlights = [
   { id: 'fall-fest', name: 'Qiskit Fall Fest 2026', role: 'Student Executive Lead and co-organiser',
     text: 'SRM University AP ran the fest as an IBM Quantum Partner Plus Host, part of IBM Quantum’s global series of student-led quantum events.',
     points: ['Organised with faculty and a student team at SRM University AP.',
-             'A cyclone hit during campus week, so the team moved the fest online.',
              'IBM gave me its 2026 Qiskit Fall Fest Mentor badge.'],
     caption: 'A Bell pair, the hello world of Qiskit. Run it: the two qubits always agree.',
     links: [{ label: 'My IBM badge', href: 'https://www.credly.com/badges/35b06d05-a87f-418d-bc8f-fb75124bbdeb/public_url' },
@@ -117,7 +116,7 @@ export const projects = [
 // Events I helped run. Photos show up once the files are in public/images/.
 export const events = [
   { id: 'qiskit-fall-fest', name: 'Qiskit Fall Fest 2026', when: 'October 2026', role: 'Student Executive Lead and co-organiser',
-    text: 'SRM University AP hosted the fest as an IBM Quantum Partner Plus Host. It is part of IBM Quantum’s global series of student-led quantum events. When a cyclone hit during campus week, the team moved it online.',
+    text: 'SRM University AP hosted the fest as an IBM Quantum Partner Plus Host. It is part of IBM Quantum’s global series of student-led quantum events.',
     links: [{ label: 'Event site', href: 'https://www.qffsrmap2026.com' },
             { label: 'SRM AP announcement', href: 'https://www.srmap.edu.in/news/srm-university-ap-hosts-srmap-qiskit-fall-fest-2026-as-exclusive-ibm-quantum-partner-plus-host-in-amaravati/' },
             { label: 'My IBM mentor badge', href: 'https://www.credly.com/badges/35b06d05-a87f-418d-bc8f-fb75124bbdeb/public_url' }] },
