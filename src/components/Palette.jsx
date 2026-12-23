@@ -148,7 +148,10 @@ export default function Palette({ open, onClose }) {
                       className={`flex cursor-pointer items-center gap-3 px-3 py-2.5 ${i === active ? 'bg-raised' : ''}`}>
                       <Icon className={`h-[18px] w-[18px] shrink-0 ${i === active ? 'text-hot' : 'text-muted'}`} aria-hidden="true" />
                       <span className="min-w-0 flex-1 truncate text-[17px]">{c.label}</span>
-                      <span className="hidden max-w-[40%] truncate text-[14px] text-muted sm:block">{c.hint}</span>
+                      {/* While searching, say what kind of thing each result is: names can repeat. */}
+                      {q.trim()
+                        ? <span className="shrink-0 text-[14px] text-muted">{c.group}</span>
+                        : <span className="hidden max-w-[40%] truncate text-[14px] text-muted sm:block">{c.hint}</span>}
                       {i === active && (c.ext
                         ? <ArrowUpRight className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
                         : <CornerDownLeft className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />)}
