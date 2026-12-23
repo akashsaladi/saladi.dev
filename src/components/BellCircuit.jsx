@@ -1,15 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { Play } from 'lucide-react';
+import { useSeen } from '../lib/useSeen.js';
 
 const SHOTS = 1000;
 
 // The first circuit most people meet in Qiskit: a Hadamard gate, a CNOT, then measure both
 // qubits. They always agree, so only 00 and 11 come up, about half the time each. The counts are
 // drawn here in the browser, one coin flip per shot.
-export default function BellCircuit({ className = '' }) {
+// The wires run off both edges of the screen; the gates keep their size and only the gaps change.
+export function Circuit() {
+  const gate = (x, y, inner) => <svg x={x} y={y} overflow="visible"><g transform="translate(-32 -32)">{inner}</g></svg>;
+  const meter = <><rect width="64" height="64" className="bell-hole" /><path d="M13 45a19 19 0 0 1 38 0M32 45L46 19" /></>;
+  return (
+    <svg className="circuit" height="190" role="img" aria-label="Quantum circuit with two qubits: a Hadamard gate, a CNOT gate, then both are measured" fill="none" stroke="currentColor" strokeWidth="2.5">
+      <line x1="0" x2="100%" y1="50" y2="50" /><line x1="0" x2="100%" y1="140" y2="140" />
+      {gate('21%', 50, <><rect width="64" height="64" fill="currentColor" /><text x="32" y="45" textAnchor="middle" stroke="none" className="bell-gate" fontSize="38" fontWeight="700">H</text></>)}
+      <line x1="50%" x2="50%" y1="50" y2="162" /><circle cx="50%" cy="50" r="8" fill="currentColor" />
+      {gate('50%', 140, <><circle cx="32" cy="32" r="22" className="bell-hole" /><path d="M10 32H54M32 10V54" /></>)}
+      {gate('79%', 50, meter)}{gate('79%', 140, meter)}
+    </svg>
+  );
+}
+
+export default function BellCircuit() {
   const reduce = useReducedMotion();
-  const [zeros, setZeros] = useState(null);
+  const [zeros, setZeros] = useState(0);
   const [done, setDone] = useState(0);
   const raf = useRef(0);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
@@ -17,52 +32,29 @@ export default function BellCircuit({ className = '' }) {
   const run = () => {
     cancelAnimationFrame(raf.current);
     let n = 0, z = 0;
-    const flip = (k) => { for (let i = 0; i < k && n < SHOTS; i++, n++) if (Math.random() < 0.5) z++; };
+    const start = performance.now();
+    // About a second for the thousand runs, however fast the screen is.
     const tick = () => {
-      flip(reduce ? SHOTS : 16);
+      const goal = reduce ? SHOTS : Math.min(SHOTS, Math.ceil(performance.now() - start) + 1);
+      for (; n < goal; n++) if (Math.random() < 0.5) z++;
       setZeros(z); setDone(n);
       if (n < SHOTS) raf.current = requestAnimationFrame(tick);
     };
     tick();
   };
 
-  const bars = [['00', zeros ?? 0], ['01', 0], ['10', 0], ['11', done - (zeros ?? 0)]];
-  const busy = done > 0 && done < SHOTS;
+  const box = useSeen(run, 0.4);
+  const bars = [['00', zeros], ['01', 0], ['10', 0], ['11', done - zeros]];
   return (
-    <div className={`flex flex-col justify-between bg-[#0f62fe] p-6 text-white sm:p-8 ${className}`}>
-      <svg viewBox="0 0 560 200" className="w-full" role="img" aria-label="Quantum circuit with two qubits: a Hadamard gate, a CNOT gate, then both are measured"
-        fill="none" stroke="currentColor" strokeWidth="3">
-        <path d="M70 55H540M70 145H540" />
-        <g stroke="none" fill="currentColor" className="font-mono" fontSize="22"><text x="8" y="62">|0⟩</text><text x="8" y="152">|0⟩</text></g>
-        <rect x="130" y="25" width="60" height="60" rx="6" fill="#fff" />
-        <text x="160" y="66" textAnchor="middle" stroke="none" fill="#0f62fe" fontSize="32" fontWeight="700">H</text>
-        <path d="M290 55V167" /><circle cx="290" cy="55" r="9" fill="currentColor" /><circle cx="290" cy="145" r="22" fill="#0f62fe" /><path d="M268 145H312M290 123V167" />
-        {[55, 145].map((y) => (
-          <g key={y}>
-            <rect x="400" y={y - 30} width="60" height="60" rx="6" fill="#0f62fe" />
-            <path d={`M412 ${y + 12}a18 18 0 0 1 36 0M430 ${y + 12}L443 ${y - 12}`} />
-          </g>
+    <figure ref={box} className="bell">
+      <dl>
+        {bars.map(([name, n]) => (
+          <div key={name}><dd>{n}<span style={{ height: (n / 600) * 72 }} /></dd><dt>{name}</dt></div>
         ))}
-      </svg>
-
-      <div className="mt-6 flex items-end justify-between gap-6">
-        <dl className="grid flex-1 grid-cols-4 gap-2 sm:gap-4">
-          {bars.map(([name, n]) => (
-            <div key={name} className="flex flex-col">
-              <dd className="flex h-20 flex-col justify-end">
-                <span className="font-mono text-[13px] tabular-nums">{done ? n : ''}</span>
-                <span className="mt-1 block bg-white" style={{ height: Math.max(3, (n / SHOTS) * 88) }} />
-              </dd>
-              <dt className="mt-1.5 font-mono text-[13px]">{name}</dt>
-            </div>
-          ))}
-        </dl>
-        <button type="button" onClick={run} disabled={busy}
-          className="btn-step inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-[15px] font-bold text-[#0f62fe] outline-offset-4 focus-visible:outline-white disabled:cursor-default">
-          <Play className="h-4 w-4" fill="currentColor" aria-hidden="true" />{done ? 'Run again' : 'Run it'}
-        </button>
-      </div>
+      </dl>
+      <figcaption>This is a Bell pair, the hello world of Qiskit. In 1,000 runs the two qubits always agree.</figcaption>
+      <button type="button" className="solid" onClick={run} disabled={done < SHOTS}>Run it again</button>
       <p className="sr-only" aria-live="polite">{done === SHOTS ? `00 came up ${zeros} times and 11 came up ${SHOTS - zeros} times` : ''}</p>
-    </div>
+    </figure>
   );
 }
