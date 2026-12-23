@@ -44,18 +44,18 @@ This branch (`showcase`) keeps the live front page as it is and puts a full port
 
 What's on the portfolio:
 
-- **Hero:** name in large type, one plain line, three facts, and a small number plate reader after his ANPR research.
-- **Highlights:** Job Desk and Qiskit Fall Fest 2026, one big panel each. The Job Desk logo has a piece of glass on it that you can drag, and the fest panel has a two-qubit circuit you can run.
-- **Projects:** ten more projects. Two have picture cards, the rest are rows, and glass tabs filter them by web, AI and vision, quantum, or apps and tools.
-- **Research:** the TinyML pest detector as a small pipeline, then the ANPR and quantum work.
-- **Events:** Qiskit Fall Fest 2026 and NGIS 2026, with a stack of photos to drag through.
-- **Milestones:** an airport-style split-flap board.
-- **Certificates, skills, contact:** certificates link to their proof, skills run as large moving type (with a pause button).
-- **Dock:** a floating glass menu with a lens that slides to the section on screen, search (`Ctrl K` or `/`) and the theme switch.
+- **The sky:** the real stars over Amaravati at the moment you open the page, drawn as star trails, with the name standing on the horizon. A slider sets how long the shutter stays open.
+- **Job Desk:** an example form that fills itself in, then stops before the tick box and Submit.
+- **Events:** Qiskit Fall Fest 2026 with a two-qubit circuit that runs, and NGIS 2026.
+- **Research:** a leaf where you find the pest the way a tiny camera would, a number plate reader, and the quantum result next to the classical one.
+- **Everything I've built:** all twelve projects in one list with filters.
+- **On the record:** certificates with links to verify, milestones, education and tools.
+- **Contact:** email, resume and profiles under the Space Spiral backdrop.
+- **Top bar:** one piece of liquid glass with the sections, search (`Ctrl K` or `/`) and the theme switch.
 
 Everything written on the portfolio lives in one file, `src/data/profile.js`. The facts come from `public/resume.pdf` and each project's own README.
 
-> **Bottom line:** the page works end to end in dark and light, on phones and desktops, but the pictures are placeholders until the files in `IMAGES.md` are added.
+> **Bottom line:** the page works in night and daylight themes, on phones and desktops. The photos are still missing, and their spots stay closed until the files in `IMAGES.md` are added.
 
 ---
 
@@ -65,14 +65,14 @@ Everything written on the portfolio lives in one file, `src/data/profile.js`. Th
 flowchart LR
     H["index.html: front door, WebGL"] -- "Enter portfolio" --> D["portfolio/index.html: React page"]
     A["src/data/profile.js"] --> D
-    C["Rewamp-UI components"] --> D
+    C["Sky, demos, glass"] --> D
     H --> E["Vite build to dist/"]
     D --> E
     E --> F["Vercel"]
 ```
 
 1. **Content:** `profile.js` holds every fact, link and picture name. Sections only read from it.
-2. **Components:** the animated pieces in `src/components/rewamp/` are adapted from [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) to use the site's colours, work with a keyboard and respect reduced motion.
+2. **Sky:** `src/lib/sky.js` places 4,637 catalogue stars for Amaravati's latitude and longitude at the current moment. In the projection it uses, a star's daily path is a true circle, so each trail is a single arc.
 3. **Glass:** `src/components/Glass.jsx` draws a small lens picture and hands it to an SVG filter that bends the page behind the element. Only Chromium browsers can do that, so Safari and Firefox show frosted glass of the same shape.
 4. **Addresses:** `/projects`, `/research`, `/events`, `/certifications` and `/contact` open the portfolio at that section, anything else shows the 404 page, and `/resume` still opens the PDF.
 5. **Build:** Vite builds both pages into `dist/`. Framer Motion, which runs the animations, loads in its own chunk.
@@ -125,7 +125,7 @@ The npm scripts call `node node_modules/vite/bin/vite.js` directly instead of `v
 
 ## Adding pictures
 
-Every spot that needs a picture shows a dashed box with the file name it expects, for example `images/unibuddy.jpg`. Put a file with that name in `public/images/` and it appears with no code changes. The full list, with sizes, is in [`IMAGES.md`](IMAGES.md).
+A spot that needs a picture stays closed until its file exists. Put the file in `public/images/` under the right name, then rebuild (or restart the dev server) and it shows up with no code changes. The full list, with sizes, is in [`IMAGES.md`](IMAGES.md).
 
 ---
 
@@ -135,6 +135,7 @@ Every spot that needs a picture shows a dashed box with the file name it expects
 saladi.dev/
 ├── README.md              ← you are here
 ├── IMAGES.md              ← pictures to add, with names and sizes
+├── DESIGN.md              ← why the portfolio looks the way it does
 ├── PROJECT.md             ← history and notes on the site
 ├── index.html             ← the front door: cards, lens shader, Enter portfolio button
 ├── portfolio/index.html   ← page shell for the React portfolio
@@ -144,14 +145,16 @@ saladi.dev/
 │   ├── palette.js         ← search on the front door
 │   ├── mail-picker.js     ← email menu on the front door
 │   ├── certifications/    ← certificate files and thumbnails
-│   └── images/            ← your pictures go here
+│   ├── third-party.txt    ← licences of the backdrop and the star list
+│   └── images/            ← your pictures go here, space/ holds the backdrop
 └── src/
     ├── data/profile.js    ← all the content
-    ├── lib/               ← dark and light theme
+    ├── data/stars.js      ← star positions
+    ├── lib/               ← the sky, themes
     ├── App.jsx            ← the page, search, email menu, old-address jumps
-    ├── sections/          ← hero, highlights, projects, research, events, milestones, certificates, skills, contact
-    ├── components/        ← glass, dock, detection box, split-flap board, search, email menu, image slots
-    │   └── rewamp/        ← components adapted from Rewamp-UI
+    ├── sections/          ← hero, work, events, research, index, record, contact
+    ├── components/        ← sky, demos, glass, top bar, search, email menu
+    │   └── rewamp/        ← theme switch adapted from Rewamp-UI
     └── pages/NotFound.jsx ← the 404 page
 ```
 
@@ -162,6 +165,7 @@ saladi.dev/
 | Document | Who it is for |
 |---|---|
 | [`PROJECT.md`](PROJECT.md) | Anyone changing the site: decisions, history and open items |
+| [`DESIGN.md`](DESIGN.md) | Anyone changing how the portfolio looks |
 | [`IMAGES.md`](IMAGES.md) | The list of pictures to add |
 
 ---
@@ -171,14 +175,14 @@ saladi.dev/
 | Problem | Fix |
 |---|---|
 | `Cannot find module '...\vite\bin\vite.js'` | Run `npm install` first. Use `npm run dev`, not `npx vite`, when the folder path has an `&`. |
-| A picture still shows the dashed box | Check the file is in `public/images/` and the name matches exactly, in lower case. |
+| A picture doesn't show up | Check the file is in `public/images/` and the name matches exactly, in lower case, then rebuild or restart the dev server. |
 | Gmail doesn't open after the countdown | The browser blocked the new tab. Click the Gmail button in the menu. |
 
 ---
 
 ## Roadmap
 
-- [x] Sections, dock, search, email menu, themes
+- [x] Sections, search, email menu, themes
 - [ ] Add the pictures listed in `IMAGES.md`
 - [x] Link each project to its own repository
 - [x] Front door with the Enter portfolio button
@@ -188,11 +192,13 @@ saladi.dev/
 
 ## Acknowledgements
 
-- [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch, spotlight grid, text reveals, the sliding pill, the marquee, the photo stack and the call button
+- [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch
+- [backdrops.fun](https://github.com/palakonweb/backdrops-fun) by Palak Sharma for the Space Spiral backdrop (MIT)
+- [d3-celestial](https://github.com/ofrohn/d3-celestial) for the star positions (BSD 3-Clause)
 - [liquid-glass](https://github.com/bilalgursen/liquid-glass) for the look of the glass (the code here is its own, much smaller version)
 - Design references: sites collected on [motionsites.ai](https://motionsites.ai/) and [bestdesignsonx.com](https://bestdesignsonx.com/)
 - [Lucide](https://lucide.dev/) icons
-- Fonts: Bricolage Grotesque, Geist, Geist Mono and Instrument Serif from Google Fonts
+- Fonts: Anek Telugu on the portfolio, and Bricolage Grotesque, Geist, Geist Mono and Instrument Serif on the front page, all from Google Fonts
 
 ---
 
