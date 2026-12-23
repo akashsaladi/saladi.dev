@@ -31,7 +31,7 @@ export default function Nav({ onSearch }) {
   return (
     // One bar of liquid glass: the stars, the leaf and the lists bend as they pass under it.
     <header className="nav">
-      <Glass bezel={24} depth={34} blur={1.2} split={0} className="glass-bar" />
+      <Glass bezel={24} depth={34} blur={2.6} split={0} className="glass-bar" />
       <a href="/" className="nav-home" aria-label="saladi.dev, back to the front page">saladi.dev</a>
       <nav aria-label="Sections" className="nav-links">{links}<TravellingLens active={active} /></nav>
       <span className="nav-tools">

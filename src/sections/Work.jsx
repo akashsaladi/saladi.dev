@@ -9,8 +9,7 @@ export default function Work() {
         <h2 id="work-h" className="title">{jobDesk.name}</h2>
         <p className="lead">{jobDesk.role}</p>
         <p>{jobDesk.text}</p>
-        <p>{jobDesk.more}</p>
-        <p className="small">{jobDesk.stack.join(', ')}. The code is private for now. It runs on <a className="link" href={jobDesk.engine} target="_blank" rel="noopener noreferrer">career-ops</a>, an open source engine by someone else.</p>
+        <p className="small">{jobDesk.stack.join(', ')}. Built on <a className="link" href={jobDesk.engine} target="_blank" rel="noopener noreferrer">career-ops</a>, an open source engine. The code is private for now.</p>
       </div>
       <FormDemo />
     </section>

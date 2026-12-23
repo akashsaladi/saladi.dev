@@ -3,19 +3,22 @@ import PlateReader from '../components/PlateReader.jsx';
 import Photo from '../components/Photo.jsx';
 import { pest, plates, quantum } from '../data/profile.js';
 
-// Three scores on one line, so the honest part is visible: the classical model still wins.
+// Three scores as dots on one scale. Bars would have to start at zero, and there the gap that
+// matters disappears.
 function Scores() {
-  const lo = 0.88, hi = 0.97, x = (v) => `${((v - lo) / (hi - lo)) * 100}%`;
+  const lo = 0.88, hi = 0.98, x = (v) => `${((v - lo) / (hi - lo)) * 100}%`;
   return (
     <figure className="scores">
       <ul>
         {quantum.scores.map((s) => (
-          <li key={s.label} style={{ '--x': x(s.value) }} className={s.best ? 'is-best' : undefined}>
-            <span className="scores-label">{s.label}</span><span className="scores-bar" aria-hidden="true" /><b>{s.value.toFixed(3)}</b>
+          <li key={s.label} className={s.best ? 'is-best' : undefined}>
+            <span>{s.label}</span><b>{s.value.toFixed(3)}</b>
+            <span className="scores-line" aria-hidden="true"><i style={{ left: x(s.value) }} /></span>
           </li>
         ))}
       </ul>
-      <figcaption>ROC-AUC on NSL-KDD, where 1 is perfect. The bars start at 0.88.</figcaption>
+      <p className="scores-ticks" aria-hidden="true">{[0.88, 0.9, 0.92, 0.94, 0.96, 0.98].map((v) => <span key={v} style={{ left: x(v) }}>{v.toFixed(2)}</span>)}</p>
+      <figcaption>ROC-AUC on NSL-KDD. Higher is better and 1 is perfect.</figcaption>
     </figure>
   );
 }

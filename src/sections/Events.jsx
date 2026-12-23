@@ -17,7 +17,7 @@ export default function Events() {
       <Circuit />
       <div className="page fest">
         <div className="fest-text">
-          <p className="lead">{fest.name}, {fest.when}</p>
+          <p className="lead">{fest.when}</p>
           <p>{fest.text}</p>
           <p>{fest.role}. IBM gave me its 2026 Fall Fest Mentor badge.</p>
           <Links links={fest.links} />

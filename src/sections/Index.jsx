@@ -32,10 +32,10 @@ function Row({ p }) {
   return (
     // Projects told above keep their search address up there.
     <li id={p.above ? undefined : `work-${slug(p.name)}`}>
-      <h3>{link ? <a {...link}>{p.name}<Icon aria-hidden="true" /></a> : p.name}</h3>
+      <h3>{link ? <a {...link}>{p.name}{p.above && <span className="sr-only">, further up this page</span>}<Icon aria-hidden="true" /></a> : p.name}</h3>
       <div>
         <p>{p.above ? p.tagline : p.text}</p>
-        <p className="small">{p.above ? 'Told above' : [p.stack.join(', '), p.team].filter(Boolean).join('. ')}</p>
+        {!p.above && <p className="small">{[p.stack.join(', '), p.team].filter(Boolean).join('. ')}</p>}
         {p.image && pictures.has(p.image.file) && (
           <>
             <button type="button" className="link small" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? 'Hide' : 'Show'} {p.image.what}</button>

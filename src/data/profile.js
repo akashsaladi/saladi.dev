@@ -32,11 +32,11 @@ export const skills = [
 
 // Milestones, newest first.
 export const posts = [
-  { date: '2026', kind: 'Leadership', text: 'Led Amaravati’s first IBM Quantum Qiskit Fall Fest as Student Executive Lead, part of IBM Quantum’s global student event series.' },
-  { date: 'Jul 2026', kind: 'Organising', text: 'Student organiser for NGIS 2026, a 5-day national workshop on Next Generation Intelligent Systems: 72 participants from 25 institutions. Ran logistics, branding and volunteers.' },
+  { date: '2026', kind: 'Leadership', text: 'Led Amaravati’s first Qiskit Fall Fest.' },
+  { date: 'Jul 2026', kind: 'Organising', text: 'Helped organise the NGIS 2026 national workshop.' },
   { date: '2026', kind: 'Certification', text: 'Oracle Certified Professional: Java SE 17 Developer.', link: { label: 'Verify on Oracle', href: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=60D721FE65E8F50B8D0ADDB7BC490249B40AF680A7784170C266582BB4A00DED' } },
-  { date: 'Aug 2025', kind: 'Research', text: 'Started a research internship on Automatic Number Plate Recognition: a computer vision system that reads plates from traffic video for automated e-challan enforcement.' },
-  { date: 'Jul 2025', kind: 'Patent', text: 'Finished my summer research internship on pest detection with TinyML. Led the invention disclosure and IP process under faculty supervision, and the patent is filed.' },
+  { date: 'Aug 2025', kind: 'Research', text: 'Started a research internship on number plate recognition.' },
+  { date: 'Jul 2025', kind: 'Patent', text: 'Finished my internship on pest detection with TinyML. The patent is filed.' },
   { date: '2025', kind: 'Hackathon', text: 'Took part in the Amaravati Quantum Valley Hackathon 2025.' },
   { date: '2023', kind: 'Milestone', text: 'AP EAPCET 2023: state rank 1021 out of 3 lakh+ candidates. Started B.Tech in Computer Science at SRM University AP.' },
 ];
@@ -44,8 +44,7 @@ export const posts = [
 // The first piece of work on the page.
 export const jobDesk = {
   name: 'Job Desk', role: 'It fills in the application, then stops. You always press Submit yourself.',
-  text: 'A Windows app I made for a careful job search. Finding, checking and applying to jobs takes a few clicks instead of terminal commands.',
-  more: 'It scores how well each job fits, tracks it from saved to closed, and makes a resume for every one, with a LaTeX editor and live preview built in.',
+  text: 'A Windows app I made that finds jobs, scores how well each one fits and tracks it from saved to closed. It makes a resume for every job, with a LaTeX editor and live preview built in.',
   stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'],
   engine: 'https://github.com/santifer/career-ops',
 };
@@ -93,9 +92,9 @@ export const projects = [
 
 // Events I helped run. Photos show up once the files are in public/images/.
 export const events = [
-  { id: 'qiskit-fall-fest', name: 'Qiskit Fall Fest 2026', when: 'October 2026', role: 'I was its Student Executive Lead and a co-organiser',
+  { id: 'qiskit-fall-fest', name: 'Qiskit Fall Fest 2026', when: 'SRM University AP, October 2026', role: 'I was its Student Executive Lead and a co-organiser',
     headline: 'I led Amaravati’s first Qiskit Fall Fest',
-    text: 'SRM University AP hosted it as an IBM Quantum Partner Plus Host, in IBM Quantum’s global series of student-led events.',
+    text: 'The university hosted it as an IBM Quantum Partner Plus Host, in IBM Quantum’s global series of student-led events.',
     links: [{ label: 'Event site', href: 'https://www.qffsrmap2026.com' },
             { label: 'SRM AP announcement', href: 'https://www.srmap.edu.in/news/srm-university-ap-hosts-srmap-qiskit-fall-fest-2026-as-exclusive-ibm-quantum-partner-plus-host-in-amaravati/' },
             { label: 'My IBM mentor badge', href: 'https://www.credly.com/badges/35b06d05-a87f-418d-bc8f-fb75124bbdeb/public_url' }] },
@@ -125,7 +124,7 @@ export const plates = {
 export const quantum = {
   name: 'Quantum helped. Classical still won.', role: 'Undergraduate research team project (UROP)',
   text: 'We looked for network attacks with a quantum autoencoder of 8 qubits and 32 parameters. Joining its score with a classical model’s made it much better, and the classical model alone still did best.',
-  scores: [{ label: 'Before joining', value: 0.896 }, { label: 'Joined with classical', value: 0.948 }, { label: 'Classical alone', value: 0.961, best: true }],
+  scores: [{ label: 'Quantum alone', value: 0.896 }, { label: 'Both combined', value: 0.948 }, { label: 'Classical alone', value: 0.961, best: true }],
 };
 
 // Used by the search box to find each story.

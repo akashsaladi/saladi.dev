@@ -8,8 +8,8 @@ function leaf(u, v, ratio, at) {
   const x = (u - 0.5) * ratio, y = v - 0.5, side = y * 0.92 - x * 0.32, along = x * 0.92 + y * 0.32, off = Math.abs(side);
   let s = 0.4 + 0.09 * Math.sin(along * 5 + side * 3) - off * 0.3;
   const rib = Math.abs((((along * 5 - off * 5) % 1) + 1) % 1 - 0.5);
-  if (rib < 0.05) s += 0.17;
-  if (off < 0.013) s += 0.32;
+  if (rib < 0.07) s += 0.17;
+  if (off < 0.018) s += 0.32;
   s += 0.05 * Math.sin(u * 19 + Math.sin(v * 13) * 2) * Math.sin(v * 17 + u * 7); // uneven light on the leaf
   const small = Math.abs((((along * 22 + off * 9) % 1) + 1) % 1 - 0.5);
   if (small < 0.045) s += 0.05;
@@ -31,9 +31,28 @@ function leaf(u, v, ratio, at) {
   return [10 + s * 62, 66 + s * 118, 40 + s * 56];
 }
 
+// The whole leaf at the coarse grid. Each block is the average of what it covers, like a real
+// sensor, so veins and the insect's outline survive. Kept until the size changes.
+function coarse(W, H, cell, bug) {
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(W / cell); c.height = Math.ceil(H / cell);
+  const g = c.getContext('2d'), img = g.createImageData(c.width, c.height);
+  for (let j = 0; j < c.height; j++) for (let i = 0; i < c.width; i++) {
+    const sum = [0, 0, 0];
+    for (let n = 0; n < 16; n++) {
+      const px = leaf(((i + ((n % 4) + 0.5) / 4) * cell) / W, ((j + ((n >> 2) + 0.5) / 4) * cell) / H, W / H, bug);
+      for (let k = 0; k < 3; k++) sum[k] += px[k] / 16;
+    }
+    img.data.set([...sum, 255], (j * c.width + i) * 4);
+  }
+  g.putImageData(img, 0, 0);
+  return c;
+}
+
 export default function PestFinder() {
-  const canvas = useRef(null), at = useRef([0.3, 0.45]), raf = useRef(0);
+  const canvas = useRef(null), at = useRef([0.3, 0.45]), raf = useRef(0), base = useRef(null);
   const [found, setFound] = useState(false);
+  const touch = matchMedia('(pointer: coarse)').matches;
 
   const draw = useCallback(() => {
     const el = canvas.current; if (!el) return;
@@ -42,7 +61,7 @@ export default function PestFinder() {
     if (el.width !== Math.round(W * dpr)) el.width = Math.round(W * dpr);
     if (el.height !== Math.round(H * dpr)) el.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const cell = Math.max(20, Math.round(W / 40)), ratio = W / H, bug = W < 700 ? BUG.tall : BUG.wide;
+    const cell = Math.max(10, Math.round(W / 84)), ratio = W / H, bug = W < 700 ? BUG.tall : BUG.wide;
     const patch = (cx, cy, n, size) => {
       for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
         const x = cx + i * size, y = cy + j * size;
@@ -51,11 +70,14 @@ export default function PestFinder() {
         ctx.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`; ctx.fillRect(x, y, size + 0.6, size + 0.6);
       }
     };
-    patch(0, 0, Math.ceil(Math.max(W, H) / cell), cell);
+    if (base.current?.key !== `${W}x${H}`) base.current = { key: `${W}x${H}`, pic: coarse(W, H, cell, bug) };
+    const { pic } = base.current;
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(pic, 0, 0, pic.width * cell, pic.height * cell);
     const gx = Math.floor((at.current[0] * W) / cell), gy = Math.floor((at.current[1] * H) / cell);
-    patch((gx - 4) * cell, (gy - 4) * cell, 9 * 3, cell / 3);
-    patch((gx - 2) * cell, (gy - 2) * cell, 5 * 10, cell / 10);
-    setFound(Math.abs(at.current[0] - bug[0]) * W < cell * 2.4 && Math.abs(at.current[1] - bug[1]) * H < cell * 2.4);
+    patch((gx - 7) * cell, (gy - 7) * cell, 15 * 2, cell / 2);
+    patch((gx - 5) * cell, (gy - 5) * cell, 11 * 5, cell / 5);
+    setFound(Math.abs(at.current[0] - bug[0]) * W < cell * 4.5 && Math.abs(at.current[1] - bug[1]) * H < cell * 4.5);
   }, []);
 
   const go = (x, y) => {
@@ -78,7 +100,7 @@ export default function PestFinder() {
     <div className="leaf">
       <canvas ref={canvas} tabIndex={0} role="application" aria-label="A leaf seen by a tiny camera. Use the arrow keys to look closer and find the pest."
         onPointerMove={over} onPointerDown={over} onKeyDown={key} />
-      <p className={`leaf-read ${found ? 'is-found' : ''}`} role="status">{found ? 'Pest found' : 'Something is on this leaf. Move over it to find it.'}</p>
+      <p className={`leaf-read ${found ? 'is-found' : ''}`} role="status">{found ? 'Pest found' : touch ? 'Something is on this leaf. Tap it to look closer.' : 'Something is on this leaf. Move over it to look closer.'}</p>
     </div>
   );
 }
