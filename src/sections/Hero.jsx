@@ -11,7 +11,7 @@ export default function Hero() {
         <h1 id="top-h">Hi, I’m Akash Saladi.</h1>
         <p className="hero-line">I build <b>websites and apps</b>, teach <b>small machines to see</b>, and run <b>student events</b>. I study computer science at SRM University AP.</p>
         <p className="hero-links">
-          <Link className="solid" to="/portfolio#projects">See my projects</Link>
+          <Link className="solid" to="/projects">See my projects</Link>
           <button type="button" className="link" onClick={(e) => mail.open(e.currentTarget)}>Email me</button>
           <a className="link" href="/resume" target="_blank" rel="noopener">Resume</a>
         </p>

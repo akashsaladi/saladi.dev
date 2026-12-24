@@ -10,7 +10,7 @@ Everything else follows from three rules:
 
 1. **The sky needs a reason.** It appears at the start and the end only. No stars behind the text in between.
 2. **A demo shows the work, not a trick.** Job Desk fills in a form and stops before Submit. The pest detector makes you find a pest. If a demo would fit any other project just as well, it goes.
-3. **Say it once.** Projects told in full are only pointed to from the project list.
+3. **Say it once.** Every project, role and event has one home.
 
 ## What was wrong before
 
@@ -27,9 +27,12 @@ Everything else follows from three rules:
 | Small machine | The page as a tiny camera sees it | The best interaction, but it makes everything look like farm research. Kept for the pest detector |
 | The index | Every project in one huge list | Quick to scan, but nothing leads. Kept, at a calmer size, for the project list |
 
-## Order of the page
+## Two pages, nothing told twice
 
-Hello, projects (Job Desk in full, four more), events, research, the record (certificates, milestones, education, tools), contact. All twelve projects live on their own page at `/projects`.
+- **Main page (`/portfolio`)** is about Akash: hello, experience, education, events, certificates, tools, contact. It has one wide link to the projects page and no project descriptions.
+- **Projects page (`/projects`)** is about the work: Job Desk, the pest detector, the number plate reader and the quantum result in full, each with something to try, then the other eight as a list with filters.
+
+If something new needs a place, ask which page it belongs to and put it only there.
 
 ## The first screen
 
@@ -47,7 +50,7 @@ Colour belongs to the content, so each part owns its ground.
 | Accent | `#ffc58a`, a warm star | `#a5480f` |
 | Events | blue `#1549c4` in both themes | |
 | Pest detector | leaf green, drawn | |
-| Projects page and record | pale plate `#e6ecef` | dark plate `#10202e` |
+| Certificates and the project list | pale plate `#e6ecef` | dark plate `#10202e` |
 | Contact | black, Space Spiral, in both themes | |
 
 Daylight is not an inverted page. It is the same photo as a glass negative: dark stars on a pale plate, the way observatories kept them.

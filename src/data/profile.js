@@ -29,18 +29,18 @@ export const skills = [
   { group: 'Tools', items: ['MySQL', 'MongoDB', 'Git', 'Linux', 'Vercel'] },
 ];
 
-// Milestones, newest first.
-export const posts = [
-  { date: '2026', kind: 'Leadership', text: 'Led Qiskit Fall Fest 2026 at SRM University AP.' },
-  { date: 'Jul 2026', kind: 'Organising', text: 'Helped organise the NGIS 2026 national workshop.' },
-  { date: '2026', kind: 'Certification', text: 'Oracle Certified Professional: Java SE 17 Developer.', link: { label: 'Verify on Oracle', href: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=60D721FE65E8F50B8D0ADDB7BC490249B40AF680A7784170C266582BB4A00DED' } },
-  { date: 'Aug 2025', kind: 'Research', text: 'Started a research internship on number plate recognition.' },
-  { date: 'Jul 2025', kind: 'Patent', text: 'Finished my internship on pest detection with TinyML. The patent is filed.' },
-  { date: '2025', kind: 'Hackathon', text: 'Took part in the Quantum Valley Hackathon 2025.' },
-  { date: '2023', kind: 'Milestone', text: 'AP EAPCET 2023: state rank 1021 out of 3 lakh+ candidates. Started B.Tech in Computer Science at SRM University AP.' },
+// Roles on the main page, newest first. The work itself is told on the projects page.
+export const experience = [
+  { title: 'Research Intern', where: 'Number plate recognition, SRM University AP', when: 'August 2025 to now',
+    text: 'Reading number plates from traffic video for automated e-challans.', to: '/projects#research-automatic-number-plate-recognition' },
+  { title: 'Summer Research Intern', where: 'Pest detection with TinyML, SRM University AP', when: 'May to July 2025',
+    text: 'I led the invention disclosure and IP process under faculty supervision, and the patent is filed.', to: '/projects#research-pest-detection-using-tinyml' },
+  { title: 'Undergraduate Researcher', where: 'Quantum anomaly detection, UROP team project', when: 'SRM University AP',
+    to: '/projects#research-quantum-anomaly-detection' },
+  { title: 'Hackathon', where: 'Quantum Valley Hackathon 2025', when: '2025' },
 ];
 
-// The first piece of work on the page.
+// The first story on the projects page.
 export const jobDesk = {
   name: 'Job Desk', role: 'It fills in the application, then stops. You always press Submit yourself.',
   text: 'A Windows app I made that finds jobs, scores how well each one fits and tracks it from saved to closed. It makes a resume for every job, with a LaTeX editor and live preview built in.',
@@ -59,7 +59,7 @@ export const kinds = [
 
 const GH = 'https://github.com/akashsaladi';
 
-// `above` marks projects told in full higher up the page; the index only points back to them.
+// `above` marks projects told in full at the top of the projects page; the list below leaves them out.
 // `href` is left out when the code is not linked. Facts come from each project's README.
 export const projects = [
   { name: 'Job Desk', kinds: ['tools', 'ai'], tagline: 'A Windows app for a careful job search', stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'], above: '#work-job-desk' },
@@ -114,7 +114,6 @@ export const pest = {
   headline: 'Teaching a chip to spot pests',
   role: 'Summer Research Intern, May to July 2025',
   text: 'A tiny OV7675 camera looks at a leaf. A TinyML model on an Arduino Nano 33 BLE decides what it sees, right there in the field. If it finds a pest it raises the alert, with no internet needed.',
-  patent: 'I led the invention disclosure and IP process under faculty supervision, and the patent is filed.',
 };
 export const plates = {
   name: 'Reading number plates', role: 'Research Intern, August 2025 to now', href: GH + '/ANPR',
@@ -159,7 +158,7 @@ export const certifications = [
 ];
 
 export const education = [
-  { title: 'B.Tech, Computer Science and Engineering', where: 'SRM University AP', when: '2023 to now' },
+  { title: 'B.Tech, Computer Science and Engineering', where: 'SRM University AP', when: '2023 to now', text: 'State rank 1021 in AP EAPCET 2023, out of more than 3 lakh candidates.' },
   { title: 'Intermediate (+2), APBIE', where: '96.1%', when: '2021 to 2023' },
   { title: 'Class X, SSC', where: '100%', when: '2020 to 2021' },
 ];

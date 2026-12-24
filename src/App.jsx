@@ -4,10 +4,9 @@ import Palette, { usePaletteHotkey } from './components/Palette.jsx';
 import { MailProvider } from './components/MailMenu.jsx';
 import Nav from './components/Nav.jsx';
 import Hero from './sections/Hero.jsx';
-import Projects from './sections/Projects.jsx';
+import Experience from './sections/Experience.jsx';
 import Events from './sections/Events.jsx';
-import Research from './sections/Research.jsx';
-import Record from './sections/Record.jsx';
+import Certificates from './sections/Certificates.jsx';
 import Contact from './sections/Contact.jsx';
 import ProjectsPage from './pages/Projects.jsx';
 import NotFound from './pages/NotFound.jsx';
@@ -26,8 +25,8 @@ function useJump() {
     const t = setTimeout(() => {
       const el = document.getElementById(id);
       if (!el) {
-        // Most projects live on /projects; older links pointed at the main page.
-        if (id.startsWith('work-') && !pathname.startsWith('/projects')) nav(`/projects#${id}`, { replace: true });
+        // The work lives on /projects; older links pointed at the main page.
+        if (/^(work|research|highlights|projects)/.test(id) && !pathname.startsWith('/projects')) nav(`/projects${/-|high/.test(id) ? `#${id}` : id === 'research' ? '#research' : ''}`, { replace: true });
         return;
       }
       el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -63,16 +62,13 @@ function Site() {
       {known ? (
         <>
           <Nav key={all ? 'all' : 'main'} onSearch={openSearch} page={all ? 'projects' : ''} />
-          {all ? <main id="main" className="plate-ground all"><ProjectsPage /></main> : (
+          {all ? <main id="main"><ProjectsPage /></main> : (
           <>
           <Hero />
           <main id="main">
-            <Projects />
+            <Experience />
             <Events />
-            <Research />
-            <div className="plate-ground">
-              <Record />
-            </div>
+            <Certificates />
           </main>
           <Contact />
           </>

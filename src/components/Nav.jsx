@@ -6,10 +6,10 @@ import GlassOrbToggle from './rewamp/GlassOrbToggle.jsx';
 import { useTheme } from '../lib/theme.js';
 
 export const SECTIONS = [
-  { id: 'projects', label: 'Projects' },
+  { id: 'projects', label: 'Projects', to: '/projects' },
+  { id: 'experience', label: 'Experience' },
   { id: 'events', label: 'Events' },
-  { id: 'research', label: 'Research' },
-  { id: 'record', label: 'Record' },
+  { id: 'certificates', label: 'Certificates' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -27,7 +27,7 @@ export default function Nav({ onSearch, page }) {
   const seen = useActive(), active = page || seen;
   const { isLight, toggle } = useTheme(), menu = useRef(null);
   const links = SECTIONS.map((s) => (
-    <Link key={s.id} to={`/portfolio#${s.id}`} data-lens={active === s.id ? 'on' : undefined} aria-current={active === s.id ? 'true' : undefined} onClick={() => menu.current?.hidePopover?.()}>{s.label}</Link>
+    <Link key={s.id} to={s.to || `/portfolio#${s.id}`} data-lens={active === s.id ? 'on' : undefined} aria-current={active === s.id ? 'true' : undefined} onClick={() => menu.current?.hidePopover?.()}>{s.label}</Link>
   ));
   return (
     // One bar of liquid glass: the stars, the leaf and the lists bend as they pass under it.

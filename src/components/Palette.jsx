@@ -3,12 +3,12 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Search, CornerDownLeft, Home, FolderGit2, FlaskConical, Award, CalendarClock, FileText, Mail, Copy, SunMoon, AtSign, Clock, ArrowUpRight, Hash } from 'lucide-react';
-import { profile, socials, projects, research, certifications, posts } from '../data/profile.js';
+import { profile, socials, projects, research, certifications } from '../data/profile.js';
 import { useTheme } from '../lib/theme.js';
 import { useMail } from './MailMenu.jsx';
 
 // Ctrl+K (or Cmd+K) search, ported from the first site's palette.js: sections, contact,
-// socials and a theme switch, plus every project, research entry, certificate and milestone.
+// socials and a theme switch, plus every project, research entry, and certificate.
 // The last three commands used show first under Recent (kept in this browser only).
 const RECENT_KEY = 'saladi-palette-recent';
 const recents = () => { try { return JSON.parse(localStorage.getItem(RECENT_KEY)) || []; } catch { return []; } };
@@ -42,17 +42,17 @@ export default function Palette({ open, onClose }) {
   const lastFocus = useRef(null);
 
   const commands = useMemo(() => {
-    // Everything lives on one page; a jump goes to /portfolio#id and the app scrolls there.
-    const go = (id) => () => nav({ pathname: '/portfolio', hash: id });
+    // The work is on /projects, everything else on /portfolio. The app scrolls to the id.
+    const go = (id) => () => nav({ pathname: /^(work|research)/.test(id) ? '/projects' : '/portfolio', hash: id });
     const tab = (href) => () => window.open(href, '_blank', 'noopener');
     return [
       { id: 'p-top', group: 'Sections', label: 'Home', hint: 'Top of the page', icon: Home, run: go('top'), keys: 'start hero' },
       { id: 'p-projects', group: 'Sections', label: 'Projects', hint: 'Everything I’ve built', icon: FolderGit2, run: () => nav('/projects'), keys: 'work code index' },
       { id: 'p-research', group: 'Sections', label: 'Research', hint: 'Pests, plates, quantum', icon: FlaskConical, run: go('research'), keys: 'papers internship patent' },
       { id: 'p-events', group: 'Sections', label: 'Events', hint: 'Fall Fest and NGIS', icon: CalendarClock, run: go('events'), keys: 'qiskit fall fest ngis workshop leadership organiser' },
-      { id: 'p-milestones', group: 'Sections', label: 'Milestones', hint: '2023 to now', icon: CalendarClock, run: go('milestones'), keys: 'timeline posts history' },
+      { id: 'p-exp', group: 'Sections', label: 'Experience', hint: 'Roles and studies', icon: CalendarClock, run: go('experience'), keys: 'internship research jobs education college milestones timeline hackathon eapcet' },
       { id: 'p-certs', group: 'Sections', label: 'Certificates', hint: 'With links to verify', icon: Award, run: go('certificates'), keys: 'certifications badges' },
-      { id: 'p-skills', group: 'Sections', label: 'Tools and education', hint: 'What I use', icon: Hash, run: go('skills'), keys: 'languages tools education' },
+      { id: 'p-skills', group: 'Sections', label: 'Tools I use', hint: 'Languages and frameworks', icon: Hash, run: go('skills'), keys: 'languages tools skills stack' },
       { id: 'p-resume', group: 'Sections', label: 'Resume', hint: 'PDF, new tab', icon: FileText, run: tab('/resume'), keys: 'cv', ext: true },
       { id: 'c-email', group: 'Contact', label: 'Email me', hint: profile.email, icon: Mail, run: () => mail.open(null), keys: 'mail gmail contact hire' },
       { id: 'c-copy', group: 'Contact', label: 'Copy email address', hint: profile.email, icon: Copy, keys: 'clipboard',
@@ -62,7 +62,6 @@ export default function Palette({ open, onClose }) {
       ...projects.map((p) => ({ id: `pr-${p.name}`, group: 'Projects', label: p.name, hint: p.tagline, icon: Hash, run: p.above ? go(p.above.slice(1)) : () => nav(`/projects#work-${slug(p.name)}`), keys: p.stack.join(' '), deep: true })),
       ...research.map((r) => ({ id: `r-${r.title}`, group: 'Research', label: r.title, hint: r.role, icon: Hash, run: go(`research-${slug(r.title)}`), keys: r.tags.join(' '), deep: true })),
       ...certifications.map((c) => ({ id: `ce-${c.title}`, group: 'Certificates', label: c.title, hint: c.issuer, icon: Award, run: go(`cert-${slug(c.title)}`), keys: c.year, deep: true })),
-      ...posts.map((p) => ({ id: `po-${p.kind}-${p.date}`, group: 'Milestones', label: p.text.length > 64 ? `${p.text.slice(0, 62)}…` : p.text, hint: `${p.kind} · ${p.date}`, icon: Hash, run: go(`milestone-${slug(p.kind + ' ' + p.date)}`), keys: p.text, deep: true })),
     ];
   }, [nav, isLight, toggle, mail]);
 

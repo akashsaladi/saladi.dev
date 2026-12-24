@@ -52,7 +52,7 @@
   .anchor { position: absolute; top: 0; }
   .work, .fest, .pest, .plates, .quantum { position: relative; }
   /* Places a link can land on that have no space of their own above them clear the top bar. */
-  #record, .record-part, .index li, .record li, #work-job-desk, #qiskit-fall-fest, .fest .anchor { scroll-margin-top: 96px; }
+  #certificates, .index li, .certs li, #work-job-desk, #qiskit-fall-fest, .fest .anchor { scroll-margin-top: 96px; }
   [tabindex="-1"]:focus { outline: none; }
   .skip { position: fixed; left: 12px; top: -80px; z-index: 70; padding: 12px 18px; background: var(--hot); color: var(--on-hot); font-weight: 600; }
   .skip:focus { top: 12px; }
@@ -96,11 +96,8 @@
 
   /* ---- job desk ---- */
   .work { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(48px, 7vw, 120px); align-items: center; padding-block: clamp(48px, 5vw, 76px) clamp(72px, 8vw, 124px); }
-  .projects { position: relative; padding-block: clamp(80px, 10vw, 150px) clamp(96px, 13vw, 200px); }
-  .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(48px, 7vw, 120px); }
-  .picks p { margin-top: 10px; max-width: 32em; }
-  .all-projects { margin-top: 56px; }
-  .plate-ground.all { min-height: 100svh; padding-top: clamp(120px, 12vw, 170px); }
+  .all-head { padding-top: clamp(130px, 13vw, 190px); }
+  .all-head .lead { margin-top: 22px; color: var(--muted); }
   .index-foot { margin-top: 48px; }
   .work-text > * + * { margin-top: 18px; max-width: 34em; }
   .work-text .lead { margin-top: 30px; max-width: 24em; }
@@ -189,22 +186,39 @@
   .filters button { min-height: 44px; min-width: 32px; text-align: left; color: var(--muted); font-size: 20px; text-underline-offset: .3em; }
   .filters button[aria-checked=true] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
   .index li { display: grid; grid-template-columns: 5fr 7fr; gap: 8px 40px; padding-block: 20px 18px; border-top: 1px solid var(--line); }
-  .index h1 { font-weight: 700; }
-  .index h2, .picks h3 { font-stretch: 78%; font-weight: 700; font-size: clamp(30px, 3.1vw, 46px); line-height: 1; }
-  .index h2 a, .picks h3 a { display: inline-flex; align-items: center; gap: 10px; transition: color .15s; }
-  .index h2 svg, .picks h3 svg { width: .62em; height: .62em; color: var(--muted); transition: transform .2s cubic-bezier(.23,1,.32,1); }
+  .index h3 { font-stretch: 78%; font-weight: 700; font-size: clamp(30px, 3.1vw, 46px); line-height: 1; }
+  .index h3 a { display: inline-flex; align-items: center; gap: 10px; transition: color .15s; }
+  .index h3 svg { width: .62em; height: .62em; color: var(--muted); transition: transform .2s cubic-bezier(.23,1,.32,1); }
   .index li > div { max-width: 40em; }
   .index li img { margin-top: 10px; width: 100%; background: #fff; }
   .index li button { min-height: 44px; }
 
-  /* ---- record ---- */
-  .record { padding-bottom: clamp(96px, 13vw, 200px); }
-  .record-part { display: grid; grid-template-columns: 5fr 7fr; gap: 12px 40px; margin-top: clamp(48px, 6vw, 88px); }
-  .record h3 { font-stretch: 78%; font-weight: 700; font-size: clamp(30px, 3.1vw, 46px); line-height: 1; }
-  .record li + li, .record dl > div + div { margin-top: 16px; }
-  #certificates li > span { display: block; color: var(--muted); font-size: 17px; }
-  .record ol li, .record dl > div { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; }
-  .record time, .record dt { color: var(--muted); }
+  /* ---- experience: the heading stays while its rows pass ---- */
+  .exp { position: relative; display: grid; grid-template-columns: 6fr 7fr; gap: 32px clamp(40px, 6vw, 96px); align-items: start; padding-top: clamp(96px, 11vw, 170px); }
+  .exp > h2 { position: sticky; top: 112px; }
+  .exp .anchor { scroll-margin-top: 0; }
+  .exp li + li { margin-top: clamp(44px, 4.6vw, 68px); }
+  .exp h3 { font-stretch: 78%; font-weight: 700; font-size: clamp(32px, 3.3vw, 50px); line-height: 1; }
+  .exp-when { color: var(--muted); margin-bottom: 8px; }
+  .exp li > .lead { margin-top: 10px; }
+  .exp li > p:not(.lead):not(.exp-when) { margin-top: 8px; max-width: 34em; }
+  .exp li .link { display: inline-block; margin-top: 6px; padding-block: 9px; }
+  .door { display: block; margin-top: clamp(96px, 11vw, 170px); background: #ffc58a; color: #221304; }
+  .door .page { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: clamp(26px, 3.4vw, 50px); }
+  .door b { font-stretch: 76%; font-weight: 700; font-size: clamp(38px, 6.4vw, 98px); line-height: .92; }
+  .door svg { flex-shrink: 0; width: clamp(34px, 5vw, 76px); height: auto; transition: transform .25s cubic-bezier(.23,1,.32,1); }
+  .door:focus-visible { outline: 3px solid var(--ink); outline-offset: -8px; }
+
+  /* ---- certificates ---- */
+  .certs { position: relative; }
+  .certs .anchor { scroll-margin-top: 96px; }
+  .certs ul { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 6vw, 96px); margin-top: clamp(40px, 5vw, 72px); }
+  .certs h3 { font-size: clamp(22px, 1.9vw, 27px); line-height: 1.25; font-weight: 600; }
+  .certs li p { margin-top: 6px; color: var(--muted); }
+  .tools { display: grid; grid-template-columns: 6fr 7fr; gap: 24px clamp(40px, 6vw, 96px); padding-block: clamp(80px, 9vw, 130px) clamp(96px, 13vw, 200px); }
+  .tools div { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; }
+  .tools div + div { margin-top: 14px; }
+  .tools dt { color: var(--muted); }
 
   /* ---- contact ---- */
   .contact { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; position: relative; background: #000; color: #f4f7fb; overflow: hidden; }
@@ -225,8 +239,9 @@
     .link:hover { text-decoration-thickness: 2px; }
     .nav-links a:hover { color: var(--hot); }
     .solid:not(:disabled):hover { opacity: .88; }
-    .filters button:hover, .index h2 a:hover, .picks h3 a:hover { color: var(--hot); }
-    .index h2 a:hover svg, .picks h3 a:hover svg { transform: translate(2px, -2px); }
+    .filters button:hover, .index h3 a:hover { color: var(--hot); }
+    .door:hover svg { transform: translateX(10px); }
+    .index h3 a:hover svg { transform: translate(2px, -2px); }
   }
 
   @media (max-width: 1020px) {
@@ -234,12 +249,13 @@
     .nav .nav-tools .nav-menu { display: grid; }
   }
   @media (max-width: 860px) {
-    .work, .fest, .ngis, .pest-text, .plates, .quantum, .index li, .record-part { grid-template-columns: minmax(0, 1fr); }
+    .work, .fest, .ngis, .pest-text, .plates, .quantum, .index li, .exp, .certs ul, .tools { grid-template-columns: minmax(0, 1fr); }
     .hero-text { padding-top: 116px; }
     .hero-links { gap: 8px 18px; }
     .hero-links .solid { padding-inline: 16px; }
-    .picks { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-    .record ol li, .record dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .exp > h2 { position: static; }
+    .certs ul { gap: 28px; }
+    .tools div { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .bell { grid-template-columns: minmax(0, 1fr); justify-items: start; }
     .bell dl { width: 100%; }
     .leaf { height: 66svh; }

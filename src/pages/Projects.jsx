@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { slug } from '../components/Palette.jsx';
+import JobDesk from '../sections/JobDesk.jsx';
+import Research from '../sections/Research.jsx';
 import { projects, kinds } from '../data/profile.js';
+
+const more = projects.filter((p) => !p.above);
 
 const pictures = new Set(__PICTURES__);
 const has = (p, id) => id === 'all' || p.kinds.includes(id);
@@ -28,14 +32,12 @@ function Filters({ kind, onPick }) {
 
 function Row({ p }) {
   const [open, setOpen] = useState(false);
-  const name = p.above
-    ? <Link to={`/portfolio${p.above}`}>{p.name}<span className="sr-only">, read the full story</span><ArrowRight aria-hidden="true" /></Link>
-    : p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}<ArrowUpRight aria-hidden="true" /></a> : p.name;
+  const name = p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}<ArrowUpRight aria-hidden="true" /></a> : p.name;
   return (
     <li id={`work-${slug(p.name)}`}>
-      <h2>{name}</h2>
+      <h3>{name}</h3>
       <div>
-        <p>{p.above ? p.tagline : p.text}</p>
+        <p>{p.text}</p>
         <p className="small">{[p.stack.join(', '), p.team].filter(Boolean).join('. ')}</p>
         {p.image && pictures.has(p.image.file) && (
           <>
@@ -48,22 +50,32 @@ function Row({ p }) {
   );
 }
 
-// Every project on its own page, at /projects.
+// Everything built, on one page: four told in full with something to try, then the rest as a list.
 export default function ProjectsPage() {
   const [kind, setKind] = useState('all');
   const { hash, key } = useLocation();
   // A search result or link can point at a project the filter is hiding.
   useEffect(() => {
-    if (projects.some((p) => hash === `#work-${slug(p.name)}`)) setKind('all');
+    if (more.some((p) => hash === `#work-${slug(p.name)}`)) setKind('all');
   }, [hash, key]);
-  const shown = projects.filter((p) => has(p, kind));
+  const shown = more.filter((p) => has(p, kind));
   return (
-    <section aria-labelledby="all-h" className="page index">
-      <h1 id="all-h" className="title">Everything I’ve built</h1>
-      <Filters kind={kind} onPick={setKind} />
-      <p className="sr-only" aria-live="polite">{shown.length} projects shown</p>
-      <ul>{shown.map((p) => <Row key={p.name} p={p} />)}</ul>
-      <p className="links index-foot"><Link className="link" to="/portfolio">Back to the main page</Link><Link className="link" to="/portfolio#contact">Write to me</Link></p>
-    </section>
+    <>
+      <header className="page all-head">
+        <h1 className="title">Projects</h1>
+        <p className="lead">{projects.length} things I’ve built. The first four have something to try.</p>
+      </header>
+      <JobDesk />
+      <Research />
+      <div className="plate-ground">
+        <section aria-labelledby="more-h" className="page index">
+          <h2 id="more-h" className="title">More projects</h2>
+          <Filters kind={kind} onPick={setKind} />
+          <p className="sr-only" aria-live="polite">{shown.length} projects shown</p>
+          <ul>{shown.map((p) => <Row key={p.name} p={p} />)}</ul>
+          <p className="links index-foot"><Link className="link" to="/portfolio">Back to the main page</Link><Link className="link" to="/portfolio#contact">Write to me</Link></p>
+        </section>
+      </div>
+    </>
   );
 }
