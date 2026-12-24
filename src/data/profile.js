@@ -15,12 +15,12 @@ export const profile = {
   line: 'I build websites and apps, teach small machines to see, and run student events.',
   intro: 'CSE student at SRM University AP. My work runs from WebGL and full stack web apps to TinyML, computer vision and quantum research.',
   // Three facts on the first screen.
-  facts: ['Patent filed for TinyML pest detection, 2025', 'Student Executive Lead, Qiskit Fall Fest 2026', 'Oracle Certified Java SE 17 Developer'],
+  facts: ['Patent application published on pest detection, 2026', 'Student Executive Lead, Qiskit Fall Fest 2026', 'Oracle Certified Java SE 17 Developer'],
   portrait: { file: 'portrait.jpg', note: 'Portrait for the contact section, 4:5' },
   stats: [
     { value: '1021', label: 'AP EAPCET state rank' },
     { value: '6', label: 'certifications' },
-    { value: '1', label: 'patent filed' },
+    { value: '1', label: 'patent application published' },
   ],
 };
 
@@ -47,10 +47,11 @@ export const skills = [
 // Milestones, newest first.
 export const posts = [
   { date: '2026', kind: 'Leadership', text: 'Led Amaravati’s first IBM Quantum Qiskit Fall Fest as Student Executive Lead, part of IBM Quantum’s global student event series.' },
+  { date: 'Sep 2026', kind: 'Patent', text: 'Patent application no. 202641108206 published on 18 September 2026: Embedded System and Method for Offline Multi-Class Agricultural Pest Detection.' },
   { date: 'Jul 2026', kind: 'Organising', text: 'Student organiser for NGIS 2026, a 5-day national workshop on Next Generation Intelligent Systems: 72 participants from 25 institutions. Ran logistics, branding and volunteers.' },
   { date: '2026', kind: 'Certification', text: 'Oracle Certified Professional: Java SE 17 Developer.', link: { label: 'Verify on Oracle', href: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=60D721FE65E8F50B8D0ADDB7BC490249B40AF680A7784170C266582BB4A00DED' } },
   { date: 'Aug 2025', kind: 'Research', text: 'Started a research internship on Automatic Number Plate Recognition: a computer vision system that reads plates from traffic video for automated e-challan enforcement.' },
-  { date: 'Jul 2025', kind: 'Patent', text: 'Finished my summer research internship on pest detection with TinyML. Led the invention disclosure and IP process under faculty supervision, and the patent is filed.' },
+  { date: 'Jul 2025', kind: 'Research', text: 'Finished my summer research internship on pest detection with TinyML. Led the invention disclosure and IP process under faculty supervision.' },
   { date: '2025', kind: 'Hackathon', text: 'Took part in the Amaravati Quantum Valley Hackathon 2025.' },
   { date: '2023', kind: 'Milestone', text: 'AP EAPCET 2023: state rank 1021 out of 3 lakh+ candidates. Started B.Tech in Computer Science at SRM University AP.' },
 ];
@@ -132,18 +133,24 @@ export const eventPhotos = [
   { file: 'ngis-work.jpg', note: 'Akash at work during NGIS 2026' },
 ];
 
-// The patented pest detector, drawn as a pipeline in the Research section.
+// The pest detector, drawn as a pipeline in the Research section.
 export const pipeline = [
   { step: 'Camera', detail: 'OV7675 image sensor' },
   { step: 'Classifier', detail: 'TinyML model on an Arduino Nano 33 BLE' },
   { step: 'Alert', detail: 'Pest found, no internet needed' },
 ];
 
+// Shown under the pest detector in the Research section.
+export const patent = {
+  title: 'Embedded System and Method for Offline Multi-Class Agricultural Pest Detection',
+  number: '202641108206', published: '18 September 2026',
+};
+
 export const research = [
   { title: 'Pest detection using TinyML', role: 'Summer Research Intern', when: 'May to Jul 2025', where: 'SRM University AP',
     points: ['Low-power TinyML image classifiers on an Arduino Nano 33 BLE for real-time, offline pest detection.',
              'Integrated the OV7675 camera and IoT sensors into an edge-inference prototype for smart farming.',
-             'Led the invention disclosure and IP process under faculty supervision; patent filed.'],
+             'Led the invention disclosure and IP process under faculty supervision.'],
     tags: ['TinyML', 'Edge AI', 'Arduino'] },
   { title: 'Automatic Number Plate Recognition', role: 'Research Intern', when: 'Aug 2025 to now', where: 'SRM University AP',
     points: ['Computer vision system that reads number plates from traffic video for automated e-challan enforcement.'],

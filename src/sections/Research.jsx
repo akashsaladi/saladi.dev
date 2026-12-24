@@ -3,11 +3,11 @@ import { Camera, Cpu, BellRing } from 'lucide-react';
 import ImageSlot from '../components/ImageSlot.jsx';
 import { slug } from '../components/Palette.jsx';
 import { Section, Heading } from './common.jsx';
-import { research, pipeline } from '../data/profile.js';
+import { research, pipeline, patent } from '../data/profile.js';
 
 const ICONS = [Camera, Cpu, BellRing];
 
-// The patented pest detector as a small live diagram: camera, model, alert, with pulses
+// The pest detector as a small live diagram: camera, model, alert, with pulses
 // running along the links. Pulses rest when motion is reduced.
 function Pipeline() {
   return (
@@ -48,8 +48,12 @@ export default function Research() {
         <article id={`research-${slug(lead.title)}`} className="scroll-mt-24 lg:col-span-7">
           <p className="font-mono text-[12px] text-muted">{lead.when} · {lead.where}</p>
           <h3 className="mt-2 font-display text-[clamp(26px,2.8vw,38px)] font-extrabold leading-tight tracking-tight">{lead.title}</h3>
-          <p className="mt-1 text-[15px] font-semibold text-hot">{lead.role} · patent filed</p>
+          <p className="mt-1 text-[15px] font-semibold text-hot">{lead.role}</p>
           <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-muted">{lead.points[0]} {lead.points[2]}</p>
+          <div className="mt-5 max-w-[56ch] border-l-2 border-hot pl-4">
+            <p className="text-[16px] font-semibold leading-snug">{patent.title}</p>
+            <p className="mt-1.5 font-mono text-[12px] leading-relaxed text-muted">Patent application no. {patent.number} · Published {patent.published}</p>
+          </div>
           <div className="mt-6"><Pipeline /></div>
           <ImageSlot file="tinyml-prototype.jpg" note="The Arduino pest-detection prototype, 16:9" alt="The pest detection prototype" ratio="16 / 9" className="mt-5 border border-line" />
         </article>
