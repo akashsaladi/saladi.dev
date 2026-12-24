@@ -58,14 +58,14 @@ export const posts = [
 
 // The two big panels right after the intro. The picture for each one is in sections/Highlights.jsx.
 export const highlights = [
-  { id: 'work-job-desk', name: 'Job Desk', role: 'A Windows app I made for a careful job search',
+  { id: 'work-job-desk', name: 'Job Desk', role: 'A desktop app I made for a careful job search',
     text: 'It puts the open source career-ops engine behind a normal desktop app, so finding, checking and applying to jobs takes a few clicks instead of terminal commands.',
     points: ['Scores how well each job fits and tracks it from saved to closed.',
              'Makes a resume for every job, with a LaTeX editor and live preview built in.',
              'Fills in the application form, then stops. You always press Submit yourself.'],
     stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'],
-    caption: 'Drag the glass over the logo. The app is a 35 MB installer, and its code is private for now.',
-    links: [{ label: 'The career-ops engine', href: 'https://github.com/santifer/career-ops' }] },
+    caption: 'Drag the glass over the logo. It runs on Windows, Mac and Linux, with an Android companion app.',
+    links: [{ label: 'Code and downloads', href: 'https://github.com/akashsaladi/JobDesk' }, { label: 'The career-ops engine', href: 'https://github.com/santifer/career-ops' }] },
   { id: 'fall-fest', name: 'Qiskit Fall Fest 2026', role: 'Student Executive Lead and co-organiser',
     text: 'SRM University AP ran the fest as an IBM Quantum Partner Plus Host, part of IBM Quantum’s global series of student-led quantum events.',
     points: ['Organised with faculty and a student team at SRM University AP.',
