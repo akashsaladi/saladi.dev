@@ -34,6 +34,7 @@ export default function Research() {
           <div>
             <p className="lead">{pest.role}</p>
             <p>{pest.text}</p>
+            <p><b>{pest.patent.title}</b><br />Patent application no. {pest.patent.number}, published {pest.patent.published}.</p>
           </div>
         </div>
         <Photo file="tinyml-prototype.jpg" note="The Arduino pest detection prototype" className="page" />

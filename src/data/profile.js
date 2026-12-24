@@ -34,7 +34,7 @@ export const experience = [
   { title: 'Research Intern', where: 'Number plate recognition, SRM University AP', when: 'August 2025 to now',
     text: 'Reading number plates from traffic video for automated e-challans.', to: '/projects#research-automatic-number-plate-recognition' },
   { title: 'Summer Research Intern', where: 'Pest detection with TinyML, SRM University AP', when: 'May to July 2025',
-    text: 'I led the invention disclosure and IP process under faculty supervision, and the patent is filed.', to: '/projects#research-pest-detection-using-tinyml' },
+    text: 'I led the invention disclosure and IP process under faculty supervision. The patent application is published.', to: '/projects#research-pest-detection-using-tinyml' },
   { title: 'Undergraduate Researcher', where: 'Quantum anomaly detection, UROP team project', when: 'SRM University AP',
     to: '/projects#research-quantum-anomaly-detection' },
   { title: 'Hackathon', where: 'Quantum Valley Hackathon 2025', when: '2025' },
@@ -114,6 +114,7 @@ export const pest = {
   headline: 'Teaching a chip to spot pests',
   role: 'Summer Research Intern, May to July 2025',
   text: 'A tiny OV7675 camera looks at a leaf. A TinyML model on an Arduino Nano 33 BLE decides what it sees, right there in the field. If it finds a pest it raises the alert, with no internet needed.',
+  patent: { title: 'Embedded System and Method for Offline Multi-Class Agricultural Pest Detection', number: '202641108206', published: '18 September 2026' },
 };
 export const plates = {
   name: 'Reading number plates', role: 'Research Intern, August 2025 to now', href: GH + '/ANPR',
@@ -130,7 +131,7 @@ export const research = [
   { title: 'Pest detection using TinyML', role: 'Summer Research Intern', when: 'May to Jul 2025', where: 'SRM University AP',
     points: ['Low-power TinyML image classifiers on an Arduino Nano 33 BLE for real-time, offline pest detection.',
              'Integrated the OV7675 camera and IoT sensors into an edge-inference prototype for smart farming.',
-             'Led the invention disclosure and IP process under faculty supervision; patent filed.'],
+             'Led the invention disclosure and IP process under faculty supervision; patent application published.'],
     tags: ['TinyML', 'Edge AI', 'Arduino'] },
   { title: 'Automatic Number Plate Recognition', role: 'Research Intern', when: 'Aug 2025 to now', where: 'SRM University AP',
     points: ['Computer vision system that reads number plates from traffic video for automated e-challan enforcement.'],
