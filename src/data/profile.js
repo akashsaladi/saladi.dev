@@ -43,7 +43,7 @@ export const experience = [
 // The first story on the projects page.
 export const jobDesk = {
   name: 'Job Desk', role: 'It fills in the application, then stops. You always press Submit yourself.',
-  text: 'A Windows app I made that finds jobs, scores how well each one fits and tracks it from saved to closed. It makes a resume for every job, with a LaTeX editor and live preview built in.',
+  text: 'A desktop app I made that finds jobs, scores how well each one fits and tracks it from saved to closed. It makes a resume for every job, with a LaTeX editor and live preview built in.',
   stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'],
   engine: 'https://github.com/santifer/career-ops',
 };
@@ -62,7 +62,7 @@ const GH = 'https://github.com/akashsaladi';
 // `above` marks projects told in full at the top of the projects page; the list below leaves them out.
 // `href` is left out when the code is not linked. Facts come from each project's README.
 export const projects = [
-  { name: 'Job Desk', kinds: ['tools', 'ai'], tagline: 'A Windows app for a careful job search', stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'], above: '#work-job-desk' },
+  { name: 'Job Desk', kinds: ['tools', 'ai'], tagline: 'A desktop app for a careful job search', stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'], above: '#work-job-desk' },
   { name: 'Pest detector', kinds: ['ai'], tagline: 'Finds pests on a chip, with no internet', stack: ['TinyML', 'Arduino'], above: '#research-pest-detection-using-tinyml' },
   { name: 'Unibuddy', kinds: ['web', 'ai'], tagline: 'Attendance dashboard for SRM AP students', stack: ['React', 'TypeScript', 'Node.js', 'FastAPI', 'PyTorch'],
     text: 'Live attendance, class status and schedule analytics. A React front end, an Express API and a separate Python service that runs a PyTorch model.',
