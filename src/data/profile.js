@@ -7,7 +7,6 @@ export const profile = {
   handle: 'akashsaladi',
   role: 'B.Tech CSE student · SRM University AP',
   bio: 'I build things that see and think on small hardware: computer vision, TinyML and quantum machine learning, plus the web apps around them.',
-  location: 'Amaravati, India',
   site: 'saladi.dev',
   email: 'akash@saladi.dev',
   joined: 'Started B.Tech in 2023',
@@ -32,12 +31,12 @@ export const skills = [
 
 // Milestones, newest first.
 export const posts = [
-  { date: '2026', kind: 'Leadership', text: 'Led Amaravati’s first Qiskit Fall Fest.' },
+  { date: '2026', kind: 'Leadership', text: 'Led Qiskit Fall Fest 2026 at SRM University AP.' },
   { date: 'Jul 2026', kind: 'Organising', text: 'Helped organise the NGIS 2026 national workshop.' },
   { date: '2026', kind: 'Certification', text: 'Oracle Certified Professional: Java SE 17 Developer.', link: { label: 'Verify on Oracle', href: 'https://catalog-education.oracle.com/pls/certview/sharebadge?id=60D721FE65E8F50B8D0ADDB7BC490249B40AF680A7784170C266582BB4A00DED' } },
   { date: 'Aug 2025', kind: 'Research', text: 'Started a research internship on number plate recognition.' },
   { date: 'Jul 2025', kind: 'Patent', text: 'Finished my internship on pest detection with TinyML. The patent is filed.' },
-  { date: '2025', kind: 'Hackathon', text: 'Took part in the Amaravati Quantum Valley Hackathon 2025.' },
+  { date: '2025', kind: 'Hackathon', text: 'Took part in the Quantum Valley Hackathon 2025.' },
   { date: '2023', kind: 'Milestone', text: 'AP EAPCET 2023: state rank 1021 out of 3 lakh+ candidates. Started B.Tech in Computer Science at SRM University AP.' },
 ];
 
@@ -93,7 +92,7 @@ export const projects = [
 // Events I helped run. Photos show up once the files are in public/images/.
 export const events = [
   { id: 'qiskit-fall-fest', name: 'Qiskit Fall Fest 2026', when: 'SRM University AP, October 2026', role: 'I was its Student Executive Lead and a co-organiser',
-    headline: 'I led Amaravati’s first Qiskit Fall Fest',
+    headline: 'I led Qiskit Fall Fest 2026',
     text: 'The university hosted it as an IBM Quantum Partner Plus Host, in IBM Quantum’s global series of student-led events.',
     links: [{ label: 'Event site', href: 'https://www.qffsrmap2026.com' },
             { label: 'SRM AP announcement', href: 'https://www.srmap.edu.in/news/srm-university-ap-hosts-srmap-qiskit-fall-fest-2026-as-exclusive-ibm-quantum-partner-plus-host-in-amaravati/' },
@@ -151,7 +150,7 @@ export const certifications = [
     href: 'https://www.credly.com/badges/2e063292-fadc-46a3-8f32-69a664c71c38/public_url', cta: 'Verify on Credly' },
   { title: 'Prompt Design in Vertex AI', issuer: 'Google Cloud', year: '2026', mono: 'Vertex AI', tone: 'google',
     href: 'https://www.credly.com/badges/be9c84f6-bc3a-46bc-9558-e5d3c7a4d918/public_url', cta: 'Verify on Credly' },
-  { title: 'Quantum Fundamentals Program', issuer: 'WISER · Qubitech · Amaravati Quantum Valley', year: '2026',
+  { title: 'Quantum Fundamentals Program', issuer: 'WISER · Qubitech', year: '2026',
     thumb: '/certifications/thumbs/wiser-quantum-fundamentals.jpg', note: '4-week program, 1 academic credit. ID BF93C5F0.',
     href: '/certifications/wiser-quantum-fundamentals.jpg', cta: 'View certificate' },
   { title: 'Hands-on Workshop: Quantum Qubit Design using Keysight QuantumPro', issuer: 'Infinipoint Technologies · SRM University AP', year: '2026',

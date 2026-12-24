@@ -31,7 +31,7 @@ export default function Hero({ from }) {
         <svg viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 128C170 150 330 146 520 112C700 80 850 44 1010 40C1170 36 1300 74 1440 62V200H0Z" /></svg>
         <div className="page">
           <div className="hero-shutter">
-            <label htmlFor="shutter">Akash means sky. This is the one over Amaravati now, with the shutter open for <output htmlFor="shutter">{say(hours)}</output>.</label>
+            <label htmlFor="shutter">Akash means sky. This is the real one over my campus now, with the shutter open for <output htmlFor="shutter">{say(hours)}</output>.</label>
             <input id="shutter" type="range" min="0" max="12" step="1" value={hours} aria-label="Hours the camera shutter stays open" aria-valuetext={say(hours)} onChange={(e) => setHours(+e.target.value)} />
           </div>
         </div>

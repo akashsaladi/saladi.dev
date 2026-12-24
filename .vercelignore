@@ -1,2 +1,3 @@
 # Only the site itself goes live; the design-reference video stays local.
 *.mp4
+!public/images/space/*.mp4

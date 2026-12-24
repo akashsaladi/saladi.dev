@@ -70,7 +70,7 @@ The top bar is the one piece of liquid glass, because things really pass beneath
 
 - The shutter opens once, 1.8 seconds, then nothing on the canvas moves until you use the slider.
 - The form, the circuit and the plate reader each play once when they come on screen, then wait for a click.
-- The Space Spiral is a 217 KB video that plays only while visible.
+- The Space Spiral is a full HD recording of the original scene (4 MB, less on phones). It loads when you get near and plays only while visible.
 - With reduced motion everything shows its finished state and the video stays a still picture.
 
 ## The sky, exactly

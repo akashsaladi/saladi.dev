@@ -3,3 +3,4 @@
 *.mp4
 node_modules
 dist
+!public/images/space/*.mp4

@@ -36,7 +36,7 @@ export default function Contact() {
         <Photo file={profile.portrait.file} note={`${profile.name}, portrait`} className="contact-photo" />
       </div>
       <footer className="page contact-foot">
-        <p>You’ve been here {whole === 1 ? 'about a minute' : `about ${whole} minutes`}. In that time the sky over Amaravati turned {(min * DEG_PER_MIN).toFixed(1)}°.</p>
+        <p>You’ve been here {whole === 1 ? 'about a minute' : `about ${whole} minutes`}. In that time the sky turned {(min * DEG_PER_MIN).toFixed(1)}°.</p>
         <p>© {new Date().getFullYear()} {profile.fullName}</p>
       </footer>
     </section>
