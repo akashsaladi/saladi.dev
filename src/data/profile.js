@@ -31,7 +31,7 @@ export const skills = [
 
 // Roles on the main page, newest first. The work itself is told on the projects page.
 export const experience = [
-  { title: 'Research Intern', where: 'Number plate recognition, SRM University AP', when: 'August 2025 to now',
+  { title: 'Interdisciplinary Project (IDP)', where: 'Number plate recognition, SRM University AP', when: 'August 2025 to now',
     text: 'Reading number plates from traffic video for automated e-challans.', to: '/projects#research-automatic-number-plate-recognition' },
   { title: 'Summer Research Intern', where: 'Pest detection with TinyML, SRM University AP', when: 'May to July 2025',
     text: 'I led the invention disclosure and IP process under faculty supervision. The patent application is published.', to: '/projects#research-pest-detection-using-tinyml' },
@@ -117,8 +117,8 @@ export const pest = {
   patent: { title: 'Embedded System and Method for Offline Multi-Class Agricultural Pest Detection', number: '202641108206', published: '18 September 2026' },
 };
 export const plates = {
-  name: 'Reading number plates', role: 'Research Intern, August 2025 to now', href: GH + '/ANPR',
-  text: 'A computer vision system that reads plates from traffic video for automated e-challans. It picks the sharpest frames, finds the plate with YOLO, reads it with OCR and logs the result to a CSV file.',
+  name: 'Reading number plates', role: 'Interdisciplinary Project (IDP), August 2025 to now', href: GH + '/ANPR',
+  text: 'A computer vision system that reads plates from traffic video for automated e-challans. It picks the sharpest frames, finds vehicles with YOLO, reads the plate text with OCR and logs the result to a CSV file.',
 };
 export const quantum = {
   name: 'Quantum helped. Classical still won.', role: 'Undergraduate research team project (UROP)',
@@ -133,7 +133,7 @@ export const research = [
              'Integrated the OV7675 camera and IoT sensors into an edge-inference prototype for smart farming.',
              'Led the invention disclosure and IP process under faculty supervision; patent application published.'],
     tags: ['TinyML', 'Edge AI', 'Arduino'] },
-  { title: 'Automatic Number Plate Recognition', role: 'Research Intern', when: 'Aug 2025 to now', where: 'SRM University AP',
+  { title: 'Automatic Number Plate Recognition', role: 'Interdisciplinary Project (IDP)', when: 'Aug 2025 to now', where: 'SRM University AP',
     points: ['Computer vision system that reads number plates from traffic video for automated e-challan enforcement.'],
     tags: ['Computer vision', 'OpenCV'] },
   { title: 'Quantum anomaly detection', role: 'Undergraduate Research (UROP)', when: null, where: 'SRM University AP',
