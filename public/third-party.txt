@@ -1,6 +1,6 @@
 This site includes the following work by others.
 
-== Space Spiral, from backdrops.fun (github.com/palakonweb/backdrops-fun) ==
+== Space Tidal and Space Spiral, from backdrops.fun (github.com/palakonweb/backdrops-fun) ==
 MIT License
 
 Copyright (c) 2026 Palak Sharma

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { ArrowUp, ArrowUpRight } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { slug } from '../components/Palette.jsx';
 import { projects, kinds } from '../data/profile.js';
 
@@ -28,14 +28,15 @@ function Filters({ kind, onPick }) {
 
 function Row({ p }) {
   const [open, setOpen] = useState(false);
-  const Icon = p.above ? ArrowUp : ArrowUpRight, link = p.above ? { href: p.above } : p.href ? { href: p.href, target: '_blank', rel: 'noopener noreferrer' } : null;
+  const name = p.above
+    ? <Link to={`/portfolio${p.above}`}>{p.name}<span className="sr-only">, read the full story</span><ArrowRight aria-hidden="true" /></Link>
+    : p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}<ArrowUpRight aria-hidden="true" /></a> : p.name;
   return (
-    // Projects told above keep their search address up there.
-    <li id={p.above ? undefined : `work-${slug(p.name)}`}>
-      <h3>{link ? <a {...link}>{p.name}{p.above && <span className="sr-only">, further up this page</span>}<Icon aria-hidden="true" /></a> : p.name}</h3>
+    <li id={`work-${slug(p.name)}`}>
+      <h2>{name}</h2>
       <div>
         <p>{p.above ? p.tagline : p.text}</p>
-        {!p.above && <p className="small">{[p.stack.join(', '), p.team].filter(Boolean).join('. ')}</p>}
+        <p className="small">{[p.stack.join(', '), p.team].filter(Boolean).join('. ')}</p>
         {p.image && pictures.has(p.image.file) && (
           <>
             <button type="button" className="link small" aria-expanded={open} onClick={() => setOpen((o) => !o)}>{open ? 'Hide' : 'Show'} {p.image.what}</button>
@@ -47,20 +48,22 @@ function Row({ p }) {
   );
 }
 
-export default function Index() {
+// Every project on its own page, at /projects.
+export default function ProjectsPage() {
   const [kind, setKind] = useState('all');
   const { hash, key } = useLocation();
   // A search result or link can point at a project the filter is hiding.
   useEffect(() => {
-    if (hash === '#projects' || projects.some((p) => hash === `#work-${slug(p.name)}`)) setKind('all');
+    if (projects.some((p) => hash === `#work-${slug(p.name)}`)) setKind('all');
   }, [hash, key]);
   const shown = projects.filter((p) => has(p, kind));
   return (
-    <section id="projects" aria-labelledby="projects-h" className="page index">
-      <h2 id="projects-h" className="title">Everything I’ve built</h2>
+    <section aria-labelledby="all-h" className="page index">
+      <h1 id="all-h" className="title">Everything I’ve built</h1>
       <Filters kind={kind} onPick={setKind} />
       <p className="sr-only" aria-live="polite">{shown.length} projects shown</p>
       <ul>{shown.map((p) => <Row key={p.name} p={p} />)}</ul>
+      <p className="links index-foot"><Link className="link" to="/portfolio">Back to the main page</Link><Link className="link" to="/portfolio#contact">Write to me</Link></p>
     </section>
   );
 }

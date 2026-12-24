@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import SpaceSpiral from '../components/SpaceSpiral.jsx';
+import SpaceScene from '../components/SpaceScene.jsx';
 import Photo from '../components/Photo.jsx';
 import { useMail } from '../components/MailMenu.jsx';
 import { profile, socials } from '../data/profile.js';
@@ -24,7 +24,7 @@ export default function Contact() {
   const whole = Math.max(1, Math.round(min));
   return (
     <section ref={box} id="contact" aria-labelledby="contact-h" className="contact">
-      <SpaceSpiral />
+      <SpaceScene name="spiral" />
       <div className="page contact-in">
         <h2 id="contact-h" className="title">Write to me</h2>
         <a className="contact-mail" href={`mailto:${profile.email}`}>{profile.email}</a>

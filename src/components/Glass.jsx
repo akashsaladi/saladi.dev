@@ -121,12 +121,15 @@ export function TravellingLens({ active, className = '' }) {
   }, [active, reduce, squash]);
 
   return (
-    <motion.span ref={ref} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10"
-      style={{ opacity: box ? 1 : 0 }} initial={false} animate={box || undefined}
-      transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}>
-      <motion.span className="absolute inset-0" animate={squash}>
-        <Glass bezel={13} depth={9} blur={0} className={`glass-lens ${className}`} />
-      </motion.span>
-    </motion.span>
+    <span ref={ref} aria-hidden="true" className="contents">
+      {box && (
+        <motion.span className="pointer-events-none absolute left-0 top-0 z-10" initial={box} animate={box}
+          transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}>
+          <motion.span className="absolute inset-0" animate={squash}>
+            <Glass bezel={13} depth={9} blur={0} className={`glass-lens ${className}`} />
+          </motion.span>
+        </motion.span>
+      )}
+    </span>
   );
 }

@@ -47,7 +47,7 @@ export default function Palette({ open, onClose }) {
     const tab = (href) => () => window.open(href, '_blank', 'noopener');
     return [
       { id: 'p-top', group: 'Sections', label: 'Home', hint: 'Top of the page', icon: Home, run: go('top'), keys: 'start hero' },
-      { id: 'p-projects', group: 'Sections', label: 'Projects', hint: 'Everything I’ve built', icon: FolderGit2, run: go('projects'), keys: 'work code index' },
+      { id: 'p-projects', group: 'Sections', label: 'Projects', hint: 'Everything I’ve built', icon: FolderGit2, run: () => nav('/projects'), keys: 'work code index' },
       { id: 'p-research', group: 'Sections', label: 'Research', hint: 'Pests, plates, quantum', icon: FlaskConical, run: go('research'), keys: 'papers internship patent' },
       { id: 'p-events', group: 'Sections', label: 'Events', hint: 'Fall Fest and NGIS', icon: CalendarClock, run: go('events'), keys: 'qiskit fall fest ngis workshop leadership organiser' },
       { id: 'p-milestones', group: 'Sections', label: 'Milestones', hint: '2023 to now', icon: CalendarClock, run: go('milestones'), keys: 'timeline posts history' },
@@ -59,7 +59,7 @@ export default function Palette({ open, onClose }) {
         run: () => navigator.clipboard?.writeText(profile.email) },
       { id: 'a-theme', group: 'Actions', label: isLight ? 'Switch to dark mode' : 'Switch to light mode', hint: 'Theme', icon: SunMoon, run: () => toggle(), keys: 'theme dark light mode' },
       ...socials.map((s) => ({ id: `s-${s.label}`, group: 'Social', label: s.label, hint: s.handle, icon: AtSign, run: tab(s.href), keys: s.label === 'X' ? 'twitter' : '', ext: true })),
-      ...projects.map((p) => ({ id: `pr-${p.name}`, group: 'Projects', label: p.name, hint: p.tagline, icon: Hash, run: go(`work-${slug(p.name)}`), keys: p.stack.join(' '), deep: true })),
+      ...projects.map((p) => ({ id: `pr-${p.name}`, group: 'Projects', label: p.name, hint: p.tagline, icon: Hash, run: p.above ? go(p.above.slice(1)) : () => nav(`/projects#work-${slug(p.name)}`), keys: p.stack.join(' '), deep: true })),
       ...research.map((r) => ({ id: `r-${r.title}`, group: 'Research', label: r.title, hint: r.role, icon: Hash, run: go(`research-${slug(r.title)}`), keys: r.tags.join(' '), deep: true })),
       ...certifications.map((c) => ({ id: `ce-${c.title}`, group: 'Certificates', label: c.title, hint: c.issuer, icon: Award, run: go(`cert-${slug(c.title)}`), keys: c.year, deep: true })),
       ...posts.map((p) => ({ id: `po-${p.kind}-${p.date}`, group: 'Milestones', label: p.text.length > 64 ? `${p.text.slice(0, 62)}…` : p.text, hint: `${p.kind} · ${p.date}`, icon: Hash, run: go(`milestone-${slug(p.kind + ' ' + p.date)}`), keys: p.text, deep: true })),

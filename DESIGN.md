@@ -4,7 +4,7 @@ This covers `/portfolio`. The front page (`/`) has its own look and is not descr
 
 ## The idea
 
-Akash means sky. The page opens on the real sky over Amaravati, with someone on a hill photographing it, and ends with one small person under a galaxy. Between the two, the work stays on the ground: each piece is told once, with something you can try that shows what it really does.
+Akash means sky. The page opens and closes with one small person under a sky full of stars. Between the two, the work stays on the ground: each piece is told once, with something you can try that shows what it really does.
 
 Everything else follows from three rules:
 
@@ -29,13 +29,13 @@ Everything else follows from three rules:
 
 ## Order of the page
 
-Sky and name, Job Desk, events, research, all projects, the record (certificates, milestones, education, tools), contact.
+Hello, projects (Job Desk in full, four more), events, research, the record (certificates, milestones, education, tools), contact. All twelve projects live on their own page at `/projects`.
 
 ## The first screen
 
-Name, one sentence and a button at the top, sky behind all of it, hill and photographer at the bottom. The star trails fade out behind the text and turn around a point to its right.
+A plain hello, one sentence with the three things he does in bold, a button, then one living picture (Space Tidal). The words come first and are centred; nothing sits below the picture except a short caption.
 
-An earlier version stood the name on the horizon, huge, with the text and links below it. It looked like a website footer, so it went. Keep the name at the top.
+Two earlier versions went: a huge name on the horizon, which looked like a footer, and star trails with a photographer on a hill, which Akash didn't like. The calm, personal tone is inspired by palakonweb.in.
 
 ## Colour
 
@@ -47,7 +47,7 @@ Colour belongs to the content, so each part owns its ground.
 | Accent | `#ffc58a`, a warm star | `#a5480f` |
 | Events | blue `#1549c4` in both themes | |
 | Pest detector | leaf green, drawn | |
-| Project list and record | pale plate `#e6ecef` | dark plate `#10202e` |
+| Projects page and record | pale plate `#e6ecef` | dark plate `#10202e` |
 | Contact | black, Space Spiral, in both themes | |
 
 Daylight is not an inverted page. It is the same photo as a glass negative: dark stars on a pale plate, the way observatories kept them.
@@ -68,14 +68,10 @@ The top bar is the one piece of liquid glass, because things really pass beneath
 
 ## Motion
 
-- The shutter opens once, 1.8 seconds, then nothing on the canvas moves until you use the slider.
 - The form, the circuit and the plate reader each play once when they come on screen, then wait for a click.
-- The Space Spiral is a full HD recording of the original scene (4 MB, less on phones). It loads when you get near and plays only while visible.
+- Space Tidal and Space Spiral are full HD recordings of the original scenes (3 to 4 MB, less on phones). They load when you get near and play only while visible.
+- In daylight Space Tidal is shown as its own negative.
 - With reduced motion everything shows its finished state and the video stays a still picture.
-
-## The sky, exactly
-
-`src/lib/sky.js` places 4,637 catalogue stars for latitude 16.46 N, longitude 80.51 E at the moment the page opened, looking north. In a stereographic projection each star's daily path is a true circle, so one trail is one arc. Phones and slower machines draw the brighter stars only.
 
 ## Words
 
@@ -83,4 +79,4 @@ First person, plain, no dashes, no claims without a source in `src/data/profile.
 
 ## Credits
 
-Space Spiral is by Palak Sharma, from backdrops.fun (MIT). Star positions are from d3-celestial (BSD 3-Clause). Notices are in `public/third-party.txt`.
+Space Tidal and Space Spiral are by Palak Sharma, from backdrops.fun (MIT). Star positions on the 404 page are from d3-celestial (BSD 3-Clause). Notices are in `public/third-party.txt`.

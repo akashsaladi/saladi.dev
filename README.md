@@ -44,11 +44,10 @@ This branch (`showcase`) keeps the live front page as it is and puts a full port
 
 What's on the portfolio:
 
-- **The sky:** the real stars over Amaravati at the moment you open the page, drawn as star trails above a photographer on a hill. A slider sets how long the shutter stays open.
-- **Job Desk:** an example form that fills itself in, then stops before the tick box and Submit.
+- **Hello:** who Akash is in one sentence, over the Space Tidal backdrop.
+- **Projects:** Job Desk with an example form that fills itself in and stops before Submit, then four more. `/projects` lists all twelve with filters.
 - **Events:** Qiskit Fall Fest 2026 with a two-qubit circuit that runs, and NGIS 2026.
 - **Research:** a leaf where you find the pest the way a tiny camera would, a number plate reader, and the quantum result next to the classical one.
-- **Everything I've built:** all twelve projects in one list with filters.
 - **On the record:** certificates with links to verify, milestones, education and tools.
 - **Contact:** email, resume and profiles under the Space Spiral backdrop.
 - **Top bar:** one piece of liquid glass with the sections, search (`Ctrl K` or `/`) and the theme switch.
@@ -72,9 +71,9 @@ flowchart LR
 ```
 
 1. **Content:** `profile.js` holds every fact, link and picture name. Sections only read from it.
-2. **Sky:** `src/lib/sky.js` places 4,637 catalogue stars for Amaravati's latitude and longitude at the current moment. In the projection it uses, a star's daily path is a true circle, so each trail is a single arc.
+2. **Backdrops:** Space Tidal and Space Spiral play as recorded video, only while they are on screen. The 404 page draws the real night sky from a star list (`src/lib/sky.js`).
 3. **Glass:** `src/components/Glass.jsx` draws a small lens picture and hands it to an SVG filter that bends the page behind the element. Only Chromium browsers can do that, so Safari and Firefox show frosted glass of the same shape.
-4. **Addresses:** `/projects`, `/research`, `/events`, `/certifications` and `/contact` open the portfolio at that section, anything else shows the 404 page, and `/resume` still opens the PDF.
+4. **Addresses:** `/projects` is its own page. `/research`, `/events`, `/certifications` and `/contact` open the portfolio at that section, anything else shows the 404 page, and `/resume` still opens the PDF.
 5. **Build:** Vite builds both pages into `dist/`. Framer Motion, which runs the animations, loads in its own chunk.
 
 ---
@@ -152,10 +151,10 @@ saladi.dev/
     ├── data/stars.js      ← star positions
     ├── lib/               ← the sky, themes
     ├── App.jsx            ← the page, search, email menu, old-address jumps
-    ├── sections/          ← hero, work, events, research, index, record, contact
+    ├── sections/          ← hero, projects, events, research, record, contact
     ├── components/        ← sky, demos, glass, top bar, search, email menu
     │   └── rewamp/        ← theme switch adapted from Rewamp-UI
-    └── pages/NotFound.jsx ← the 404 page
+    └── pages/             ← all projects, the 404 page
 ```
 
 ---
@@ -193,7 +192,7 @@ saladi.dev/
 ## Acknowledgements
 
 - [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch
-- [backdrops.fun](https://github.com/palakonweb/backdrops-fun) by Palak Sharma for the Space Spiral backdrop (MIT)
+- [backdrops.fun](https://github.com/palakonweb/backdrops-fun) by Palak Sharma for the Space Tidal and Space Spiral backdrops (MIT)
 - [d3-celestial](https://github.com/ofrohn/d3-celestial) for the star positions (BSD 3-Clause)
 - [liquid-glass](https://github.com/bilalgursen/liquid-glass) for the look of the glass (the code here is its own, much smaller version)
 - Design references: sites collected on [motionsites.ai](https://motionsites.ai/) and [bestdesignsonx.com](https://bestdesignsonx.com/)

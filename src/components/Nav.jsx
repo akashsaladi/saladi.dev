@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import Glass, { TravellingLens } from './Glass.jsx';
 import GlassOrbToggle from './rewamp/GlassOrbToggle.jsx';
 import { useTheme } from '../lib/theme.js';
 
 export const SECTIONS = [
-  { id: 'work', label: 'Job Desk' },
+  { id: 'projects', label: 'Projects' },
   { id: 'events', label: 'Events' },
   { id: 'research', label: 'Research' },
-  { id: 'projects', label: 'Projects' },
   { id: 'record', label: 'Record' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -23,10 +23,11 @@ function useActive() {
   return active;
 }
 
-export default function Nav({ onSearch }) {
-  const active = useActive(), { isLight, toggle } = useTheme(), menu = useRef(null);
+export default function Nav({ onSearch, page }) {
+  const seen = useActive(), active = page || seen;
+  const { isLight, toggle } = useTheme(), menu = useRef(null);
   const links = SECTIONS.map((s) => (
-    <a key={s.id} href={`#${s.id}`} data-lens={active === s.id ? 'on' : undefined} aria-current={active === s.id ? 'true' : undefined} onClick={() => menu.current?.hidePopover?.()}>{s.label}</a>
+    <Link key={s.id} to={`/portfolio#${s.id}`} data-lens={active === s.id ? 'on' : undefined} aria-current={active === s.id ? 'true' : undefined} onClick={() => menu.current?.hidePopover?.()}>{s.label}</Link>
   ));
   return (
     // One bar of liquid glass: the stars, the leaf and the lists bend as they pass under it.
