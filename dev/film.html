@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>film test</title>
+<!-- One chapter on its own, for building and stills. /dev/film.html?scene=field&t=0.5 draws one
+     frame and sets window.done. Leave out t to play it: the page scrolls through the chapter. -->
+<style>html,body{margin:0;background:#000}canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}</style>
+<canvas></canvas>
+<script type="module">
+import { createFilm } from '/src/film/engine.js';
+import { CHAPTERS } from '/src/film/chapters.js';
+const q = new URLSearchParams(location.search), i = CHAPTERS.findIndex((c) => c.id === (q.get('scene') || 'clouds'));
+const film = createFilm(document.querySelector('canvas'), { quality: q.get('q') || 'high', onEvent: (...a) => console.log('event', JSON.stringify(a)),
+  read: () => ({ index: i, t: Math.min(1, scrollY / (document.documentElement.scrollHeight - innerHeight || 1)) }) });
+window.film = film; window.at = (t, time) => film.still(i, t, time);
+window.act = (n, d) => film.act(CHAPTERS[i].id, n, d);
+if (q.has('t')) film.still(i, +q.get('t'), +(q.get('time') || 6)).then(() => { window.done = true; });
+else { document.body.style.height = '400vh'; film.start(); }
+</script>
