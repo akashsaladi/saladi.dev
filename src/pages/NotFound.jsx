@@ -12,7 +12,7 @@ export default function NotFound({ onSearch }) {
     <main id="main" className="lost sky">
       <Sky from={FROM} turn={0} />
       <div className="page">
-        <h1 className="title">Nothing here</h1>
+        <h1 className="lost-h">Nothing here</h1>
         <p>This page doesn’t exist, or it moved when the site was rebuilt.</p>
         <p className="links"><Link to="/portfolio" className="link">Go to the portfolio</Link><button type="button" className="link" onClick={onSearch}>Search</button></p>
       </div>

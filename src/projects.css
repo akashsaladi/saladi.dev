@@ -1,0 +1,13 @@
+@layer components {
+  .all { width: min(1360px, 100% - clamp(40px, 8vw, 128px)); margin-inline: auto; padding: clamp(120px, 19svh, 190px) 0 90px; }
+  .all header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; margin-bottom: 44px; } .all h1 { font-size: clamp(48px, 8.6vw, 136px); line-height: .92; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0 22px; } .filters button { min-height: 44px; color: var(--muted); border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; } .filters button[aria-checked=true] { color: var(--ink); font-weight: 640; border-color: var(--hot); }
+  .all li { border-top: 1px solid var(--line); scroll-margin-top: 96px; } .all li:last-child { border-bottom: 1px solid var(--line); }
+  .all h2 { letter-spacing: 0; } .all h2 button { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 6px 30px; padding: 17px 0 19px; text-align: left; }
+  .all .name { font-size: clamp(29px, 4.1vw, 62px); line-height: 1.04; transition: transform .5s var(--out), color .25s, font-variation-settings .5s; } .all .tag { font-stretch: 100%; font-weight: 420; font-size: 18px; color: var(--muted); text-align: right; }
+  @media (hover: hover) { .all li:not([data-open]) button:hover .name { transform: translateX(16px); color: var(--hot); } } .all li[data-open] .name { color: var(--hot); }
+  .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--out); } .fold > div { overflow: hidden; min-height: 0; } [data-open] .fold { grid-template-rows: 1fr; }
+  .told { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding: 6px 0 44px; } .mini { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border-radius: 6px; } .told-text { font-size: 20px; text-wrap: pretty; } .told-text .fine { margin: 14px 0 18px; color: var(--muted); opacity: 1; } .shot { margin-top: 18px; border-radius: 6px; }
+  .all-foot { margin-top: 56px; }
+  @media (max-width: 760px) { .all h2 button { flex-direction: column; } .all .tag { text-align: left; } .told { grid-template-columns: 1fr; } .told-text { font-size: 18px; } }
+}
