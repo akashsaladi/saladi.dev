@@ -37,24 +37,24 @@
 
 ## Overview
 
-This branch (`showcase`) keeps the live front page as it is and puts a full portfolio behind it. There are two pages:
+The live front page stays as it is, with a full portfolio behind it:
 
-- **Front door (`/`):** the original page, a column of cards bent by a hand-written WebGL lens. It gains one thing, a liquid glass **Enter portfolio** button. The glass is drawn in the same shader, so it bends the cards moving behind it. On click it grows until it fills the screen and the portfolio opens.
-- **Portfolio (`/portfolio`):** a React page with everything else.
+- **Front door (`/`):** a column of cards bent by a hand-written WebGL lens, with a liquid glass **Enter portfolio** button that grows until the portfolio opens.
+- **Portfolio (`/portfolio`):** one day under one sky, filmed in a single take. Scrolling moves the camera through six real-time 3D places.
+- **All projects (`/projects`):** every project by name, each with a small moving drawing of what it does.
 
-What's on the portfolio:
+The places in the film, and what you can do in each:
 
-- **Hello:** who Akash is in one sentence, over the Space Tidal backdrop.
-- **Experience and education:** roles and studies, newest first, with links to the work.
-- **Events:** Qiskit Fall Fest 2026 with a two-qubit circuit that runs, and NGIS 2026.
-- **Projects (`/projects`):** its own page. Job Desk with a form that stops before Submit, a leaf where you find the pest the way a tiny camera would, a number plate reader and the quantum result, then eight more with filters.
-- **Certificates:** each with a link to verify, and the tools he uses.
-- **Contact:** email, resume and profiles under the Space Spiral backdrop.
-- **Top bar:** one piece of liquid glass with the sections, search (`Ctrl K` or `/`) and the theme switch.
+- **Above the clouds at dawn:** hello.
+- **A cotton leaf in the morning:** the pest detector looks for a bug.
+- **A traffic signal at midday:** the plate reader picks out a car and reads its plate.
+- **A desk on a terrace at golden hour:** Job Desk fills in a form, then waits for you to press Submit.
+- **A quantum computer on an evening stage:** Qiskit Fall Fest 2026 and the quantum research, with a two-qubit circuit to run.
+- **The night sky:** experience, education, certificates, tools and contact, under real stars.
 
-Everything written on the portfolio lives in one file, `src/data/profile.js`. The facts come from `public/resume.pdf` and each project's own README.
+Everything written on the site lives in one file, `src/data/profile.js`. The facts come from `public/resume.pdf` and each project's own README.
 
-> **Bottom line:** the page works in night and daylight themes, on phones and desktops. The photos are still missing, and their spots stay closed until the files in `IMAGES.md` are added.
+> **Bottom line:** works on phones and desktops, and shows still pictures instead of the film when motion is turned off. It needs a fair graphics chip to look its best, so slower machines get a softer picture. Photos of events are still missing, and their spots stay closed until the files in `IMAGES.md` are added.
 
 ---
 
@@ -64,17 +64,17 @@ Everything written on the portfolio lives in one file, `src/data/profile.js`. Th
 flowchart LR
     H["index.html: front door, WebGL"] -- "Enter portfolio" --> D["portfolio/index.html: React page"]
     A["src/data/profile.js"] --> D
-    C["Sky, demos, glass"] --> D
+    C["src/film: engine, sky, six scenes (three.js)"] --> D
     H --> E["Vite build to dist/"]
     D --> E
     E --> F["Vercel"]
 ```
 
 1. **Content:** `profile.js` holds every fact, link and picture name. Sections only read from it.
-2. **Backdrops:** Space Tidal and Space Spiral play as recorded video, only while they are on screen. The 404 page draws the real night sky from a star list (`src/lib/sky.js`).
+2. **Film:** `src/film/engine.js` turns the scroll position into a moment in a chapter, draws it with three.js and hides each change of place in the sky. All light comes from the hour (`src/film/sky.js`). `/dev/film.html?scene=field` shows one chapter alone while working on it.
 3. **Glass:** `src/components/Glass.jsx` draws a small lens picture and hands it to an SVG filter that bends the page behind the element. Only Chromium browsers can do that, so Safari and Firefox show frosted glass of the same shape.
-4. **Addresses:** `/projects` is its own page and `/research` opens it at the research. `/events`, `/certifications` and `/contact` open the portfolio at that section, anything else shows the 404 page, and `/resume` still opens the PDF.
-5. **Build:** Vite builds both pages into `dist/`. Framer Motion, which runs the animations, loads in its own chunk.
+4. **Addresses:** `/projects` is its own page. `/research`, `/events`, `/certifications` and `/contact` open the portfolio at that section, anything else shows the 404 page, and `/resume` still opens the PDF.
+5. **Build:** Vite builds both pages into `dist/`. The film's code loads after the words are on screen.
 
 ---
 
@@ -118,7 +118,7 @@ The npm scripts call `node node_modules/vite/bin/vite.js` directly instead of `v
 | `npm run build` | Builds the site into `dist/` |
 | `npm run preview` | Serves the built `dist/` to check it before deploying |
 
-**Changing content:** edit `src/data/profile.js`. Milestones are listed newest first.
+**Changing content:** edit `src/data/profile.js`. Roles are listed newest first.
 
 ---
 
@@ -144,15 +144,16 @@ saladi.dev/
 │   ├── palette.js         ← search on the front door
 │   ├── mail-picker.js     ← email menu on the front door
 │   ├── certifications/    ← certificate files and thumbnails
-│   ├── third-party.txt    ← licences of the backdrop and the star list
-│   └── images/            ← your pictures go here, space/ holds the backdrop
+│   ├── third-party.txt    ← licences of three.js, the font and the star list
+│   └── images/            ← your pictures go here, film/ holds the still pictures
 └── src/
     ├── data/profile.js    ← all the content
     ├── data/stars.js      ← star positions
-    ├── lib/               ← the sky, themes
+    ├── film/              ← the 3D film: engine, sky, chapters and scenes
+    ├── lib/               ← 404 page sky, themes
     ├── App.jsx            ← the page, search, email menu, old-address jumps
-    ├── sections/          ← hero, experience, events, certificates, contact, and the project stories
-    ├── components/        ← sky, demos, glass, top bar, search, email menu
+    ├── sections/          ← the words of each chapter, and the credits at the end
+    ├── components/        ← glass, top bar, search, email menu, project drawings
     │   └── rewamp/        ← theme switch adapted from Rewamp-UI
     └── pages/             ← all projects, the 404 page
 ```
@@ -192,12 +193,12 @@ saladi.dev/
 ## Acknowledgements
 
 - [Rewamp-UI](https://github.com/palakonweb/Rewamp-UI) for the glass orb switch
-- [backdrops.fun](https://github.com/palakonweb/backdrops-fun) by Palak Sharma for the Space Tidal and Space Spiral backdrops (MIT)
+- [three.js](https://threejs.org/) for the 3D (MIT)
 - [d3-celestial](https://github.com/ofrohn/d3-celestial) for the star positions (BSD 3-Clause)
 - [liquid-glass](https://github.com/bilalgursen/liquid-glass) for the look of the glass (the code here is its own, much smaller version)
 - Design references: sites collected on [motionsites.ai](https://motionsites.ai/) and [bestdesignsonx.com](https://bestdesignsonx.com/)
 - [Lucide](https://lucide.dev/) icons
-- Fonts: Anek Telugu on the portfolio, and Bricolage Grotesque, Geist, Geist Mono and Instrument Serif on the front page, all from Google Fonts
+- Fonts: Mona Sans (SIL OFL 1.1) on the portfolio, and Bricolage Grotesque, Geist, Geist Mono and Instrument Serif on the front page
 
 ---
 

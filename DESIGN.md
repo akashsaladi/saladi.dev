@@ -1,85 +1,56 @@
-# Design of the portfolio page
+# Design of the portfolio
 
-This covers `/portfolio`. The front page (`/`) has its own look and is not described here.
+This covers `/portfolio` and `/projects`. The front page (`/`) has its own look and is not described here.
 
 ## The idea
 
-Akash means sky. The page opens and closes with one small person under a sky full of stars. Between the two, the work stays on the ground: each piece is told once, with something you can try that shows what it really does.
+Akash means sky. The portfolio is one day under one sky, filmed in a single take. You scroll, and the camera visits a real place for each project. Between places it looks up, the hour moves on, and it comes down somewhere else. That sky is the cut, so it never feels like a change of scene.
 
-Everything else follows from three rules:
+| Chapter | Hour | Place | Tells |
+|---|---|---|---|
+| `clouds` | 05:54 | Above the clouds at sunrise | Hello |
+| `field` | 07:12 | A cotton leaf, close up | Pest detector |
+| `road` | 10:30 | Cars waiting at a signal | Number plate reader |
+| `desk` | 15:48 | A desk on a terrace | Job Desk |
+| `quantum` | 18:06 | A quantum computer on an evening stage | Qiskit Fall Fest, quantum research |
+| `night` | 19:36 to 00:00 | Real stars over the clouds | About, certificates, contact |
 
-1. **The sky needs a reason.** It appears at the start and the end only. No stars behind the text in between.
-2. **A demo shows the work, not a trick.** Job Desk fills in a form and stops before Submit. The pest detector makes you find a pest. If a demo would fit any other project just as well, it goes.
-3. **Say it once.** Every project, role and event has one home.
+`/projects` is the index: every project by name, each with a small moving drawing. The four with a chapter link back to it and are not told again.
 
-## What was wrong before
+## Rules
 
-- Eight sections with the same heading at the same volume, so nothing led.
-- Seven unrelated effects competing to be the idea.
-- The Fall Fest was told four times and the number plate work three times, while the pest detector and the invoice maker were buried.
-- Black, one neon accent, italic serif and small mono labels: a look many generated sites share.
+1. **The place shows the work.** The detector really looks at a bug, Job Desk really stops at Submit. If a scene would fit another project just as well, it goes.
+2. **Say it once.** Every project, role and event has one home.
+3. **Words sit on the picture.** No cards or panels. A soft shade on the side of the words keeps them readable.
+4. **Light comes from the hour.** Every scene takes its sun, colours and haze from `src/film/sky.js`.
 
-## Directions tried
+## Type and colour
 
-| Direction | Idea | Why it won or lost |
-|---|---|---|
-| **Long exposure** (chosen) | The true star field as star trails | Personal, true to a place, and calm once it has drawn |
-| Small machine | The page as a tiny camera sees it | The best interaction, but it makes everything look like farm research. Kept for the pest detector |
-| The index | Every project in one huge list | Quick to scan, but nothing leads. Kept, at a calmer size, for the project list |
-
-## Two pages, nothing told twice
-
-- **Main page (`/portfolio`)** is about Akash: hello, experience, education, events, certificates, tools, contact. It has one wide link to the projects page and no project descriptions.
-- **Projects page (`/projects`)** is about the work: Job Desk, the pest detector, the number plate reader and the quantum result in full, each with something to try, then the other eight as a list with filters.
-
-If something new needs a place, ask which page it belongs to and put it only there.
-
-## The first screen
-
-A plain hello, one sentence with the three things he does in bold, a button, then one living picture (Space Tidal). The words come first and are centred; nothing sits below the picture except a short caption.
-
-Two earlier versions went: a huge name on the horizon, which looked like a footer, and star trails with a photographer on a hill, which Akash didn't like. The calm, personal tone is inspired by palakonweb.in.
-
-## Colour
-
-Colour belongs to the content, so each part owns its ground.
-
-| Part | Night | Daylight |
-|---|---|---|
-| Ground and text | `#080d18`, `#edf1f7` | `#eef2f4`, `#10202e` |
-| Accent | `#ffc58a`, a warm star | `#a5480f` |
-| Events | blue `#1549c4` in both themes | |
-| Pest detector | leaf green, drawn | |
-| Certificates and the project list | pale plate `#e6ecef` | dark plate `#10202e` |
-| Contact | black, Space Spiral, in both themes | |
-
-Daylight is not an inverted page. It is the same photo as a glass negative: dark stars on a pale plate, the way observatories kept them.
-
-## Type
-
-One family, **Anek Telugu**. It sets Telugu and Latin and has a width axis, so headings are the condensed cut (75 to 78%) and text is the normal width. No second family, no italics for effect, no small capitals above headings. Text is 19px, never below 16px except for the scores under the plate.
-
-## Shape and layout
-
-- Square corners. The top bar and the round controls are the only rounded things.
-- No cards. Things are grouped by space, and lines appear only in the project list.
-- Neighbouring sections never share a layout: form on the right, circuit across the whole width, leaf edge to edge, plate on the left.
+One family, **Mona Sans**, which has a width axis. Titles are wide (118%) and medium weight, like film titles. Text is normal width, 18px. The film is always lit by its own hour. The theme switch changes the projects page only: night blue `#0a0f1c`, or warm paper `#f1e9e1`.
 
 ## Glass
 
-The top bar is the one piece of liquid glass, because things really pass beneath it. It bends once for all colours, which costs a third of the usual three passes. Touch screens get a plain tint, and browsers without backdrop filters get frosted glass.
+The bar and the buttons in the film are liquid glass, because there is always something moving behind them. The sun (later the moon) rides along the top edge of the bar and shows how far the day has gone.
 
-## Motion
+## Adding or changing a chapter
 
-- The form, the circuit and the plate reader each play once when they come on screen, then wait for a click.
-- Space Tidal and Space Spiral are full HD recordings of the original scenes (3 to 4 MB, less on phones). They load when you get near and play only while visible.
-- In daylight Space Tidal is shown as its own negative.
-- With reduced motion everything shows its finished state and the video stays a still picture.
+A scene is one file in `src/film/scenes/`, listed in `src/film/chapters.js`. It returns `scene`, `camera`, `update({ t, hour, time, ... })`, `dispose()` and, if it can do something, `act(name)`. `t` runs from 0 to 1. The engine tilts the camera to and from the sky in the first and last 13%, moves the picture clear of the words, and handles loading, glow and film grain. Work on one chapter alone at `/dev/film.html?scene=field`, or freeze a moment with `&t=0.5`.
 
-## Words
+Everything is made in code. There are no downloaded models or textures.
 
-First person, plain, no dashes, no claims without a source in `src/data/profile.js`. Demos say when they are drawings or examples.
+## Speed and fallbacks
+
+- The words load first, then the film. Each place is built while you pause, or when you get near it.
+- Resolution follows the machine. If that is not enough, the glow and the lens in the bar go too.
+- Phones get fewer leaves, cars and lights.
+- With reduced motion, data saver or no WebGL 2, every chapter is a still picture (`public/images/film/`) with the same words beside it.
+
+## Tried before
+
+- A huge name on the horizon. It looked like a footer.
+- Star trails with a photographer on a hill. Akash didn't like it.
+- A calm page over a space video, with separate demos. Good, but not special enough, and the home page repeated the projects page.
 
 ## Credits
 
-Space Tidal and Space Spiral are by Palak Sharma, from backdrops.fun (MIT). Star positions on the 404 page are from d3-celestial (BSD 3-Clause). Notices are in `public/third-party.txt`.
+Star positions are from d3-celestial (BSD 3-Clause). The glass follows bilalgursen/liquid-glass (MIT) and the theme switch is from Rewamp UI. Notices are in `public/third-party.txt`.
