@@ -367,7 +367,7 @@
         text(c, 'ఆ', W / 2, H * .6, tel(s), S.ink, 'center', 'middle');
         mono(c, 'TELUGU · N°02', W / 2, H * .91, W * .032, S.sub);
     } },
-    { cap: 'Akash, which means “sky”', draw(c, W, H, S) {
+    { cap: 'Akash', draw(c, W, H, S) {
         body(c, W, H, S);
         c.fillStyle = S.star;
         [[.3, .16, 1], [.62, .12, .7], [.74, .26, 1.2], [.42, .3, .6], [.24, .4, .8], [.68, .42, .6]].forEach(([x, y, r]) => {
@@ -375,7 +375,6 @@
         mono(c, 'FIRST NAME · N°03', W / 2, H * .5, W * .03, S.sub);
         const s = fit(c, 'Akash', disp, W * .78, W * .32);
         text(c, 'Akash', W / 2, H * .66, disp(s), S.ink);
-        text(c, 'means “sky”', W / 2, H * .8, serif(W * .09), S.accent);
     } },
     { cap: 'Saladi', draw(c, W, H, S) {
         body(c, W, H, S);
