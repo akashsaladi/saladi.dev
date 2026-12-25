@@ -30,7 +30,7 @@ export function foliage(crowns, { seed = 4, colours = ['#3d6b2a', '#4f8233', '#2
   };
   const mesh = new THREE.InstancedMesh(geo, mat, total), tint = new THREE.Color(); let i = 0;
   for (const c of crowns) for (let k = 0; k < c.n; k++, i++) {
-    v.set(r() - 0.5, r() - 0.5, r() - 0.5).normalize(); const d = 0.55 + 0.45 * Math.sqrt(r());
+    v.set(r() - 0.5, r() - 0.5, r() - 0.5).normalize(); const d = 0.3 + 0.7 * Math.sqrt(r());
     o.position.set(c.at[0] + v.x * d * c.size[0], c.at[1] + v.y * d * c.size[1], c.at[2] + v.z * d * c.size[2]); o.rotation.set(r() * 6.3, r() * 6.3, r() * 6.3); o.scale.setScalar((c.card || card) * (0.7 + r() * 0.6)); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix);
     v.y += 0.35; v.normalize().toArray(out, i * 3); mesh.setColorAt(i, tint.setScalar(0.55 + 0.45 * d * (0.6 + 0.4 * (v.y * 0.5 + 0.5)) + r() * 0.12));
   }
