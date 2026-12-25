@@ -15,34 +15,65 @@ export function createFilm(canvas, { read, quality = 'high', onEvent = () => {},
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true;
-  const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: quality === 'high' ? 4 : 2 });
+  const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 2 });
   const composer = new EffectComposer(renderer, target), blank = new THREE.Scene(), eye = new THREE.PerspectiveCamera(40, 1, 0.05, 2000);
   const pass = new RenderPass(blank, eye), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.35, 0.6, 0.9);
-  composer.addPass(pass); composer.addPass(bloom); composer.addPass(new OutputPass());
+  const out = new OutputPass(), look = { grain: { value: 0 }, vignette: { value: 0.1 } };
+  // Film grain (which also hides banding in the sky) and a slight fall-off to the corners.
+  Object.assign(out.material.uniforms, look);
+  const end = out.material.fragmentShader.lastIndexOf('}');
+  out.material.fragmentShader = `${out.material.fragmentShader.slice(0, end).replace('void main()', `uniform float grain, vignette;
+float speck(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+void main()`)}
+  vec2 away = vUv - .5; gl_FragColor.rgb *= 1. - vignette * smoothstep(.12, .62, dot(away, away) * 1.6);
+  gl_FragColor.rgb += (speck(gl_FragCoord.xy + grain * 61.) - .5) * .022;
+}`;
+  const wide = bloom.setSize.bind(bloom); bloom.setSize = (x, y) => wide(x / 2, y / 2); // glow is soft, a quarter of the picture is plenty
+  composer.addPass(pass); composer.addPass(bloom); composer.addPass(out);
 
   const live = new Map(), pointer = { x: 0, y: 0, tx: 0, ty: 0 }, clock = { time: 0, last: 0 };
-  let w = 1, h = 1, raf = 0, shown = -1, smoothT = 0, dead = false, paused = false;
+  const small = new THREE.WebGLRenderTarget(64, 40, { type: THREE.HalfFloatType });
+  const keep = quality === 'high' ? 9 : 1; // how many chapters away a place stays in memory
+  let w = 1, h = 1, raf = 0, shown = -1, smoothT = 0, dead = false, paused = false, busy = false;
+  let scale = 1, slow = 0, fast = 0, avg = 16; // resolution follows the machine
 
   const get = (i) => {
     if (i < 0 || i >= chapters.length) return null;
     if (!live.has(i)) {
-      const slot = { ready: null }; live.set(i, slot);
+      const slot = { ready: null }; live.set(i, slot); busy = true;
       chapters[i].load().then((m) => m.default({ THREE, renderer, quality, chapter: chapters[i], emit: (name, data) => onEvent(chapters[i].id, name, data) }))
         .then(async (s) => {
           if (dead) { s.dispose?.(); return; }
           s.resize?.(w, h);
-          await renderer.compileAsync(s.scene, s.camera); // no hitch the first time it is shown
+          // Compile and upload now, for the kind of target it will really be drawn to, so there is
+          // no hitch the first time it is shown.
+          s.update({ t: 0.5, hour: lerp(chapters[i].from, chapters[i].to, 0.5), time: 0, dt: 0.016, pointer, aspect: w / h, tall: w / h < 0.9 });
+          renderer.setRenderTarget(small); const wait = renderer.compileAsync(s.scene, s.camera); renderer.setRenderTarget(null);
+          await wait; if (dead) { s.dispose?.(); return; }
+          renderer.setRenderTarget(small); renderer.render(s.scene, s.camera); renderer.setRenderTarget(null);
           slot.ready = s; onReady(chapters[i].id);
-        }).catch((e) => console.error('chapter', chapters[i].id, e));
+        }).catch((e) => console.error('chapter', chapters[i].id, e)).finally(() => { busy = false; });
     }
     return live.get(i).ready;
   };
 
+  function sizeTo() {
+    const dpr = Math.min(devicePixelRatio || 1, quality === 'high' ? 1.5 : 1.25) * scale;
+    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); composer.setPixelRatio(dpr); composer.setSize(w, h);
+  }
+
+  // Drop the resolution when frames run late, and bring it back slowly when there is room.
+  function pace(ms) {
+    if (ms > 100) return; // a tab switch or a loading stall, not a slow scene
+    avg = lerp(avg, ms, 0.08);
+    slow = avg > 21 ? slow + 1 : 0; fast = avg < 17.4 ? fast + 1 : 0;
+    if (slow > 24 && scale > 0.55) { scale = Math.max(0.55, scale * 0.85); slow = 0; avg = 17; sizeTo(); }
+    else if (fast > 420 && scale < 1) { scale = Math.min(1, scale * 1.1); fast = 0; sizeTo(); }
+  }
+
   function resize() {
     w = canvas.clientWidth || innerWidth; h = canvas.clientHeight || innerHeight;
-    const dpr = Math.min(devicePixelRatio || 1, quality === 'high' ? 1.5 : 1.25);
-    renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); composer.setPixelRatio(dpr); composer.setSize(w, h);
-    live.forEach((s) => s.ready?.resize?.(w, h));
+    sizeTo(); live.forEach((s) => s.ready?.resize?.(w, h));
   }
 
   // The scene moves its own camera; this takes it to and from the sky, and slides the picture
@@ -54,7 +85,7 @@ export function createFilm(canvas, { read, quality = 'high', onEvent = () => {},
     const dx = side === 'left' ? -0.17 : side === 'right' ? 0.17 : 0, dy = side === 'top' && c.side !== 'center' ? 0.2 : 0;
     cam.aspect = w / h;
     if (dx || dy) cam.setViewOffset(w, h, dx * w * hold, dy * h * hold, w, h); else cam.clearViewOffset();
-    cam.updateProjectionMatrix();
+    cam.updateProjectionMatrix(); return k;
   }
 
   const v = new THREE.Vector3();
@@ -71,24 +102,28 @@ export function createFilm(canvas, { read, quality = 'high', onEvent = () => {},
     const s = get(index); if (!s) return false;
     const c = chapters[index];
     s.update({ t, hour: lerp(c.from, c.to, t), time: clock.time, dt, pointer, aspect: w / h, tall: w / h < 0.9 });
-    frameCamera(s.camera, c, t);
+    const k = frameCamera(s.camera, c, t), b = s.bloom || {};
     s.scene.updateMatrixWorld(); s.camera.updateMatrixWorld();
     pass.scene = s.scene; pass.camera = s.camera;
-    bloom.enabled = quality === 'high'; Object.assign(bloom, { strength: 0.35, radius: 0.6, threshold: 0.9 }, s.bloom);
-    renderer.toneMappingExposure = s.exposure ?? 1;
+    bloom.enabled = quality === 'high'; // Every place agrees on these at the cut, so the sky never jumps.
+    bloom.strength = lerp(b.strength ?? 0.35, 0.35, k); bloom.radius = lerp(b.radius ?? 0.6, 0.6, k); bloom.threshold = lerp(b.threshold ?? 0.9, 0.9, k);
+    renderer.toneMappingExposure = lerp(s.exposure ?? 1, 1, k); look.grain.value = (clock.time * 24 | 0) % 97;
     composer.render(dt); placeAnchors(s, c.id); return true;
   }
 
   function tick(now) {
     raf = requestAnimationFrame(tick);
     if (paused) return;
-    const dt = Math.min(0.05, (now - clock.last) / 1000 || 0.016); clock.last = now; clock.time += dt;
+    const ms = now - clock.last, dt = Math.min(0.05, ms / 1000 || 0.016); clock.last = now; clock.time += dt;
     pointer.x = damp(pointer.x, pointer.tx, 4, dt); pointer.y = damp(pointer.y, pointer.ty, 4, dt);
     const { index, t } = read();
     if (index !== shown) { smoothT = t; shown = index; } else smoothT = damp(smoothT, t, 7, dt);
-    draw(index, clamp(smoothT), dt);
-    get(index + 1);
-    live.forEach((s, i) => { if (s.ready && Math.abs(i - index) > 1) { s.ready.dispose?.(); live.delete(i); } });
+    if (draw(index, clamp(smoothT), dt)) {
+      if (!busy) pace(ms);
+      // One place at a time in the background: the next, the one before, then the rest.
+      if (!busy) for (const i of [index + 1, index - 1, index + 2, index + 3, index - 2]) if (chapters[i] && !live.has(i) && Math.abs(i - index) <= keep) { get(i); break; }
+    }
+    live.forEach((s, i) => { if (s.ready && Math.abs(i - index) > keep) { s.ready.dispose?.(); live.delete(i); } });
   }
 
   const move = (e) => { pointer.tx = (e.clientX / innerWidth) * 2 - 1; pointer.ty = -(e.clientY / innerHeight) * 2 + 1; };
@@ -101,10 +136,10 @@ export function createFilm(canvas, { read, quality = 'high', onEvent = () => {},
     act(id, name, data) { return live.get(chapters.findIndex((c) => c.id === id))?.ready?.act?.(name, data); },
     // One frame at a fixed moment, for tests and stills. Resolves once it is drawn.
     async still(index, t, time = 6) { cancelAnimationFrame(raf); while (!get(index)) await new Promise((r) => setTimeout(r, 60)); clock.time = time; for (let i = 0; i < 3; i++) draw(index, t, 0.016); },
-    renderer,
+    renderer, get scale() { return scale; }, get ms() { return avg; },
     stop() {
       dead = true; cancelAnimationFrame(raf); removeEventListener('resize', resize); removeEventListener('pointermove', move); document.removeEventListener('visibilitychange', vis);
-      live.forEach((s) => s.ready?.dispose?.()); composer.dispose(); target.dispose(); renderer.dispose();
+      live.forEach((s) => s.ready?.dispose?.()); composer.dispose(); target.dispose(); small.dispose(); renderer.dispose();
     },
   };
 }

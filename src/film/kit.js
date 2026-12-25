@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const lerp = (a, b, t) => a + (b - a) * t;
@@ -50,3 +51,31 @@ export function disposeAll(root) {
     [].concat(o.material || []).forEach((m) => { Object.values(m).forEach((v) => v?.isTexture && v.dispose()); m.dispose(); });
   });
 }
+
+// Several shapes as one, each with its own colour: [[geometry, '#colour'], ...].
+export function merge(parts) {
+  const c = new THREE.Color();
+  return mergeGeometries(parts.map(([g, colour]) => {
+    const geo = g.index ? g.toNonIndexed() : g, n = geo.attributes.position.count, col = new Float32Array(n * 3);
+    c.set(colour); for (let i = 0; i < n; i++) col.set([c.r, c.g, c.b], i * 3);
+    for (const k of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(k)) geo.deleteAttribute(k);
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); return geo;
+  }));
+}
+
+export const tube = (points, r, seg = 24, sides = 7) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p))), seg, r, sides);
+
+// Four corners that close in on something. set(show 0..1, locked 0..1) and .size(w, h). Faces the camera.
+export function brackets(colour = '#fff', weight = 0.02) {
+  const u = { box: { value: new THREE.Vector2(1, 1) }, show: { value: 0 }, lock: { value: 0 }, tint: { value: new THREE.Color(colour) }, weight: { value: weight } };
+  const mat = new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
+    vertexShader: 'uniform vec2 box; uniform float show, lock; varying vec2 vP; void main(){ vec2 b = box * mix(1.7, 1., show) * mix(1.12, 1., lock); vP = position.xy * b; vec4 c = modelViewMatrix * vec4(0., 0., 0., 1.); c.xy += vP; gl_Position = projectionMatrix * c; vP = position.xy * b; }',
+    fragmentShader: `uniform vec2 box; uniform vec3 tint; uniform float show, lock, weight; varying vec2 vP;
+void main(){ vec2 b = box * mix(1.7, 1., show) * mix(1.12, 1., lock) * .5, d = b - abs(vP); float edge = min(d.x, d.y), far = max(d.x, d.y), len = min(b.x, b.y) * .42, aa = fwidth(edge);
+  float line = (1. - smoothstep(weight, weight + aa, edge)) * step(far, len); gl_FragColor = vec4(tint, line * smoothstep(0., .5, show)); }` });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat); mesh.frustumCulled = false; mesh.renderOrder = 50;
+  return { mesh, size(w, h) { u.box.value.set(w, h); return this; }, set(show, lock = 0) { u.show.value = show; u.lock.value = lock; mesh.visible = show > 0.01; } };
+}
+
+// A soft round grain, for dust, mist and lights far out of focus.
+export const softDot = () => canvasTexture(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, '#fff'); r.addColorStop(0.35, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
