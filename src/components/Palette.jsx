@@ -42,11 +42,10 @@ export default function Palette({ open, onClose }) {
   const lastFocus = useRef(null);
 
   const commands = useMemo(() => {
-    // The work is on /projects, everything else on /portfolio. The app scrolls to the id.
-    const go = (id) => () => nav({ pathname: /^(work|research)/.test(id) ? '/projects' : '/portfolio', hash: id });
+    const go = (id) => () => nav({ pathname: '/portfolio', hash: id });
     const tab = (href) => () => window.open(href, '_blank', 'noopener');
     return [
-      { id: 'p-top', group: 'Sections', label: 'Home', hint: 'Top of the page', icon: Home, run: go('top'), keys: 'start hero' },
+      { id: 'p-top', group: 'Sections', label: 'Hello', hint: 'Start of the film', icon: Home, run: go('top'), keys: 'start hero' },
       { id: 'p-projects', group: 'Sections', label: 'Projects', hint: 'Everything I’ve built', icon: FolderGit2, run: () => nav('/projects'), keys: 'work code index' },
       { id: 'p-research', group: 'Sections', label: 'Research', hint: 'Pests, plates, quantum', icon: FlaskConical, run: go('research'), keys: 'papers internship patent' },
       { id: 'p-events', group: 'Sections', label: 'Events', hint: 'Fall Fest and NGIS', icon: CalendarClock, run: go('events'), keys: 'qiskit fall fest ngis workshop leadership organiser' },
@@ -57,7 +56,7 @@ export default function Palette({ open, onClose }) {
       { id: 'c-email', group: 'Contact', label: 'Email me', hint: profile.email, icon: Mail, run: () => mail.open(null), keys: 'mail gmail contact hire' },
       { id: 'c-copy', group: 'Contact', label: 'Copy email address', hint: profile.email, icon: Copy, keys: 'clipboard',
         run: () => navigator.clipboard?.writeText(profile.email) },
-      { id: 'a-theme', group: 'Actions', label: isLight ? 'Switch to dark mode' : 'Switch to light mode', hint: 'Theme', icon: SunMoon, run: () => toggle(), keys: 'theme dark light mode' },
+      { id: 'a-theme', group: 'Actions', label: isLight ? 'Switch to dark mode' : 'Switch to light mode', hint: 'Theme', icon: SunMoon, run: () => toggle(), keys: 'theme dark light mode', hide: document.documentElement.hasAttribute('data-film') },
       ...socials.map((s) => ({ id: `s-${s.label}`, group: 'Social', label: s.label, hint: s.handle, icon: AtSign, run: tab(s.href), keys: s.label === 'X' ? 'twitter' : '', ext: true })),
       ...projects.map((p) => ({ id: `pr-${p.name}`, group: 'Projects', label: p.name, hint: p.tagline, icon: Hash, run: p.above ? go(p.above.slice(1)) : () => nav(`/projects#work-${slug(p.name)}`), keys: p.stack.join(' '), deep: true })),
       ...research.map((r) => ({ id: `r-${r.title}`, group: 'Research', label: r.title, hint: r.role, icon: Hash, run: go(`research-${slug(r.title)}`), keys: r.tags.join(' '), deep: true })),

@@ -27,9 +27,7 @@
   (() => { let t; try { t = localStorage.getItem('saladi-theme'); } catch (e) {}
     document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark'; })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..100,400..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/images/film/clouds.jpg">
 </head>
 <body>
 <div id="root"></div>

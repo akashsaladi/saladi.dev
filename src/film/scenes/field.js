@@ -172,7 +172,7 @@ export default async function create({ renderer, quality, emit }) {
   const mark = brackets('#ffffff', 0.035).size(3.1, 3.6); scene.add(mark.mesh);
   const anchors = { pest: new THREE.Vector3(), board: new THREE.Vector3() }, spot = new THREE.Vector3(), normalAt = new THREE.Vector3();
   const move = shot([
-    { at: 0.1, pos: [-15, -1, 17], look: [-2, 0.5, 0], fov: 34 }, { at: 0.3, pos: [-6.5, 1.8, 13], look: [0.2, 1.2, 0.5], fov: 32 }, { at: 0.5, pos: [-3.4, 5.2, 14.5], look: [3.6, 3.2, 4], fov: 35 },
+    { at: 0.1, pos: [-15, -1, 17], look: [-2, 0.5, 0], fov: 34 }, { at: 0.3, pos: [-5.6, 2.6, 15.5], look: [0.6, 1.2, 0.5], fov: 34 }, { at: 0.5, pos: [-3.4, 5.2, 14.5], look: [3.6, 3.2, 4], fov: 35 },
     { at: 0.7, pos: [11.5, 8, 19], look: [5, 3.4, 3], fov: 34 }, { at: 0.9, pos: [13, 9.6, 23], look: [4.2, 4, 0], fov: 35 },
   ]);
   let scanAt = -99, told = true, now = 0;
