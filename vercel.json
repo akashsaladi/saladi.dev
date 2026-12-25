@@ -3,7 +3,14 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/jobdesk", "destination": "/jobdesk/", "permanent": false },
+    { "source": "/JobDesk", "destination": "/jobdesk/", "permanent": false },
+    { "source": "/JobDesk/", "destination": "/jobdesk/", "permanent": false }
+  ],
   "rewrites": [
+    { "source": "/jobdesk/", "destination": "https://akashsaladi.github.io/JobDesk/" },
+    { "source": "/jobdesk/:path+", "destination": "https://akashsaladi.github.io/JobDesk/:path+" },
     { "source": "/resume", "destination": "/resume.pdf" },
     { "source": "/((?!assets/|images/|certifications/.+\\.|resume\\.pdf|favicon\\.svg|palette\\.js|mail-picker\\.js).+)", "destination": "/portfolio" }
   ],

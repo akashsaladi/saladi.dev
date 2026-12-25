@@ -17,6 +17,7 @@ The personal website of **Akash Saladi** (full name Harsha Siva Akash Saladi), a
 | `/` | `index.html` | Homepage: the card column. Full screen, no scrolling, no footer (by design). |
 | `/certifications` | `certifications/index.html` | Card grid of 5 certifications, with the shared footer. Smooth scrolling (Lenis 1.1.13 from unpkg, desktop only) and fade-up reveals on scroll. |
 | `/resume` | `resume.pdf` | One-page resume PDF (rewrite in `vercel.json`). |
+| `/jobdesk` | JobDesk repo, `gh-pages` branch | Job Desk download page. GitHub Pages hosts it and `vercel.json` shows it here. |
 | `/certifications/*.pdf`, `*.jpg` | `certifications/` | Original certificate files. `certifications/thumbs/` holds small preview images. |
 | `/favicon.svg` | `favicon.svg` | Telugu letter ఆ, dark on orange (the light-theme card). |
 | | `site-footer.js`, `site-footer.css` | Shared footer injected into any page with `<footer class="site-footer" data-site-footer></footer>`. Edit once, every page updates. Not used on the homepage. |
