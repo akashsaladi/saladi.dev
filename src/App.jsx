@@ -34,7 +34,10 @@ function useJump() {
       const el = document.getElementById(id);
       if (!el) { if (/^work-/.test(id) && path !== '/projects') nav(`/projects#${id}`, { replace: true }); return; }
       const clear = el.classList.contains('anchor') ? 0 : 110;
-      travel(Math.max(0, el.getBoundingClientRect().top + scrollY - clear), () => {
+      const goal = () => Math.max(0, Math.round(el.getBoundingClientRect().top + scrollY - clear)), first = goal();
+      travel(first, () => {
+        // Coming from the other page, pictures and fonts can still move things. Settle once if so.
+        setTimeout(() => { if (Math.abs(scrollY - first) < 4 && Math.abs(goal() - first) > 24) scrollTo({ top: goal(), behavior: 'instant' }); }, 700);
         // Keyboard and screen reader users carry on from here, not from the top.
         if (!el.matches('a, button, input')) el.tabIndex = -1;
         el.focus({ preventScroll: true });
