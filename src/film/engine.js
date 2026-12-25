@@ -14,7 +14,7 @@ const UP_FOV = 45;
 export function createFilm(canvas, { read, quality = 'high', onEvent = () => {}, onReady = () => {}, chapters = CHAPTERS } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false;
   const target = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 2 });
   const composer = new EffectComposer(renderer, target), blank = new THREE.Scene(), eye = new THREE.PerspectiveCamera(40, 1, 0.05, 2000);
   const pass = new RenderPass(blank, eye), bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.35, 0.6, 0.9);
@@ -35,7 +35,7 @@ void main()`)}
   const small = new THREE.WebGLRenderTarget(64, 40, { type: THREE.HalfFloatType });
   const keep = quality === 'high' ? 9 : 1; // how many chapters away a place stays in memory
   let w = 1, h = 1, raf = 0, shown = -1, smoothT = 0, dead = false, paused = false, busy = false;
-  let scale = 1, slow = 0, fast = 0, avg = 16; // resolution follows the machine
+  let frame = 0, lastDrawn = -1, scale = 1, slow = 0, fast = 0, avg = 16; // resolution follows the machine
 
   const get = (i) => {
     if (i < 0 || i >= chapters.length) return null;
@@ -50,7 +50,7 @@ void main()`)}
           s.update({ t: 0.5, hour: lerp(chapters[i].from, chapters[i].to, 0.5), time: 0, dt: 0.016, pointer, aspect: w / h, tall: w / h < 0.9 });
           renderer.setRenderTarget(small); const wait = renderer.compileAsync(s.scene, s.camera); renderer.setRenderTarget(null);
           await wait; if (dead) { s.dispose?.(); return; }
-          renderer.setRenderTarget(small); renderer.render(s.scene, s.camera); renderer.setRenderTarget(null);
+          renderer.shadowMap.needsUpdate = true; lastDrawn = -1; renderer.setRenderTarget(small); renderer.render(s.scene, s.camera); renderer.setRenderTarget(null);
           slot.ready = s; onReady(chapters[i].id);
         }).catch((e) => console.error('chapter', chapters[i].id, e)).finally(() => { busy = false; });
     }
@@ -108,6 +108,7 @@ void main()`)}
     bloom.enabled = quality === 'high'; // Every place agrees on these at the cut, so the sky never jumps.
     bloom.strength = lerp(b.strength ?? 0.35, 0.35, k); bloom.radius = lerp(b.radius ?? 0.6, 0.6, k); bloom.threshold = lerp(b.threshold ?? 0.9, 0.9, k);
     renderer.toneMappingExposure = lerp(s.exposure ?? 1, 1, k); look.grain.value = (clock.time * 24 | 0) % 97;
+    renderer.shadowMap.needsUpdate = lastDrawn !== index || ++frame % (s.shadowEvery || 2) === 0; lastDrawn = index;
     composer.render(dt); placeAnchors(s, c.id); return true;
   }
 
