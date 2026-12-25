@@ -49,6 +49,7 @@
   .nav { position: fixed; inset: 16px 16px auto; z-index: 40; width: min(1080px, calc(100% - 32px)); margin-inline: auto; display: flex; align-items: center; height: 56px; padding: 0 12px 0 26px; font-size: 16px; }
   .nav > *:not(.glass) { position: relative; }
   @media (pointer: coarse) { .glass-bar { background: rgba(18, 20, 34, .62); backdrop-filter: none !important; } }
+  [data-lite] .glass { backdrop-filter: none !important; background: rgba(18, 20, 34, .6); }
   .nav-home { margin-right: auto; font-weight: 650; font-stretch: 110%; } .nav a { line-height: 44px; }
   .nav-links { display: flex; } .nav-links a { position: relative; padding-inline: 13px; opacity: .82; transition: opacity .2s; }
   .nav-links a:hover, .nav-links a[aria-current] { opacity: 1; }
@@ -67,7 +68,7 @@
 
   /* ---- the film ---- */
   .film { position: fixed; inset: 0; z-index: 0; background: #b98a86; } .film > * { position: absolute; inset: 0; width: 100%; height: 100%; } .film-first { object-fit: cover; }
-  .film canvas { opacity: 0; transition: opacity .9s; } .film canvas[data-ready] { opacity: 1; }
+  .film canvas { opacity: 0; } .film canvas[data-ready] { opacity: 1; transition: opacity .7s; }
   .veil { position: fixed; inset: 0; z-index: 30; background: #a9bfd8; opacity: 0; pointer-events: none; transition: opacity .42s; } .veil[data-on] { opacity: 1; transition: opacity .2s; }
   .reel { position: relative; z-index: 1; }
   .chapter { position: relative; height: 340svh; } .chapter:first-child { height: 230svh; } .still { display: none; }
@@ -102,7 +103,7 @@
   .chapter.night { height: auto; color: #fff; padding-top: 40svh; } .credits { position: relative; width: min(1120px, 100% - 40px); margin-inline: auto; }
   .night::before { content: ''; position: absolute; inset: 20svh 0 90svh; background: linear-gradient(transparent, rgba(3,6,16,.62) 14%, rgba(3,6,16,.62) 86%, transparent); }
   .night h2 { font-size: clamp(44px, 8vw, 124px); line-height: .95; text-align: center; } .credits h3 { margin: 104px 0 26px; text-align: center; font-size: clamp(24px, 2.3vw, 34px); font-stretch: 114%; font-weight: 560; letter-spacing: -.02em; }
-  .credit { display: grid; grid-template-columns: 1fr 1.35fr; gap: 0 40px; padding: 11px 0; line-height: 1.4; } .credit dt { text-align: right; color: #b9c3da; } .credit dd { font-size: 20px; font-weight: 560; text-wrap: pretty; } .credit dd > span:not(.sr-only) { display: block; font-size: 16px; font-weight: 400; color: #b9c3da; }
+  .credit { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; padding: 11px 0; line-height: 1.4; } .credit dt { text-align: right; color: #b9c3da; } .credit dd { font-size: 20px; font-weight: 560; text-wrap: pretty; } .credit dd > span:not(.sr-only) { display: block; font-size: 16px; font-weight: 400; color: #b9c3da; }
   .credits-more { margin-top: 84px; text-align: center; } .night .solid { background: #fff; color: #0a0f1c; }
   .photos:has(img) { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 60px; } .photo img { width: 100%; display: block; }
   .contact { position: relative; min-height: 118svh; padding: 34svh 20px 0; display: flex; flex-direction: column; align-items: center; text-align: center; } .contact-mail { margin: 18px 0 14px; font-size: clamp(25px, 4vw, 58px); font-stretch: 112%; font-weight: 480; letter-spacing: -.03em; text-decoration: underline; text-decoration-thickness: .035em; text-underline-offset: .16em; } .contact .row { justify-content: center; } .contact-photo { width: 220px; margin-top: 30px; } .contact footer { margin-top: auto; padding: 0 0 20px; font-size: 15px; color: #1c0d18; font-weight: 560; }

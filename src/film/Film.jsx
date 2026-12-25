@@ -11,7 +11,7 @@ const canPlay = () => {
 
 export default function Film({ onEvent, onStill, filmRef }) {
   const canvas = useRef(null), event = useRef(onEvent);
-  const [play] = useState(canPlay), [ready, setReady] = useState(false);
+  const [play] = useState(canPlay), [live, setLive] = useState(false), [place, setPlace] = useState('clouds');
   event.current = onEvent;
 
   useEffect(() => { document.documentElement.toggleAttribute('data-still', !play); onStill(!play); return () => document.documentElement.removeAttribute('data-still'); }, [play, onStill]);
@@ -29,7 +29,7 @@ export default function Film({ onEvent, onStill, filmRef }) {
       const [top, high] = box[i], t = clampT((y - top) / Math.max(1, i === box.length - 1 ? high - innerHeight : high)), c = CHAPTERS[i];
       if (play) {
         parts[i].style.setProperty('--t', t.toFixed(4));
-        if (i !== now) { parts.forEach((p, k) => { p.toggleAttribute('data-now', k === i); if (k !== i) { p.style.setProperty('--t', k < i ? 1 : 0); words[k].forEach((w) => w.removeAttribute('data-on')); } }); root.dataset.at = c.id; now = i; }
+        if (i !== now) { parts.forEach((p, k) => { p.toggleAttribute('data-now', k === i); if (k !== i) { p.style.setProperty('--t', k < i ? 1 : 0); words[k].forEach((w) => w.removeAttribute('data-on')); } }); root.dataset.at = c.id; now = i; setPlace(c.id); }
         words[i].forEach((w) => w.toggleAttribute('data-on', t >= +w.dataset.from && t < +w.dataset.to));
       } else if (i !== now) { root.dataset.at = c.id; now = i; }
       const hour = c.from + (c.to - c.from) * t, m = Math.floor((hour % 24) * 60);
@@ -47,7 +47,7 @@ export default function Film({ onEvent, onStill, filmRef }) {
     // The words come first; the film's code starts loading once they are on screen.
     const start = setTimeout(() => import('./engine.js').then(({ createFilm }) => {
       if (dead) return;
-      film = createFilm(canvas.current, { read, quality: small ? 'low' : 'high', onReady: () => setReady(true), onEvent: (...a) => event.current(...a) });
+      film = createFilm(canvas.current, { read, quality: small ? 'low' : 'high', onLive: setLive, onLite: () => root.setAttribute('data-lite', ''), onEvent: (...a) => event.current(...a) });
       filmRef.current = film; film.start();
     }).catch(() => { root.setAttribute('data-still', ''); onStill(true); }), 60);
     addEventListener('scroll', read, { passive: true });
@@ -56,8 +56,8 @@ export default function Film({ onEvent, onStill, filmRef }) {
 
   return (
     <div className="film" aria-hidden="true">
-      <img src="/images/film/clouds.jpg" alt="" className="film-first" />
-      {play && <canvas ref={canvas} data-ready={ready || undefined} />}
+      <img src={`/images/film/${place}.jpg`} alt="" className="film-first" />
+      {play && <canvas ref={canvas} data-ready={live || undefined} />}
     </div>
   );
 }

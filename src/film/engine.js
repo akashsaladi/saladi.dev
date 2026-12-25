@@ -11,7 +11,7 @@ const UP = new THREE.Quaternion().setFromEuler(new THREE.Euler(THREE.MathUtils.d
 const UP_FOV = 45;
 
 // Drives the film on one canvas. read() returns { index, t }: which chapter, and how far through it.
-export function createFilm(canvas, { read, quality = 'high', onEvent = () => {}, onReady = () => {}, chapters = CHAPTERS } = {}) {
+export function createFilm(canvas, { read, quality = 'high', onEvent = () => {}, onReady = () => {}, onLive = () => {}, onLite = () => {}, chapters = CHAPTERS } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
   renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false;
@@ -35,7 +35,7 @@ void main()`)}
   const small = new THREE.WebGLRenderTarget(64, 40, { type: THREE.HalfFloatType });
   const keep = quality === 'high' ? 9 : 1; // how many chapters away a place stays in memory
   let w = 1, h = 1, raf = 0, shown = -1, smoothT = 0, dead = false, paused = false, busy = false;
-  let frame = 0, lastDrawn = -1, scale = 1, slow = 0, fast = 0, avg = 16; // resolution follows the machine
+  let wasLive = false, rested = 0, lite = 0, lastT = 0, frame = 0, lastDrawn = -1, scale = 1, slow = 0, fast = 0, avg = 16; // resolution follows the machine
 
   const get = (i) => {
     if (i < 0 || i >= chapters.length) return null;
@@ -67,7 +67,9 @@ void main()`)}
     if (ms > 100) return; // a tab switch or a loading stall, not a slow scene
     avg = lerp(avg, ms, 0.08);
     slow = avg > 21 ? slow + 1 : 0; fast = avg < 17.4 ? fast + 1 : 0;
-    if (slow > 24 && scale > 0.55) { scale = Math.max(0.55, scale * 0.85); slow = 0; avg = 17; sizeTo(); }
+    if (slow > 18 && scale > 0.6) { scale = Math.max(0.6, scale * 0.82); slow = 0; avg = 17; sizeTo(); }
+    // Still late at the lowest size: give up the glow, the glass bar's lens and most shadow updates.
+    else if (slow > 40 && !lite) { lite = 1; slow = 0; avg = 17; onLite(); }
     else if (fast > 420 && scale < 1) { scale = Math.min(1, scale * 1.1); fast = 0; sizeTo(); }
   }
 
@@ -105,10 +107,10 @@ void main()`)}
     const k = frameCamera(s.camera, c, t), b = s.bloom || {};
     s.scene.updateMatrixWorld(); s.camera.updateMatrixWorld();
     pass.scene = s.scene; pass.camera = s.camera;
-    bloom.enabled = quality === 'high'; // Every place agrees on these at the cut, so the sky never jumps.
+    bloom.enabled = quality === 'high' && !lite; // Every place agrees on these at the cut, so the sky never jumps.
     bloom.strength = lerp(b.strength ?? 0.35, 0.35, k); bloom.radius = lerp(b.radius ?? 0.6, 0.6, k); bloom.threshold = lerp(b.threshold ?? 0.9, 0.9, k);
     renderer.toneMappingExposure = lerp(s.exposure ?? 1, 1, k); look.grain.value = (clock.time * 24 | 0) % 97;
-    renderer.shadowMap.needsUpdate = lastDrawn !== index || ++frame % (s.shadowEvery || 2) === 0; lastDrawn = index;
+    renderer.shadowMap.needsUpdate = lastDrawn !== index || ++frame % (lite ? 8 : s.shadowEvery || 2) === 0; lastDrawn = index;
     composer.render(dt); placeAnchors(s, c.id); return true;
   }
 
@@ -117,12 +119,13 @@ void main()`)}
     if (paused) return;
     const ms = now - clock.last, dt = Math.min(0.05, ms / 1000 || 0.016); clock.last = now; clock.time += dt;
     pointer.x = damp(pointer.x, pointer.tx, 4, dt); pointer.y = damp(pointer.y, pointer.ty, 4, dt);
-    const { index, t } = read();
+    const { index, t } = read(); rested = Math.abs(t - lastT) < 0.0004 ? rested + ms : 0; lastT = t;
     if (index !== shown) { smoothT = t; shown = index; } else smoothT = damp(smoothT, t, 7, dt);
-    if (draw(index, clamp(smoothT), dt)) {
+    const ok = draw(index, clamp(smoothT), dt); if (ok !== wasLive) { wasLive = ok; onLive(ok); }
+    if (ok) {
       if (!busy) pace(ms);
-      // One place at a time in the background: the next, the one before, then the rest.
-      if (!busy) for (const i of [index + 1, index - 1, index + 2, index + 3, index - 2]) if (chapters[i] && !live.has(i) && Math.abs(i - index) <= keep) { get(i); break; }
+      // Building a place takes a moment, so wait for a pause in the scrolling unless the next one is near.
+      if (!busy && (rested > 700 || t > 0.45)) for (const i of rested > 700 ? [index + 1, index - 1, index + 2, index + 3, index - 2] : [index + 1]) if (chapters[i] && !live.has(i) && Math.abs(i - index) <= keep) { get(i); break; }
     }
     live.forEach((s, i) => { if (s.ready && Math.abs(i - index) > keep) { s.ready.dispose?.(); live.delete(i); } });
   }
