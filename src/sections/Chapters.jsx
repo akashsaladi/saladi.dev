@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import GlassButton from '../components/GlassButton.jsx';
 import Rise from '../components/Rise.jsx';
-import { useMail } from '../components/MailMenu.jsx';
 import { events, jobDesk, pest, plates, quantum } from '../data/profile.js';
 
 const Out = ({ href, children }) => <a className="link" href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
@@ -23,14 +22,13 @@ function Chapter({ id, side, label, ids = [], children, go }) {
 const Words = ({ from = 0.15, to = 0.83, children }) => <div className="words" data-from={from} data-to={to}><div className="words-in">{children}</div></div>;
 
 export function Hello({ go }) {
-  const mail = useMail();
   return (
     <Chapter id="clouds" side="center" label="Hello" go={go} ids={[['top', 0]]}>
       <div className="words hello" data-from={0} data-to={0.62}>
         <h1 aria-label="Akash Saladi"><span aria-hidden="true">Akash</span><span aria-hidden="true">Saladi</span></h1>
         <div className="hello-text">
-          <p>Akash means sky. I build websites and apps, teach small machines to see, and run student events. I study computer science at SRM University AP.</p>
-          <p className="row"><Link className="solid" to="/portfolio#work-pest-detector">See the work</Link><button type="button" className="link" onClick={(e) => mail.open(e.currentTarget)}>Email me</button><a className="link" href="/resume" target="_blank" rel="noopener">Resume</a></p>
+          <p>Come, see what I build</p>
+          <p className="row"><Link className="solid" to="/portfolio#work-pest-detector">See the work</Link><a className="link" href="/resume" target="_blank" rel="noopener">Resume</a></p>
         </div>
       </div>
     </Chapter>
