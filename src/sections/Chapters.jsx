@@ -42,7 +42,7 @@ export function Field({ go, act, said, still }) {
       <Words>
         <Rise>{pest.headline}</Rise>
         <p>{pest.text}</p>
-        <p className="fine">{pest.role}. The patent application, {pest.patent.title}, was published on {pest.patent.published} as no. {pest.patent.number}.</p>
+        <p className="fine">{pest.role}. The patent application, {pest.patent.title}, was published on {pest.patent.published} as no. {pest.patent.number}. <Out href={pest.href}>Code on GitHub</Out></p>
         {!still && <p className="row"><GlassButton onClick={() => { ask(true); act('field', 'scan'); }}>Find the pest</GlassButton><span aria-live="polite">{said.found ? `${said.found.label}, found.` : asked ? 'Looking at the leaf.' : ''}</span></p>}
       </Words>
     </Chapter>

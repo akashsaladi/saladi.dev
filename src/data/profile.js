@@ -63,7 +63,7 @@ const GH = 'https://github.com/akashsaladi';
 // `href` is left out when the code is not linked. Facts come from each project's README.
 export const projects = [
   { name: 'Job Desk', kinds: ['tools', 'ai'], tagline: 'A desktop app for a careful job search', stack: ['Tauri', 'Rust', 'React', 'TypeScript', 'Node.js'], above: '#work-job-desk' },
-  { name: 'Pest detector', kinds: ['ai'], tagline: 'Finds pests on a chip, with no internet', stack: ['TinyML', 'Arduino'], above: '#research-pest-detection-using-tinyml' },
+  { name: 'Pest detector', kinds: ['ai'], tagline: 'Finds pests on a chip, with no internet', stack: ['TinyML', 'Arduino'], above: '#research-pest-detection-using-tinyml', href: GH + '/AgriPest' },
   { name: 'Unibuddy', kinds: ['web', 'ai'], tagline: 'Attendance dashboard for SRM AP students', stack: ['React', 'TypeScript', 'Node.js', 'FastAPI', 'PyTorch'],
     text: 'Live attendance, class status and schedule analytics. A React front end, an Express API and a separate Python service that runs a PyTorch model.',
     image: { file: 'unibuddy.jpg', note: 'The Unibuddy dashboard', what: 'the dashboard' }, href: GH + '/unibuddy' },
@@ -112,7 +112,7 @@ export const eventPhotos = [
 // The three research stories on the page.
 export const pest = {
   headline: 'Teaching a chip to spot pests',
-  role: 'Summer Research Intern, May to July 2025',
+  role: 'Summer Research Intern, May to July 2025', href: GH + '/AgriPest',
   text: 'A tiny OV7675 camera looks at a leaf. A TinyML model on an Arduino Nano 33 BLE decides what it sees, right there in the field. If it finds a pest it raises the alert, with no internet needed.',
   patent: { title: 'Embedded System and Method for Offline Multi-Class Agricultural Pest Detection', number: '202641108206', published: '18 September 2026' },
 };
